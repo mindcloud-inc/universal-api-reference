@@ -1,11 +1,11 @@
-# Update User Contact with EHS Insight
+# Update User Contact Complete Record with EHS Insight
 
 ## Endpoint
 
 - **Method:** `POST`
 - **Path:** `/v6/entity/UserContact/update`
 - **Base URL:** `https://{companyName}.ehsinsight.com/api`
-- **Official documentation:** [Update User Contact](https://qxobptest.ehsinsight.com/site#/apidocumentation/v6/apidoc_entityapi_update)
+- **Official documentation:** [Update User Contact Complete Record](https://qxobptest.ehsinsight.com/site#/apidocumentation/v6/apidoc_entityapi_update)
 
 ## Parameters
 

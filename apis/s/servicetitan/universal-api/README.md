@@ -4,7 +4,7 @@ ServiceTitan is a cloud-based software platform for home and commercial service 
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/servicetitan/latest
 - **Category:** Support / Field Service
-- **Actions:** 137
+- **Actions:** 139
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor API docs:** https://developer.servicetitan.io/api-details/#api=tenant-crm-v2
 
@@ -21,7 +21,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actio
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
-## Actions (137)
+## Actions (139)
 
 ### Access Tokens
 
@@ -161,6 +161,12 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actio
 | Action | Method | Description |
 | --- | --- | --- |
 | [List Inventory Adjustments](actions/list-inventory-adjustments.md) | GET | Retrieves inventory adjustments from ServiceTitan. |
+
+### Inventory Transfer
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [Get Transfers](actions/get-transfers.md) | GET | Get inventory transfers, including lookup by up to 50 IDs, with job links, item quantities and costs. |
 
 ### Invoices
 
@@ -364,4 +370,10 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actio
 | [List Non-Job Payroll Timesheets](actions/list-non-job-payroll-timesheets.md) | GET | Retrieves non-job payroll timesheets from ServiceTitan. |
 | [List Payroll Timesheets](actions/list-payroll-timesheets.md) | GET | Retrieves payroll job timesheets from ServiceTitan. |
 | [List Timesheet Codes](actions/list-timesheet-codes.md) | GET | Retrieves timesheet codes from ServiceTitan. |
+
+### Vendors
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [Update Vendor Custom Fields](actions/new-action1.md) | PUT |  |
 

@@ -16,3 +16,4 @@ Retrieves inventory adjustments from ServiceTitan.
 | `modifiedOnOrAfter` | query | `string` | no | Return items modified on or after certain date/time (in UTC) |
 | `sort` | query | `string` | no | Applies sorting by the specified field: "?sort=+FieldName" for ascending order, "?sort=-FieldName" for descending order.  Available fields are: Id, ModifiedOn, CreatedOn. |
 | `syncStatuses` | query | `string` | no | Filter by a collection of sync statues |
+| `ids` | query | `string` | no | — |

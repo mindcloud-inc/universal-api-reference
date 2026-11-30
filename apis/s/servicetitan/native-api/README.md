@@ -1,6 +1,6 @@
 # ServiceTitan: Native API Reference
 
-A consolidated summary of ServiceTitan's API configuration and 137 documented operations, with links to official documentation.
+A consolidated summary of ServiceTitan's API configuration and 139 documented operations, with links to official documentation.
 
 - **Official docs:** https://developer.servicetitan.io/api-details/#api=tenant-crm-v2
 - **API base URL:** `https://{baseUrl}/`
@@ -45,7 +45,7 @@ The next-page cursor is read from `continueFrom`. The current page number is rea
 
 Use `pageSize` in the query string to set the page size (default 50; accepted range 1–1000). Use `page` in the query string to choose the page; numbering starts at 1.
 
-## Endpoints (137 documented)
+## Endpoints (139 documented)
 
 | Operation | Method & path | Vendor docs |
 | --- | --- | --- |
@@ -131,6 +131,7 @@ Use `pageSize` in the query string to set the page size (default 50; accepted ra
 | [Get Technician Payroll Settings](actions/get-technician-payroll-settings.md) | `GET payroll/v2/tenant/{{credentials.tenant}}/technicians/:technician/payroll-settings` | [docs](https://developer.servicetitan.io/docs/apis/tenant-payroll-v2/endpoints/PayrollSettings_GetTechnicianPayrollSettings) |
 | [Get Technician Skill](actions/get-technician-skill.md) | `GET dispatch/v2/tenant/{{credentials.tenant}}/technician-skills/:id` | [docs](https://developer.servicetitan.io/docs/apis/tenant-dispatch-v2/endpoints) |
 | [Get Technicians](actions/get-technicians.md) | `GET settings/v2/tenant/{{credentials.tenant}}/technicians` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-settings-v2&operation=Technicians_GetList) |
+| [Get Transfers](actions/get-transfers.md) | `GET inventory/v2/tenant/{{credentials.tenant}}/transfers` | [docs](https://developer.servicetitan.io/docs/apis/tenant-inventory-v2/endpoints/Transfers_GetList) |
 | [Get Vendor AP Credits](actions/get-vendor-ap-credits.md) | `GET accounting/v2/tenant/{{credentials.tenant}}/ap-credits` | [docs](https://developer.servicetitan.io/docs/apis/tenant-accounting-v2/endpoints/ApCredits_GetList) |
 | [Get Vendor Bills](actions/get-vendor-bills.md) | `GET accounting/v2/tenant/{{credentials.tenant}}/inventory-bills` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-accounting-v2&operation=Invoices_GetList) |
 | [List Vendors](actions/get-vendors.md) | `GET inventory/v2/tenant/{{credentials.tenant}}/vendors` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-inventory-v2&operation=Vendors_GetList) |
@@ -163,6 +164,7 @@ Use `pageSize` in the query string to set the page size (default 50; accepted ra
 | [Mark AP Bills as Exported](actions/mark-ap-bills-as-exported.md) | `POST accounting/v2/tenant/{{credentials.tenant}}/ap-bills/markasexported` | [docs](https://developer.servicetitan.io/docs/apis/tenant-accounting-v2/endpoints/ApBills_MarkAsExported) |
 | [Mark AP Credits as Exported](actions/mark-ap-credits-as-exported.md) | `POST accounting/v2/tenant/{{credentials.tenant}}/ap-credits/markasexported` | [docs](https://developer.servicetitan.io/docs/apis/tenant-accounting-v2/endpoints/ApCredits_MarkAsExported) |
 | [Mark Invoice as Exported](actions/mark-invoice-as-exported.md) | `POST accounting/v2/tenant/{{credentials.tenant}}/invoices/markasexported` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-accounting-v2&operation=Invoices_GetList) |
+| [Update Vendor Custom Fields](actions/new-action1.md) | `PATCH inventory/v2/tenant/{{credentials.tenant}}/vendors/custom-fields` | [docs](https://developer.servicetitan.io/docs/apis/tenant-inventory-v2/endpoints/Vendors_UpdateCustomFields) |
 | [Update Payment Custom Fields](actions/new-action2.md) | `PATCH accounting/v2/tenant/{{credentials.tenant}}/payments/custom-fields` | [docs](https://developer.servicetitan.io/docs/apis/tenant-accounting-v2/endpoints/Payments_UpdateCustomFields) |
 | [Add Vendor](actions/post-vendor.md) | `POST inventory/v2/tenant/{{credentials.tenant}}/vendors` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-inventory-v2&operation=Vendors_Create) |
 | [Technician Account Action](actions/technician-account-action.md) | `POST settings/v2/tenant/{{credentials.tenant}}/technicians/:id/account-actions` | [docs](https://developer.servicetitan.io/docs/apis/tenant-settings-v2/endpoints/Technicians_AccountActions) |

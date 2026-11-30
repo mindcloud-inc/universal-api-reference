@@ -38,6 +38,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | `modifiedOnOrAfter` | string | no | Return items modified on or after certain date/time (in UTC) |
 | `sort` | string | no | Applies sorting by the specified field: "?sort=+FieldName" for ascending order, "?sort=-FieldName" for descending order. Available fields are: Id, ModifiedOn, CreatedOn. |
 | `syncStatuses` | string | no | Filter by a collection of sync statues |
+| `ids` | string | no |  |
 
 ## Response
 

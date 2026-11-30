@@ -62,7 +62,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/ehsInsight/latest/actions
 | [Delete User Contact](actions/delete-user-contact.md) | DELETE |  |
 | [Get User Contact](actions/get-user-contact.md) | GET |  |
 | [List User Contacts with Parameters](actions/list-user-contacts-with-parameters.md) | GET |  |
-| [Update User Contact](actions/update-user-contact.md) | PUT |  |
+| [Update User Contact Complete Record](actions/update-user-contact-complete-record.md) | PUT |  |
 
 ### Users
 

@@ -50,5 +50,5 @@ Shared headers:
 | [Get Entity Schema](actions/new-action1.md) | `GET /v4/entity/:entityName/schema` |  |
 | [Update Business Entity](actions/update-business-entity.md) | `POST /v6/hierarchy/update` | [docs](https://qxobptest.ehsinsight.com/openapi/viewer?version=6&category=hierarchy#/Business%20Hierarchy/post_hierarchy_update) |
 | [Update Entity](actions/update-entity.md) | `POST /v4/entity/:entityName/update` |  |
-| [Update User Contact](actions/update-user-contact.md) | `POST /v6/entity/UserContact/update` | [docs](https://qxobptest.ehsinsight.com/site#/apidocumentation/v6/apidoc_entityapi_update) |
+| [Update User Contact Complete Record](actions/update-user-contact-complete-record.md) | `POST /v6/entity/UserContact/update` | [docs](https://qxobptest.ehsinsight.com/site#/apidocumentation/v6/apidoc_entityapi_update) |
 | [Upload Attachment](actions/upload-attachment.md) | `POST /v6/attachment/add` | [docs](https://qxobptest.ehsinsight.com/site#/apidocumentation/v6/apidoc_attachmentapi_attachment_add) |
