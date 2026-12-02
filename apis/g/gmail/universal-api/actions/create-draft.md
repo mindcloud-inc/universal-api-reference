@@ -42,8 +42,8 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | --- | --- | --- | --- |
 | `to` | string | no | Recipient email address. Use a comma-separated list for multiple recipients. Example: `alice@example.com, bob@example.com`. |
 | `subject` | string | no | Draft subject line. Example: `Quick follow-up`. |
-| `bodyText` | string | no | Plain-text draft body. If both Body Text and Body HTML are provided, Body Text is rendered above Body HTML. Example: `Hello,\n\nDrafting this for review...\n`. |
-| `bodyHtml` | string | no | HTML draft body. If both Body Text and Body HTML are provided, Body Text is rendered above Body HTML. Example: `<p>Hello from MindCloud</p>`. |
+| `bodyText` | string | no | Plain-text draft body. When Body HTML is empty, an HTML version is built from this text so Gmail keeps rich-text formatting and the signature. Example: `Hello,\n\nDrafting this for review...\n`. |
+| `bodyHtml` | string | no | HTML draft body. When Body Text is also provided, it is sent as the plain-text alternative; Gmail shows the HTML. Example: `<p>Hello from MindCloud</p>`. |
 
 ### Advanced
 

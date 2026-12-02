@@ -1,6 +1,6 @@
 # Content & Files apps
 
-62 apps in the Content & Files category, with MindCloud's generated Universal API reference and the vendor's native documentation where available.
+63 apps in the Content & Files category, with MindCloud's generated Universal API reference and the vendor's native documentation where available.
 
 - **Acronis** · [Universal API reference](../../apis/a/acronis/universal-api) · [Native API reference](../../apis/a/acronis/native-api) · [Native API docs](https://developer.acronis.com/doc/outbound/apis/index.html)
 - **Adafruit IO** · [Universal API reference](../../apis/a/adafruitIO/universal-api) · [Native API reference](../../apis/a/adafruitIO/native-api) · [Native API docs](https://io.adafruit.com/api/docs/)
@@ -32,6 +32,7 @@
 - **Microsoft SharePoint Online** · [Universal API reference](../../apis/m/microsoftSharePointOnline/universal-api) · [Native API reference](../../apis/m/microsoftSharePointOnline/native-api) · [Native API docs](https://learn.microsoft.com/en-us/graph/api/resources/sharepoint?view=graph-rest-1.0)
 - **MinIO** · [Universal API reference](../../apis/m/minIO/universal-api) · [Native API reference](../../apis/m/minIO/native-api) · [Native API docs](https://docs.min.io/community/minio-object-store/)
 - **mintBlue** · [Universal API reference](../../apis/m/mintBlue/universal-api) · [Native API reference](../../apis/m/mintBlue/native-api) · [Native API docs](https://mintblue.gitlab.io/sdk/)
+- **MS SharePoint** · [Universal API reference](../../apis/m/mSSharePoint/universal-api) · [Native API reference](../../apis/m/mSSharePoint/native-api) · [Native API docs](https://learn.microsoft.com/en-us/graph/api/resources/sharepoint?view=graph-rest-1.0)
 - **NetExplorer** · [Universal API reference](../../apis/n/netExplorer/universal-api) · [Native API reference](../../apis/n/netExplorer/native-api) · [Native API docs](https://api.netexplorer.fr/v3/)
 - **Next Cloud OCS** · [Universal API reference](../../apis/n/nextCloudOCS/universal-api) · [Native API reference](../../apis/n/nextCloudOCS/native-api) · [Native API docs](https://docs.nextcloud.com/server/latest/developer_manual/client_apis/OCS/ocs-api-overview.html)
 - **Nucleus One** · [Universal API reference](../../apis/n/nucleusOne/universal-api) · [Native API reference](../../apis/n/nucleusOne/native-api) · [Native API docs](https://client-api.nucleus.one/api/v1/docs)

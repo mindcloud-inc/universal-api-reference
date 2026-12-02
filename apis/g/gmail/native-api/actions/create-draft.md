@@ -15,8 +15,8 @@ Creates a Gmail draft.
 | --- | --- | --- | --- | --- |
 | `to` | body | `string` | no | Recipient email address. Use a comma-separated list for multiple recipients. |
 | `subject` | body | `string` | no | Draft subject line. |
-| `bodyText` | body | `string` | no | Plain-text draft body. If both Body Text and Body HTML are provided, Body Text is rendered above Body HTML. |
-| `bodyHtml` | body | `string` | no | HTML draft body. If both Body Text and Body HTML are provided, Body Text is rendered above Body HTML. |
+| `bodyText` | body | `string` | no | Plain-text draft body. When Body HTML is empty, an HTML version is built from this text so Gmail keeps rich-text formatting and the signature. |
+| `bodyHtml` | body | `string` | no | HTML draft body. When Body Text is also provided, it is sent as the plain-text alternative; Gmail shows the HTML. |
 | `cc` | body | `string` | no | Optional CC recipients. Use a comma-separated list. |
 | `bcc` | body | `string` | no | Optional BCC recipients. Use a comma-separated list. |
 | `from` | body | `string` | no | Optional sender header. Must be permitted by Gmail account configuration. |

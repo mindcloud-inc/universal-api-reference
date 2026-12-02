@@ -82,6 +82,7 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `External_Document_No` | string | no |  |
 | `Shortcut_Dimension_2_Code` | string | no |  |
 | `Ship_to_Code` | string | no |  |
+| `WorkDescription` | string | no |  |
 
 ## Response
 

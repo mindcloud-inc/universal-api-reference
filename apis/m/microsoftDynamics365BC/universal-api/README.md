@@ -4,7 +4,7 @@ Microsoft Dynamics 365 Business Central
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/microsoftDynamics365BC/latest
 - **Category:** Commerce / ERP
-- **Actions:** 89
+- **Actions:** 90
 - **OpenAPI specification:** [openapi.json](openapi.json)
 
 ## Quickstart
@@ -20,7 +20,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftDynamics365BC/la
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
-## Actions (89)
+## Actions (90)
 
 ### Addresses
 
@@ -74,6 +74,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftDynamics365BC/la
 | [List Sales Invoice Line Items](actions/list-sales-invoice-line-items.md) | GET |  |
 | [Post Credit Memo](actions/post-credit-memo.md) | POST |  |
 | [Post Sales Invoice](actions/post-sales-invoice.md) | POST |  |
+| [Update Sales Invoices](actions/update-sales-invoices.md) | POST |  |
 
 ### Items
 
