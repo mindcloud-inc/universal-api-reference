@@ -13,5 +13,5 @@
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `Co` | body | `number` | yes | AR company for the receipt batch. Allowed range: 1 to 255. |
-| `Mth` | body | `date` | yes | Posting month for the receipt batch. Format: YYYY-MM-01. |
+| `Mth` | body | `string` | yes | Posting month for the receipt batch. Format: YYYY-MM-01. |
 | `Notes` | body | `string` | no | Optional notes for the receipt batch. |
