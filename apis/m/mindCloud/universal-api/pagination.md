@@ -19,7 +19,9 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/mindCloud/latest/actions/
 ## MindCloud actions that support pagination
 
 - [List All Runs](actions/list-all-runs.md)
+- [List All Workflow Steps](actions/list-all-workflow-steps.md)
 - [List Failed Runs](actions/list-failed-runs.md)
+- [List Hourly Workflow Activity](actions/list-hourly-workflow-activity.md)
 - [List Run Operations](actions/list-run-operations.md)
 - [List Workflow Activity](actions/list-workflow-activity.md)
 - [List Workflow Runs](actions/list-workflow-runs.md)

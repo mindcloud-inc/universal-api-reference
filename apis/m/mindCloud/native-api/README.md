@@ -1,6 +1,6 @@
 # MindCloud: Native API Reference
 
-A consolidated summary of MindCloud's API configuration and 44 documented operations, with links to official documentation.
+A consolidated summary of MindCloud's API configuration and 46 documented operations, with links to official documentation.
 
 - **Official docs:** https://mindcloud.co/docs/api/rest/introduction
 - **OpenAPI specification:** https://connect.mindcloud.co/v2/openapi.json
@@ -38,7 +38,7 @@ Response data is read from `data`.
 
 Use `limit` in the query string to set the page size (default 100; accepted range 1–1000). Use `offset` in the query string as the record offset; numbering starts at 0.
 
-## Endpoints (44 documented)
+## Endpoints (46 documented)
 
 | Operation | Method & path | Vendor docs |
 | --- | --- | --- |
@@ -63,10 +63,12 @@ Use `limit` in the query string to set the page size (default 100; accepted rang
 | [Get Workflow Usage](actions/get-workflow-usage.md) | `GET /v2/usage/workflows` | [docs](https://connect.mindcloud.co/v2/openapi.json) |
 | [Invite Members](actions/invite-members.md) | `POST /v2/members` | [docs](https://connect.mindcloud.co/v2/openapi.json) |
 | [List All Runs](actions/list-all-runs.md) | `GET /v2/runs` | [docs](https://mindcloud.co/docs/api/rest/actions/list-all-runs) |
+| [List All Workflow Steps](actions/list-all-workflow-steps.md) | `GET /v2/workflow-steps` | [docs](https://mindcloud.co/docs/api/rest/actions/list-all-workflow-steps) |
 | [List API Keys](actions/list-api-keys.md) | `GET /v2/api-keys` | [docs](https://connect.mindcloud.co/v2/openapi.json) |
 | [List Connections](actions/list-connections.md) | `GET /v2/connections` | [docs](https://connect.mindcloud.co/v2/openapi.json) |
 | [List Environments](actions/list-environments.md) | `GET /v2/environments` | [docs](https://connect.mindcloud.co/v2/openapi.json) |
 | [List Failed Runs](actions/list-failed-runs.md) | `GET /v2/failed-runs` | [docs](https://mindcloud.co/docs/api/rest/actions/list-failed-runs) |
+| [List Hourly Workflow Activity](actions/list-hourly-workflow-activity.md) | `GET /v2/workflow-activity/hourly` | [docs](https://mindcloud.co/docs/api/rest/actions/list-workflow-activity-hourly) |
 | [List Members](actions/list-members.md) | `GET /v2/members` | [docs](https://connect.mindcloud.co/v2/openapi.json) |
 | [List Platform Companies](actions/list-platform-companies.md) | `GET /v2/companies` | [docs](https://connect.mindcloud.co/v2/openapi.json) |
 | [List Roles](actions/list-roles.md) | `GET /v2/roles` | [docs](https://connect.mindcloud.co/v2/openapi.json) |

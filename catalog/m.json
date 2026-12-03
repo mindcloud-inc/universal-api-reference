@@ -358830,7 +358830,7 @@
       "format": "openapi",
       "url": "https://connect.mindcloud.co/v2/openapi.json"
     },
-    "version": "0.0.23",
+    "version": "0.0.25",
     "authentication": [
       {
         "type": "apiKey",
@@ -360144,6 +360144,22 @@
               "location": "query",
               "required": false,
               "description": "Only runs that started at or after this time, within the last 7 days: YYYY-MM-DD (midnight UTC) or an ISO 8601 date-time with a zone. Defaults to midnight UTC 7 days ago."
+            },
+            {
+              "key": "perWorkflow",
+              "name": "Per Workflow",
+              "dataType": "number",
+              "location": "query",
+              "required": false,
+              "description": "Only the newest N runs of each workflow, 1 to 100. Pages through every workflow's latest runs with no 200-run cap; rows come grouped by workflow."
+            },
+            {
+              "key": "updatedFrom",
+              "name": "Updated From",
+              "dataType": "string",
+              "location": "query",
+              "required": false,
+              "description": "Only runs that changed at or after this time (ISO 8601 with a zone): started, made progress or finished. With Per Workflow, any time in the last 7 days; without it, the last 2 hours."
             }
           ]
         },
@@ -360187,6 +360203,22 @@
             "required": false,
             "description": "Only runs that started at or after this time, within the last 7 days: YYYY-MM-DD (midnight UTC) or an ISO 8601 date-time with a zone. Defaults to midnight UTC 7 days ago.",
             "example": "2026-11-20"
+          },
+          {
+            "key": "perWorkflow",
+            "name": "Per Workflow",
+            "dataType": "number",
+            "required": false,
+            "description": "Only the newest N runs of each workflow, 1 to 100. Pages through every workflow's latest runs with no 200-run cap; rows come grouped by workflow.",
+            "example": "20"
+          },
+          {
+            "key": "updatedFrom",
+            "name": "Updated From",
+            "dataType": "string",
+            "required": false,
+            "description": "Only runs that changed at or after this time (ISO 8601 with a zone): started, made progress or finished. With Per Workflow, any time in the last 7 days; without it, the last 2 hours.",
+            "example": "2026-12-02T14:30:00Z"
           }
         ],
         "responseSchema": [
@@ -360281,6 +360313,12 @@
             "mockType": "string"
           },
           {
+            "key": "updatedOn",
+            "dataType": "date",
+            "description": "When the run last changed: when it finished, or for a run still going, its last progress.",
+            "mockType": "date"
+          },
+          {
             "key": "version",
             "dataType": "string",
             "description": "The workflow version that ran, or draft.",
@@ -360296,6 +360334,201 @@
             "key": "workflowId",
             "dataType": "string",
             "description": "The workflow this run belongs to.",
+            "mockType": "string"
+          },
+          {
+            "key": "workflowName",
+            "dataType": "string",
+            "description": "The workflow's current name.",
+            "mockType": "string"
+          }
+        ]
+      },
+      {
+        "name": "List All Workflow Steps",
+        "slug": "list-all-workflow-steps",
+        "operation": "read",
+        "method": "GET",
+        "model": "workflow",
+        "documentationUrl": "https://mindcloud.co/docs/api/rest/actions/list-all-workflow-steps",
+        "native": {
+          "method": "GET",
+          "path": "/v2/workflow-steps",
+          "baseUrl": "https://connect.mindcloud.co",
+          "apiName": "REST",
+          "apiType": "rest",
+          "arguments": [
+            {
+              "key": "workflowId",
+              "name": "Workflow ID",
+              "dataType": "list",
+              "itemDataType": "string",
+              "location": "query",
+              "required": false,
+              "description": "Only steps of this workflow."
+            },
+            {
+              "key": "isTrigger",
+              "name": "Is Trigger",
+              "dataType": "boolean",
+              "location": "query",
+              "required": false,
+              "description": "True for triggers only, false for steps only."
+            },
+            {
+              "key": "operation",
+              "name": "Operation",
+              "dataType": "list",
+              "itemDataType": "string",
+              "location": "query",
+              "required": false,
+              "description": "Only steps whose action does this to records in its app.",
+              "enumValues": [
+                "create",
+                "delete",
+                "read",
+                "update"
+              ]
+            },
+            {
+              "key": "appSlug",
+              "name": "App Slug",
+              "dataType": "string",
+              "location": "query",
+              "required": false,
+              "description": "Only steps that run this app or built-in type."
+            }
+          ]
+        },
+        "supports": {
+          "pagination": true,
+          "filtering": false,
+          "sorting": false
+        },
+        "arguments": [
+          {
+            "key": "workflowId",
+            "name": "Workflow ID",
+            "dataType": "list",
+            "itemDataType": "string",
+            "required": false,
+            "description": "Only steps of this workflow.",
+            "example": "Wq3kZ8pLx2Nb"
+          },
+          {
+            "key": "isTrigger",
+            "name": "Is Trigger",
+            "dataType": "boolean",
+            "required": false,
+            "description": "True for triggers only, false for steps only."
+          },
+          {
+            "key": "operation",
+            "name": "Operation",
+            "dataType": "list",
+            "itemDataType": "string",
+            "required": false,
+            "description": "Only steps whose action does this to records in its app.",
+            "enumValues": [
+              "create",
+              "delete",
+              "read",
+              "update"
+            ]
+          },
+          {
+            "key": "appSlug",
+            "name": "App Slug",
+            "dataType": "string",
+            "required": false,
+            "advanced": true,
+            "description": "Only steps that run this app or built-in type.",
+            "example": "hubspot"
+          }
+        ],
+        "responseSchema": [
+          {
+            "key": "actionId",
+            "dataType": "string",
+            "description": "The app action the step runs, or the app event a trigger listens for.",
+            "mockType": "string"
+          },
+          {
+            "key": "actionName",
+            "dataType": "string",
+            "description": "The action's display name.",
+            "mockType": "string"
+          },
+          {
+            "key": "appName",
+            "dataType": "string",
+            "description": "The app's display name. Empty for a built-in type.",
+            "mockType": "string"
+          },
+          {
+            "key": "appSlug",
+            "dataType": "string",
+            "description": "The app the step runs, or the built-in type, like iterate or schedule.",
+            "mockType": "string"
+          },
+          {
+            "key": "createdOn",
+            "dataType": "date",
+            "description": "When the step was added.",
+            "mockType": "date"
+          },
+          {
+            "key": "functionId",
+            "dataType": "string",
+            "description": "The function the step calls, if any.",
+            "mockType": "string"
+          },
+          {
+            "key": "id",
+            "dataType": "string",
+            "description": "The step's id, stable across edits.",
+            "mockType": "string"
+          },
+          {
+            "key": "isConfigured",
+            "dataType": "boolean",
+            "description": "True when every required setting of the step is filled in.",
+            "mockType": "boolean"
+          },
+          {
+            "key": "isDisabled",
+            "dataType": "boolean",
+            "description": "True when the step is turned off and skipped.",
+            "mockType": "boolean"
+          },
+          {
+            "key": "isTrigger",
+            "dataType": "boolean",
+            "description": "True for a trigger, which starts the workflow. A schedule trigger's name says when it runs.",
+            "mockType": "boolean"
+          },
+          {
+            "key": "name",
+            "dataType": "string",
+            "description": "The step's name.",
+            "mockType": "string"
+          },
+          {
+            "key": "operation",
+            "dataType": "string",
+            "description": "What the step's action does to records in its app: read, create, update or delete. Empty for a trigger, a built-in type, and an action that does not say.",
+            "mockType": "string"
+          },
+          {
+            "key": "updatedOn",
+            "dataType": "date",
+            "description": "When the step was last changed.",
+            "mockType": "date"
+          },
+          {
+            "key": "workflowId",
+            "dataType": "string",
+            "description": "The workflow the step belongs to.",
             "mockType": "string"
           },
           {
@@ -360621,6 +360854,154 @@
             "key": "workflowId",
             "dataType": "string",
             "description": "The workflow this run belongs to.",
+            "mockType": "string"
+          },
+          {
+            "key": "workflowName",
+            "dataType": "string",
+            "description": "The workflow's current name.",
+            "mockType": "string"
+          }
+        ]
+      },
+      {
+        "name": "List Hourly Workflow Activity",
+        "slug": "list-hourly-workflow-activity",
+        "operation": "read",
+        "method": "GET",
+        "model": "workflowRun",
+        "documentationUrl": "https://mindcloud.co/docs/api/rest/actions/list-workflow-activity-hourly",
+        "native": {
+          "method": "GET",
+          "path": "/v2/workflow-activity/hourly",
+          "baseUrl": "https://connect.mindcloud.co",
+          "apiName": "REST",
+          "apiType": "rest",
+          "arguments": [
+            {
+              "key": "workflowId",
+              "name": "Workflow ID",
+              "dataType": "list",
+              "itemDataType": "string",
+              "location": "query",
+              "required": false,
+              "description": "Only rows of this workflow."
+            },
+            {
+              "key": "from",
+              "name": "From",
+              "dataType": "string",
+              "location": "query",
+              "required": false,
+              "description": "First hour of the window: an ISO 8601 date-time with a zone, or YYYY-MM-DD (midnight UTC). Defaults to 23 hours before the last hour."
+            },
+            {
+              "key": "to",
+              "name": "To",
+              "dataType": "string",
+              "location": "query",
+              "required": false,
+              "description": "Last hour of the window, included: an ISO 8601 date-time with a zone, or YYYY-MM-DD (the whole UTC day). Defaults to the current hour. A window covers at most 7 days."
+            }
+          ]
+        },
+        "supports": {
+          "pagination": true,
+          "filtering": false,
+          "sorting": false
+        },
+        "arguments": [
+          {
+            "key": "workflowId",
+            "name": "Workflow ID",
+            "dataType": "list",
+            "itemDataType": "string",
+            "required": false,
+            "description": "Only rows of this workflow.",
+            "example": "Wq3kZ8pLx2Nb"
+          },
+          {
+            "key": "from",
+            "name": "From",
+            "dataType": "string",
+            "required": false,
+            "description": "First hour of the window: an ISO 8601 date-time with a zone, or YYYY-MM-DD (midnight UTC). Defaults to 23 hours before the last hour.",
+            "example": "2026-12-01T00:00:00Z"
+          },
+          {
+            "key": "to",
+            "name": "To",
+            "dataType": "string",
+            "required": false,
+            "description": "Last hour of the window, included: an ISO 8601 date-time with a zone, or YYYY-MM-DD (the whole UTC day). Defaults to the current hour. A window covers at most 7 days.",
+            "example": "2026-12-02T15:00:00Z"
+          }
+        ],
+        "responseSchema": [
+          {
+            "key": "date",
+            "dataType": "date",
+            "description": "The UTC day of that hour (YYYY-MM-DD).",
+            "mockType": "date"
+          },
+          {
+            "key": "failedRuns",
+            "dataType": "number",
+            "description": "How many of those runs failed.",
+            "mockType": "number"
+          },
+          {
+            "key": "hour",
+            "dataType": "date",
+            "description": "The UTC hour the runs started, as the start of that hour.",
+            "mockType": "date"
+          },
+          {
+            "key": "id",
+            "dataType": "string",
+            "description": "A stable key for this row: one workflow in one hour.",
+            "mockType": "string"
+          },
+          {
+            "key": "recordsCreated",
+            "dataType": "number",
+            "description": "Records those runs logged as created.",
+            "mockType": "number"
+          },
+          {
+            "key": "recordsDeleted",
+            "dataType": "number",
+            "description": "Records those runs logged as deleted.",
+            "mockType": "number"
+          },
+          {
+            "key": "recordsRead",
+            "dataType": "number",
+            "description": "Records those runs logged as read.",
+            "mockType": "number"
+          },
+          {
+            "key": "recordsUpdated",
+            "dataType": "number",
+            "description": "Records those runs logged as updated.",
+            "mockType": "number"
+          },
+          {
+            "key": "runs",
+            "dataType": "number",
+            "description": "Runs of the workflow that started that hour, runs still going included.",
+            "mockType": "number"
+          },
+          {
+            "key": "tasks",
+            "dataType": "number",
+            "description": "Tasks those runs used, counted as Get Workflow Usage bills them.",
+            "mockType": "number"
+          },
+          {
+            "key": "workflowId",
+            "dataType": "string",
+            "description": "The workflow.",
             "mockType": "string"
           },
           {
@@ -361319,6 +361700,12 @@
             "key": "runs",
             "dataType": "number",
             "description": "Runs of the workflow that started that day.",
+            "mockType": "number"
+          },
+          {
+            "key": "tasks",
+            "dataType": "number",
+            "description": "Tasks those runs used, counted as Get Workflow Usage bills them. A day can differ from Get Workflow Usage until that day is complete.",
             "mockType": "number"
           },
           {

@@ -4,7 +4,7 @@ Manage MindCloud workflows, runs, connections, members, roles, environments, API
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/mindCloud/latest
 - **Category:** IT Operations / Integration & Automation
-- **Actions:** 44
+- **Actions:** 46
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor website:** https://mindcloud.co
 - **Vendor API docs:** https://mindcloud.co/docs/api/rest/introduction
@@ -22,7 +22,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/mindCloud/latest/actions/
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
-## Actions (44)
+## Actions (46)
 
 ### Api Key
 
@@ -139,6 +139,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/mindCloud/latest/actions/
 | --- | --- | --- |
 | [List All Runs](actions/list-all-runs.md) | GET |  |
 | [List Failed Runs](actions/list-failed-runs.md) | GET |  |
+| [List Hourly Workflow Activity](actions/list-hourly-workflow-activity.md) | GET |  |
 | [List Workflow Activity](actions/list-workflow-activity.md) | GET |  |
 
 ### Workflow Step
@@ -152,4 +153,10 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/mindCloud/latest/actions/
 | Action | Method | Description |
 | --- | --- | --- |
 | [Get Workflow Usage](actions/get-workflow-usage.md) | GET |  |
+
+### Workflows
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [List All Workflow Steps](actions/list-all-workflow-steps.md) | GET |  |
 

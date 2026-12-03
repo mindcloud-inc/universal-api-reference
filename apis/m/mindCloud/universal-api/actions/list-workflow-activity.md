@@ -58,6 +58,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
       "recordsRead": 1,
       "recordsUpdated": 1,
       "runs": 1,
+      "tasks": 1,
       "workflowId": "string",
       "workflowName": "Ava Chen"
     }
@@ -78,6 +79,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | `recordsRead` | number | Records those runs logged as read. |
 | `recordsUpdated` | number | Records those runs logged as updated. |
 | `runs` | number | Runs of the workflow that started that day. |
+| `tasks` | number | Tasks those runs used, counted as Get Workflow Usage bills them. A day can differ from Get Workflow Usage until that day is complete. |
 | `workflowId` | string | The workflow. |
 | `workflowName` | string | The workflow's current name. |
 

@@ -25,13 +25,13 @@
 | `CMDeposit` | body | `string` | yes | Deposit number. |
 | `Notes` | body | `string` | no | Optional notes. |
 | `__custom_fields` | body | `object` | no | User-defined values to set on the batch transaction header. |
-| `miscDistributions[]` | body | `array<object>` | no | Optional misc distribution rows for the receipt. |
+| `MiscDistributions[]` | body | `array<object>` | no | Optional misc distribution rows for the receipt. |
 | `LineItems[]` | body | `array<object>` | no | Optional receipt application rows. |
-| `MiscDistCode` | body | `string` | no | Misc distribution code. |
-| `DistDate` | body | `date` | no | Distribution date. Format: YYYY-MM-DD. |
-| `Description` | body | `string` | no | Optional misc distribution description. |
-| `Amount` | body | `string` | no | Misc distribution amount. |
-| `__custom_fields` | body | `object` | no | User-defined values to set on the misc distribution. |
+| `MiscDistributions[].MiscDistCode` | body | `string` | no | Misc distribution code. |
+| `MiscDistributions[].DistDate` | body | `date` | no | Distribution date. Format: YYYY-MM-DD. |
+| `MiscDistributions[].Description` | body | `string` | no | Optional misc distribution description. |
+| `MiscDistributions[].Amount` | body | `string` | no | Misc distribution amount. |
+| `MiscDistributions[].__custom_fields` | body | `object` | no | User-defined values to set on the misc distribution. |
 | `LineItems[].ARLine` | body | `number` | no | Optional line number. If omitted, Vista defaults the next ARLine number. |
 | `LineItems[].LineType` | body | `list<string>` | no | C applies payment to an invoice line. A applies funds on account. Accepted values: `A`, `C`. |
 | `LineItems[].ApplyMth` | body | `date` | no | Reference month for the transaction line being paid or for previously saved on-account funds. Format: YYYY-MM-01. |
@@ -45,7 +45,7 @@
 | `LineItems[].__custom_fields` | body | `object` | no | User-defined values to set on the receipt line item. |
 | `LineItems[].RecType` | body | `number` | no | Receivable type for on-account line items. Optional. |
 | `LineItems[].Description` | body | `string` | no | Optional description for on-account line items. |
-| `LineItems[].tax` | body | `object` | no | Optional tax details for on-account line items. |
-| `LineItems[].tax.TaxCode` | body | `string` | no | Optional tax code for on-account line items. |
-| `LineItems[].tax.TaxBasis` | body | `string` | no | Optional tax basis amount for on-account line items. |
-| `LineItems[].tax.TaxAmount` | body | `string` | no | Optional tax amount for on-account line items. |
+| `LineItems[].Tax` | body | `object` | no | Optional tax details for on-account line items. |
+| `LineItems[].Tax.TaxCode` | body | `string` | no | Optional tax code for on-account line items. |
+| `LineItems[].Tax.TaxBasis` | body | `string` | no | Optional tax basis amount for on-account line items. |
+| `LineItems[].Tax.TaxAmount` | body | `string` | no | Optional tax amount for on-account line items. |

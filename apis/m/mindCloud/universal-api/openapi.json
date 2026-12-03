@@ -3,7 +3,7 @@
   "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
   "info": {
     "title": "MindCloud Universal API",
-    "version": "0.0.23",
+    "version": "0.0.25",
     "description": "Manage MindCloud workflows, runs, connections, members, roles, environments, API keys, usage, and Universal API metadata."
   },
   "servers": [
@@ -4107,6 +4107,28 @@
             }
           },
           {
+            "name": "perWorkflow",
+            "in": "query",
+            "required": false,
+            "description": "Only the newest N runs of each workflow, 1 to 100. Pages through every workflow's latest runs with no 200-run cap; rows come grouped by workflow.",
+            "schema": {
+              "type": "number",
+              "description": "Only the newest N runs of each workflow, 1 to 100. Pages through every workflow's latest runs with no 200-run cap; rows come grouped by workflow.",
+              "example": 20
+            }
+          },
+          {
+            "name": "updatedFrom",
+            "in": "query",
+            "required": false,
+            "description": "Only runs that changed at or after this time (ISO 8601 with a zone): started, made progress or finished. With Per Workflow, any time in the last 7 days; without it, the last 2 hours.",
+            "schema": {
+              "type": "string",
+              "description": "Only runs that changed at or after this time (ISO 8601 with a zone): started, made progress or finished. With Per Workflow, any time in the last 7 days; without it, the last 2 hours.",
+              "example": "2026-12-02T14:30:00Z"
+            }
+          },
+          {
             "name": "limit",
             "in": "query",
             "required": false,
@@ -4220,6 +4242,11 @@
                             "type": "string",
                             "description": "The app that triggered the run."
                           },
+                          "updatedOn": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "When the run last changed: when it finished, or for a run still going, its last progress."
+                          },
                           "version": {
                             "type": "string",
                             "description": "The workflow version that ran, or draft."
@@ -4231,6 +4258,320 @@
                           "workflowId": {
                             "type": "string",
                             "description": "The workflow this run belongs to."
+                          },
+                          "workflowName": {
+                            "type": "string",
+                            "description": "The workflow's current name."
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The MindCloud API key is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The API key or connection cannot access this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The action failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/universal/mindCloud/latest/actions/list-all-workflow-steps": {
+      "get": {
+        "operationId": "mindCloud.list-all-workflow-steps",
+        "summary": "List All Workflow Steps",
+        "externalDocs": {
+          "url": "https://mindcloud.co/docs/universal/rest/mindCloud/latest/actions/list-all-workflow-steps"
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "connectionId",
+            "in": "query",
+            "required": true,
+            "description": "The MindCloud connection ID for this app.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "workflowId",
+            "in": "query",
+            "required": false,
+            "description": "Only steps of this workflow.",
+            "schema": {
+              "type": "string",
+              "description": "Only steps of this workflow.",
+              "example": "Wq3kZ8pLx2Nb"
+            }
+          },
+          {
+            "name": "isTrigger",
+            "in": "query",
+            "required": false,
+            "description": "True for triggers only, false for steps only.",
+            "schema": {
+              "type": "boolean",
+              "description": "True for triggers only, false for steps only."
+            }
+          },
+          {
+            "name": "operation",
+            "in": "query",
+            "required": false,
+            "description": "Only steps whose action does this to records in its app.",
+            "schema": {
+              "type": "string",
+              "description": "Only steps whose action does this to records in its app.",
+              "enum": [
+                "create",
+                "delete",
+                "read",
+                "update"
+              ]
+            }
+          },
+          {
+            "name": "appSlug",
+            "in": "query",
+            "required": false,
+            "description": "Only steps that run this app or built-in type.",
+            "schema": {
+              "type": "string",
+              "description": "Only steps that run this app or built-in type.",
+              "example": "hubspot",
+              "x-mindcloud-advanced": true
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of records to return.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Number of records to skip before returning results.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated response fields to include.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "actionId": {
+                            "type": "string",
+                            "description": "The app action the step runs, or the app event a trigger listens for."
+                          },
+                          "actionName": {
+                            "type": "string",
+                            "description": "The action's display name."
+                          },
+                          "appName": {
+                            "type": "string",
+                            "description": "The app's display name. Empty for a built-in type."
+                          },
+                          "appSlug": {
+                            "type": "string",
+                            "description": "The app the step runs, or the built-in type, like iterate or schedule."
+                          },
+                          "createdOn": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "When the step was added."
+                          },
+                          "functionId": {
+                            "type": "string",
+                            "description": "The function the step calls, if any."
+                          },
+                          "id": {
+                            "type": "string",
+                            "description": "The step's id, stable across edits."
+                          },
+                          "isConfigured": {
+                            "type": "boolean",
+                            "description": "True when every required setting of the step is filled in."
+                          },
+                          "isDisabled": {
+                            "type": "boolean",
+                            "description": "True when the step is turned off and skipped."
+                          },
+                          "isTrigger": {
+                            "type": "boolean",
+                            "description": "True for a trigger, which starts the workflow. A schedule trigger's name says when it runs."
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "The step's name."
+                          },
+                          "operation": {
+                            "type": "string",
+                            "description": "What the step's action does to records in its app: read, create, update or delete. Empty for a trigger, a built-in type, and an action that does not say."
+                          },
+                          "updatedOn": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "When the step was last changed."
+                          },
+                          "workflowId": {
+                            "type": "string",
+                            "description": "The workflow the step belongs to."
                           },
                           "workflowName": {
                             "type": "string",
@@ -5142,6 +5483,292 @@
                           "workflowId": {
                             "type": "string",
                             "description": "The workflow this run belongs to."
+                          },
+                          "workflowName": {
+                            "type": "string",
+                            "description": "The workflow's current name."
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The MindCloud API key is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The API key or connection cannot access this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The action failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/universal/mindCloud/latest/actions/list-hourly-workflow-activity": {
+      "get": {
+        "operationId": "mindCloud.list-hourly-workflow-activity",
+        "summary": "List Hourly Workflow Activity",
+        "externalDocs": {
+          "url": "https://mindcloud.co/docs/universal/rest/mindCloud/latest/actions/list-hourly-workflow-activity"
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "connectionId",
+            "in": "query",
+            "required": true,
+            "description": "The MindCloud connection ID for this app.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "workflowId",
+            "in": "query",
+            "required": false,
+            "description": "Only rows of this workflow.",
+            "schema": {
+              "type": "string",
+              "description": "Only rows of this workflow.",
+              "example": "Wq3kZ8pLx2Nb"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "description": "First hour of the window: an ISO 8601 date-time with a zone, or YYYY-MM-DD (midnight UTC). Defaults to 23 hours before the last hour.",
+            "schema": {
+              "type": "string",
+              "description": "First hour of the window: an ISO 8601 date-time with a zone, or YYYY-MM-DD (midnight UTC). Defaults to 23 hours before the last hour.",
+              "example": "2026-12-01T00:00:00Z"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "description": "Last hour of the window, included: an ISO 8601 date-time with a zone, or YYYY-MM-DD (the whole UTC day). Defaults to the current hour. A window covers at most 7 days.",
+            "schema": {
+              "type": "string",
+              "description": "Last hour of the window, included: an ISO 8601 date-time with a zone, or YYYY-MM-DD (the whole UTC day). Defaults to the current hour. A window covers at most 7 days.",
+              "example": "2026-12-02T15:00:00Z"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of records to return.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Number of records to skip before returning results.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated response fields to include.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "The UTC day of that hour (YYYY-MM-DD)."
+                          },
+                          "failedRuns": {
+                            "type": "number",
+                            "description": "How many of those runs failed."
+                          },
+                          "hour": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "The UTC hour the runs started, as the start of that hour."
+                          },
+                          "id": {
+                            "type": "string",
+                            "description": "A stable key for this row: one workflow in one hour."
+                          },
+                          "recordsCreated": {
+                            "type": "number",
+                            "description": "Records those runs logged as created."
+                          },
+                          "recordsDeleted": {
+                            "type": "number",
+                            "description": "Records those runs logged as deleted."
+                          },
+                          "recordsRead": {
+                            "type": "number",
+                            "description": "Records those runs logged as read."
+                          },
+                          "recordsUpdated": {
+                            "type": "number",
+                            "description": "Records those runs logged as updated."
+                          },
+                          "runs": {
+                            "type": "number",
+                            "description": "Runs of the workflow that started that hour, runs still going included."
+                          },
+                          "tasks": {
+                            "type": "number",
+                            "description": "Tasks those runs used, counted as Get Workflow Usage bills them."
+                          },
+                          "workflowId": {
+                            "type": "string",
+                            "description": "The workflow."
                           },
                           "workflowName": {
                             "type": "string",
@@ -6960,6 +7587,10 @@
                           "runs": {
                             "type": "number",
                             "description": "Runs of the workflow that started that day."
+                          },
+                          "tasks": {
+                            "type": "number",
+                            "description": "Tasks those runs used, counted as Get Workflow Usage bills them. A day can differ from Get Workflow Usage until that day is complete."
                           },
                           "workflowId": {
                             "type": "string",

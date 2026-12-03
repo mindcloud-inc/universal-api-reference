@@ -42,6 +42,8 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | `workflowId` | list<string> | no | Only runs of this workflow. Example: `Wq3kZ8pLx2Nb`. |
 | `status` | list<string> | no | Only runs with this status. One of: `cancelled`, `cancelling`, `failed`, `finished`, `interrupted`, `limitExceeded`, `running`, `waiting`. |
 | `from` | string | no | Only runs that started at or after this time, within the last 7 days: YYYY-MM-DD (midnight UTC) or an ISO 8601 date-time with a zone. Defaults to midnight UTC 7 days ago. Example: `2026-11-20`. |
+| `perWorkflow` | number | no | Only the newest N runs of each workflow, 1 to 100. Pages through every workflow's latest runs with no 200-run cap; rows come grouped by workflow. Example: `20`. |
+| `updatedFrom` | string | no | Only runs that changed at or after this time (ISO 8601 with a zone): started, made progress or finished. With Per Workflow, any time in the last 7 days; without it, the last 2 hours. Example: `2026-12-02T14:30:00Z`. |
 
 ## Response
 
@@ -65,6 +67,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
       "status": "string",
       "summary": "string",
       "triggerAppSlug": "string",
+      "updatedOn": "2026-05-07T12:00:00.000Z",
       "version": "string",
       "warningCount": 1,
       "workflowId": "string",
@@ -94,6 +97,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | `status` | string | Where the run stands or how it ended: waiting, running, finished, failed, cancelled, interrupted, limitExceeded, or cancelling. |
 | `summary` | string | A short summary of what the run did. For a failed or interrupted run, why it stopped. Empty while it runs. |
 | `triggerAppSlug` | string | The app that triggered the run. |
+| `updatedOn` | date | When the run last changed: when it finished, or for a run still going, its last progress. |
 | `version` | string | The workflow version that ran, or draft. |
 | `warningCount` | number | How many warnings the run logged. |
 | `workflowId` | string | The workflow this run belongs to. |

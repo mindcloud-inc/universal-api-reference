@@ -4,7 +4,7 @@ Viewpoint Vista through the MindCloud Universal API.
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/viewpointVista/latest
 - **Category:** Commerce / ERP
-- **Actions:** 86
+- **Actions:** 87
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor API docs:** https://direct-api.xchange.trimble.com/reference/setup
 
@@ -21,7 +21,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/viewpointVista/latest/act
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
-## Actions (86)
+## Actions (87)
 
 ### Accounts Payable
 
@@ -36,6 +36,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/viewpointVista/latest/act
 | --- | --- | --- |
 | [Create Customer Action](actions/create-customer-action.md) | POST |  |
 | [List AR Objects](actions/list-ar-objects.md) | GET | Represents data found in Viewpoint® Vista™ AR programs |
+| [Remove AR Batch Entry](actions/remove-ar-batch-entry.md) | POST |  |
 | [Search AR Objects](actions/search-ar-objects.md) | GET | Search objects found in the Viewpoint® Vista™ Accounts Receivable (AR) programs. |
 | [Update Customer Action](actions/update-customer-action.md) | PUT |  |
 | [Update Vendor](actions/update-vendor.md) | PUT |  |
