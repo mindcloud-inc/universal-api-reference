@@ -32,6 +32,12 @@ Shared headers:
 | --- | --- |
 | `Content-Type` | `application/json` |
 
+Shared parameters:
+
+| Parameter | Location | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `xCompanyId` | query | `string` | no | Optional. Id of the organization to act in, sent as the X-Company-Id header. Leave empty to act in the API key's own organization. The key needs "Use this key across all of your organizations" on, or the organization must be a child of the key's organization. |
+
 Response data is read from `data`.
 
 ## Pagination
