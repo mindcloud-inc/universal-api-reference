@@ -7,7 +7,7 @@ Connect to SharePoint sites, lists, drives, files, and permissions through Micro
 - **Actions:** 27
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor website:** https://www.microsoft.com/microsoft-365/sharepoint/collaboration
-- **Vendor API docs:** https://learn.microsoft.com/en-us/graph/api/resources/sharepoint?view=graph-rest-1.0
+- **Vendor API docs:** https://learn.microsoft.com/en-us/graph/sharepoint-concept-overview
 
 ## Quickstart
 

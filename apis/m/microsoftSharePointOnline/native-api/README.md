@@ -2,7 +2,7 @@
 
 A consolidated summary of Microsoft SharePoint Online's API configuration and 17 documented operations, with links to official documentation.
 
-- **Official docs:** https://learn.microsoft.com/en-us/graph/api/resources/sharepoint?view=graph-rest-1.0
+- **Official docs:** https://learn.microsoft.com/en-us/graph/sharepoint-concept-overview
 - **API base URL:** `https://graph.microsoft.com`
 
 ## Authentication

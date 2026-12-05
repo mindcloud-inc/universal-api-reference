@@ -40,15 +40,19 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
 | `stringSearch` | string | no | Search by a person's identifying text. |
-| `entitySearch[]` | array<string> | no | Limit the search to Fleetworthy location IDs. |
-| `isActive` | boolean | no | Return active people when enabled. Default: `true`. |
-| `sortBy[]` | array<string> | no |  |
+| `entitySearch[]` | array<string> | no | Limit the search to Fleetworthy location IDs. Default: `[]`. |
+| `isActive` | boolean | no | Enabled searches active people. Disabled searches inactive people. Historical migration records may be inactive. Default: `true`. |
+| `sortBy[]` | array<string> | no | Default: `[]`. |
 
 ### Advanced
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
 | `advancedFilter` | object | no | Optional Fleetworthy person filter object, such as firstName, lastName, email, or SocialSecurityNumberLastFour. |
+| `advancedFilter.personNumber` | string | no | Fleetworthy person number. Preserve leading zeros, for example 000114092. |
+| `advancedFilter.firstName` | string | no | Match the person's first name. |
+| `advancedFilter.lastName` | string | no | Match the person's last name. |
+| `sortDesc[]` | array | no | Sort directions corresponding to Sort By. Leave empty when no sorting is requested. Default: `[]`. |
 
 ## Response
 
@@ -57,14 +61,21 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
   "success": true,
   "data": [
     {
-      "displayId": "string",
-      "email": "ava@example.com",
       "firstName": "Ava",
-      "id": "string",
       "isActive": true,
+      "jobClassName": "Ava Chen",
+      "lastChangedDate": "string",
       "lastName": "Chen",
-      "needsAttention": true,
-      "personNumber": "string"
+      "licenseNumber": "string",
+      "licenseState": "string",
+      "locationId": "string",
+      "locationName": "Ava Chen",
+      "needsAttention": 1,
+      "personDisplayId": "string",
+      "personId": "string",
+      "personNumber": "string",
+      "personStatusChangeDate": "string",
+      "personStatusName": "Ava Chen"
     }
   ],
   "meta": {}
@@ -75,14 +86,21 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 | Key | Type | Description |
 | --- | --- | --- |
-| `displayId` | string | Fleetworthy person display identifier. |
-| `email` | string | Person email address. |
-| `firstName` | string | Person first name. |
-| `id` | string | Fleetworthy person identifier. |
-| `isActive` | boolean | Whether the person is active. |
-| `lastName` | string | Person last name. |
-| `needsAttention` | boolean | Whether the person needs compliance attention. |
-| `personNumber` | string | Fleetworthy person number. |
+| `firstName` | string |  |
+| `isActive` | boolean |  |
+| `jobClassName` | string |  |
+| `lastChangedDate` | string |  |
+| `lastName` | string |  |
+| `licenseNumber` | string |  |
+| `licenseState` | string |  |
+| `locationId` | string |  |
+| `locationName` | string |  |
+| `needsAttention` | number |  |
+| `personDisplayId` | string |  |
+| `personId` | string |  |
+| `personNumber` | string |  |
+| `personStatusChangeDate` | string |  |
+| `personStatusName` | string |  |
 
 ## Native endpoint
 

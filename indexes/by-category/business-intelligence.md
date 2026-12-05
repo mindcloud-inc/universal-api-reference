@@ -1,6 +1,6 @@
 # Business Intelligence apps
 
-384 apps in the Business Intelligence category, with MindCloud's generated Universal API reference and the vendor's native documentation where available.
+385 apps in the Business Intelligence category, with MindCloud's generated Universal API reference and the vendor's native documentation where available.
 
 - **AccuWeather** · [Universal API reference](../../apis/a/accuWeather/universal-api) · [Native API reference](../../apis/a/accuWeather/native-api) · [Native API docs](https://developer.accuweather.com/documentation/overview)
 - **ActiveMerge** · [Universal API reference](../../apis/a/activeMerge/universal-api) · [Native API reference](../../apis/a/activeMerge/native-api) · [Native API docs](https://app.activemerge.com/api/documentation)
@@ -331,6 +331,7 @@
 - **Sisense** · [Universal API reference](../../apis/s/sisense/universal-api) · [Native API reference](../../apis/s/sisense/native-api) · [Native API docs](https://developer.sisense.com/guides/restApi/using-rest-api.html)
 - **Smarty-streets** · [Universal API reference](../../apis/s/smartyStreets/universal-api) · [Native API reference](../../apis/s/smartyStreets/native-api) · [Native API docs](https://www.smarty.com/docs)
 - **Směnné kurzy ČNB** · [Universal API reference](../../apis/s/smnnKurzyNB/universal-api) · [Native API reference](../../apis/s/smnnKurzyNB/native-api) · [Native API docs](https://api.cnb.cz/cnbapi/swagger-ui.html)
+- **Snowflake** · [Universal API reference](../../apis/s/snowflakeSQL/universal-api) · [Native API reference](../../apis/s/snowflakeSQL/native-api) · [Native API docs](https://docs.snowflake.com/en/developer-guide/snowflake-rest-api/reference)
 - **Société.com** · [Universal API reference](../../apis/s/socitcom/universal-api) · [Native API reference](../../apis/s/socitcom/native-api) · [Native API docs](https://api.societe.com/apisite/documentations/v1/documentation-api.html)
 - **SpamCheck.ai** · [Universal API reference](../../apis/s/spamCheckai/universal-api) · [Native API reference](../../apis/s/spamCheckai/native-api) · [Native API docs](https://app.spamcheck.ai/api_docs/index.html)
 - **Speak Ai** · [Universal API reference](../../apis/s/speakAi/universal-api) · [Native API reference](../../apis/s/speakAi/native-api) · [Native API docs](https://docs.speakai.co/)

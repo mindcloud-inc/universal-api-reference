@@ -33,11 +33,11 @@ Shared headers:
 | --- | --- |
 | `Accept` | `application/json` |
 
-Responses from this API use JSON.
+Responses from this API use JSON. The current page number is read from `page`.
 
 ## Pagination
 
-Use `itemsPerPage` in the request body to set the page size. Use `page` in the request body to choose the page; numbering starts at 0.
+Use `itemsPerPage` in the request body to set the page size. Use `page` in the request body to choose the page; numbering starts at 1.
 
 ## Endpoints (33 documented)
 
@@ -61,7 +61,7 @@ Use `itemsPerPage` in the request body to set the page size. Use `page` in the r
 | [Get Asset Procurement Information](actions/get-asset-procurement-information.md) | `GET /assets/procurement/:assetId` | [docs](https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=get-assets-procurement-assetid) |
 | [Get Asset Schema](actions/get-asset-schema.md) | `GET /assets/bulk/import/asset-schema` | [docs](https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=get-assets-bulk-import-asset-schema) |
 | [Get Asset Specification](actions/get-asset-specification.md) | `GET /asset-specifications/:assetSpecificationId` | [docs](https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=get-asset-specifications-assetspecificationid) |
-| [Get People Client Metadata](actions/get-people-client-metadata.md) | `GET /people/client-metadata/{clientIdOrDisplayId}` | [docs](https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=get-people-client-metadata-clientidordisplayid) |
+| [Get People Client Metadata](actions/get-people-client-metadata.md) | `GET /people/client-metadata/:clientIdOrDisplayId` | [docs](https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=get-people-client-metadata-clientidordisplayid) |
 | [Get People Import Progress](actions/get-people-import-progress.md) | `GET /people-bulk/import/progress/:importProcessId` | [docs](https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=get-people-bulk-import-progress-importprocessid) |
 | [Get Person](actions/get-person.md) | `GET /people/:personIdOrDisplayId` | [docs](https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=get-people-personidordisplayid) |
 | [Get Person File Info](actions/get-person-file-info.md) | `GET /people/file-info` | [docs](https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=get-people-file-info) |
@@ -70,7 +70,7 @@ Use `itemsPerPage` in the request body to set the page size. Use `page` in the r
 | [List Asset Notes](actions/list-asset-notes.md) | `GET /assets/notes/by-asset-id/:assetId` | [docs](https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=get-assets-notes-by-asset-id-assetid) |
 | [List Asset Specification History](actions/list-asset-specification-history.md) | `GET /asset-specifications/:assetSpecificationId/history` | [docs](https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=get-asset-specifications-assetspecificationid-history) |
 | [List Person Company Documents](actions/list-person-company-documents.md) | `GET /people-documents/company/:personId` | [docs](https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=get-people-documents-company-personid) |
-| [List Person Regulated Documents](actions/list-person-regulated-documents.md) | `GET /people-documents/regulated/{personId}` | [docs](https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=get-people-documents-regulated-personid) |
+| [List Person Regulated Documents](actions/list-person-regulated-documents.md) | `GET /people-documents/regulated/:personId` | [docs](https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=get-people-documents-regulated-personid) |
 | [List Report Runs](actions/list-report-runs.md) | `GET /reporting/report-runs/:reportDisplayId` | [docs](https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=get-reporting-report-runs-reportdisplayid) |
 | [List Reporting Configurations](actions/list-reporting-configurations.md) | `GET /reporting/configs` | [docs](https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=get-reporting-configs) |
 | [Search People](actions/search-people.md) | `POST /people-bulk/search` | [docs](https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=post-people-bulk-search) |

@@ -7,6 +7,14 @@
 - **Base URL:** `https://apis.fleetworthy.com/compliance-api/v1`
 - **Official documentation:** [Upload Person File](https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=post-people-files)
 
+## Headers
+
+Send these additional headers for this operation:
+
+| Header | Value |
+| --- | --- |
+| `Content-Type` | `multipart/form-data` |
+
 ## Parameters
 
 | Parameter | Location | Type | Required | Description |

@@ -25,6 +25,10 @@ Send these additional headers for this operation:
 | --- | --- | --- | --- | --- |
 | `stringSearch` | body | `string` | no | Search by a person's identifying text. |
 | `entitySearch[]` | body | `array<string>` | no | Limit the search to Fleetworthy location IDs. |
-| `isActive` | body | `boolean` | no | Return active people when enabled. |
+| `isActive` | body | `boolean` | no | Enabled searches active people. Disabled searches inactive people. Historical migration records may be inactive. |
 | `advancedFilter` | body | `object` | no | Optional Fleetworthy person filter object, such as firstName, lastName, email, or SocialSecurityNumberLastFour. |
+| `advancedFilter.personNumber` | body | `string` | no | Fleetworthy person number. Preserve leading zeros, for example 000114092. |
+| `advancedFilter.firstName` | body | `string` | no | Match the person's first name. |
+| `advancedFilter.lastName` | body | `string` | no | Match the person's last name. |
 | `sortBy[]` | body | `array<string>` | no | — |
+| `sortDesc[]` | body | `array` | no | Sort directions corresponding to Sort By. Leave empty when no sorting is requested. |

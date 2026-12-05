@@ -7,7 +7,7 @@ Access Microsoft SharePoint Online sites, document libraries, files, folders, li
 - **Actions:** 17
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor website:** https://www.microsoft.com/microsoft-365/sharepoint/collaboration
-- **Vendor API docs:** https://learn.microsoft.com/en-us/graph/api/resources/sharepoint?view=graph-rest-1.0
+- **Vendor API docs:** https://learn.microsoft.com/en-us/graph/sharepoint-concept-overview
 
 ## Quickstart
 

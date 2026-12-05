@@ -68,5 +68,5 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 ## Native endpoint
 
-Through the native Fleetworthy API, this operation is `GET /people/client-metadata/{clientIdOrDisplayId}` (base URL `https://apis.fleetworthy.com/compliance-api/v1`). The Universal API call above is translated to it by MindCloud, including authentication. See the [native action reference](../../native-api/actions/get-people-client-metadata.md) for the provider-specific parameters and requirements.
+Through the native Fleetworthy API, this operation is `GET /people/client-metadata/:clientIdOrDisplayId` (base URL `https://apis.fleetworthy.com/compliance-api/v1`). The Universal API call above is translated to it by MindCloud, including authentication. See the [native action reference](../../native-api/actions/get-people-client-metadata.md) for the provider-specific parameters and requirements.
 

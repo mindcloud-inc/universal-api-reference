@@ -1,6 +1,6 @@
 # API specifications
 
-Machine-readable API descriptions for 3242 apps. Universal API specifications are generated from the same action definitions as this reference; Native API links point to specifications published by each provider.
+Machine-readable API descriptions for 3243 apps. Universal API specifications are generated from the same action definitions as this reference; Native API links point to specifications published by each provider.
 
 | App | Universal API | Native API |
 | --- | --- | --- |
@@ -2533,6 +2533,7 @@ Machine-readable API descriptions for 3242 apps. Universal API specifications ar
 | [Snapchat Lead Generation](../apis/s/snapchatLeadGeneration) | [OpenAPI 3.1](../apis/s/snapchatLeadGeneration/universal-api/openapi.json) |  |
 | [Snappy](../apis/s/snappy) | [OpenAPI 3.1](../apis/s/snappy/universal-api/openapi.json) |  |
 | [Sniffmail](../apis/s/sniffmail) | [OpenAPI 3.1](../apis/s/sniffmail/universal-api/openapi.json) |  |
+| [Snowflake](../apis/s/snowflakeSQL) | [OpenAPI 3.1](../apis/s/snowflakeSQL/universal-api/openapi.json) |  |
 | [Snyk](../apis/s/snyk) | [OpenAPI 3.1](../apis/s/snyk/universal-api/openapi.json) | [Provider OpenAPI](https://apidocs.snyk.io/?version=2025-11-05) |
 | [Socialbu](../apis/s/socialbu) | [OpenAPI 3.1](../apis/s/socialbu/universal-api/openapi.json) | [Provider OpenAPI](https://socialbu.com/openapi.yaml) |
 | [Social Intents](../apis/s/socialIntents) | [OpenAPI 3.1](../apis/s/socialIntents/universal-api/openapi.json) |  |

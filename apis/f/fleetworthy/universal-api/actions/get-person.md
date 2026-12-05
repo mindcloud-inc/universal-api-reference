@@ -45,12 +45,13 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
   "success": true,
   "data": [
     {
-      "clientRootLocationId": "string",
-      "displayId": "string",
-      "generalInfo": {},
-      "id": "string",
-      "jobClass": {},
-      "locationId": "string"
+      "generalInfo": {
+        "firstName": "Ava",
+        "lastName": "Chen",
+        "personId": "string",
+        "personNumber": "string",
+        "statusName": "Ava Chen"
+      }
     }
   ],
   "meta": {}
@@ -61,12 +62,11 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 | Key | Type | Description |
 | --- | --- | --- |
-| `clientRootLocationId` | string | Client root location identifier. |
-| `displayId` | string | Fleetworthy display identifier. |
-| `generalInfo` | object | Core person identity and contact details. |
-| `id` | string | Fleetworthy person identifier. |
-| `jobClass` | object | The person's Fleetworthy job classification. |
-| `locationId` | string | Assigned Fleetworthy location identifier. |
+| `generalInfo.firstName` | string |  |
+| `generalInfo.lastName` | string |  |
+| `generalInfo.personId` | string |  |
+| `generalInfo.personNumber` | string |  |
+| `generalInfo.statusName` | string |  |
 
 ## Native endpoint
 

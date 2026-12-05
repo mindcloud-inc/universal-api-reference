@@ -159227,7 +159227,7 @@
     "websiteUrl": "https://www.fleetworthy.com",
     "nativeBaseUrl": "https://www.fleetworthy.com",
     "nativeDocumentationUrl": "https://developer.fleetworthy.com/api-details",
-    "version": "0.0.6",
+    "version": "0.0.7",
     "authentication": [
       {
         "type": "custom",
@@ -159301,12 +159301,13 @@
             "type": "page",
             "parameter": "page",
             "location": "body",
-            "pageStartIndex": "0"
+            "pageStartIndex": "1"
           }
         },
         "responses": [
           {
-            "parser": "auto"
+            "parser": "auto",
+            "currentPageKey": "page"
           }
         ]
       }
@@ -160163,7 +160164,7 @@
         "documentationUrl": "https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=get-people-client-metadata-clientidordisplayid",
         "native": {
           "method": "GET",
-          "path": "/people/client-metadata/{clientIdOrDisplayId}",
+          "path": "/people/client-metadata/:clientIdOrDisplayId",
           "baseUrl": "https://apis.fleetworthy.com/compliance-api/v1",
           "apiType": "rest",
           "arguments": [
@@ -160293,39 +160294,28 @@
         ],
         "responseSchema": [
           {
-            "key": "clientRootLocationId",
+            "key": "generalInfo.firstName",
             "dataType": "string",
-            "description": "Client root location identifier.",
             "mockType": "string"
           },
           {
-            "key": "displayId",
+            "key": "generalInfo.lastName",
             "dataType": "string",
-            "description": "Fleetworthy display identifier.",
             "mockType": "string"
           },
           {
-            "key": "generalInfo",
-            "dataType": "object",
-            "description": "Core person identity and contact details.",
-            "mockType": "object"
-          },
-          {
-            "key": "id",
+            "key": "generalInfo.personId",
             "dataType": "string",
-            "description": "Fleetworthy person identifier.",
             "mockType": "string"
           },
           {
-            "key": "jobClass",
-            "dataType": "object",
-            "description": "The person's Fleetworthy job classification.",
-            "mockType": "object"
+            "key": "generalInfo.personNumber",
+            "dataType": "string",
+            "mockType": "string"
           },
           {
-            "key": "locationId",
+            "key": "generalInfo.statusName",
             "dataType": "string",
-            "description": "Assigned Fleetworthy location identifier.",
             "mockType": "string"
           }
         ]
@@ -160642,7 +160632,7 @@
         "documentationUrl": "https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=get-people-documents-regulated-personid",
         "native": {
           "method": "GET",
-          "path": "/people-documents/regulated/{personId}",
+          "path": "/people-documents/regulated/:personId",
           "baseUrl": "https://apis.fleetworthy.com/compliance-api/v1",
           "apiType": "rest",
           "arguments": [
@@ -160833,7 +160823,7 @@
               "dataType": "boolean",
               "location": "body",
               "required": false,
-              "description": "Return active people when enabled."
+              "description": "Enabled searches active people. Disabled searches inactive people. Historical migration records may be inactive."
             },
             {
               "key": "advancedFilter",
@@ -160844,12 +160834,44 @@
               "description": "Optional Fleetworthy person filter object, such as firstName, lastName, email, or SocialSecurityNumberLastFour."
             },
             {
+              "key": "advancedFilter.personNumber",
+              "name": "Person Number",
+              "dataType": "string",
+              "location": "body",
+              "required": false,
+              "description": "Fleetworthy person number. Preserve leading zeros, for example 000114092."
+            },
+            {
+              "key": "advancedFilter.firstName",
+              "name": "First Name",
+              "dataType": "string",
+              "location": "body",
+              "required": false,
+              "description": "Match the person's first name."
+            },
+            {
+              "key": "advancedFilter.lastName",
+              "name": "Last Name",
+              "dataType": "string",
+              "location": "body",
+              "required": false,
+              "description": "Match the person's last name."
+            },
+            {
               "key": "sortBy[]",
               "name": "Sort By",
               "dataType": "array",
               "itemDataType": "string",
               "location": "body",
               "required": false
+            },
+            {
+              "key": "sortDesc[]",
+              "name": "Sort Descending",
+              "dataType": "array",
+              "location": "body",
+              "required": false,
+              "description": "Sort directions corresponding to Sort By. Leave empty when no sorting is requested."
             }
           ]
         },
@@ -160872,14 +160894,15 @@
             "dataType": "array",
             "itemDataType": "string",
             "required": false,
-            "description": "Limit the search to Fleetworthy location IDs."
+            "description": "Limit the search to Fleetworthy location IDs.",
+            "defaultValue": []
           },
           {
             "key": "isActive",
             "name": "Active Only",
             "dataType": "boolean",
             "required": false,
-            "description": "Return active people when enabled.",
+            "description": "Enabled searches active people. Disabled searches inactive people. Historical migration records may be inactive.",
             "defaultValue": "true"
           },
           {
@@ -160891,60 +160914,121 @@
             "description": "Optional Fleetworthy person filter object, such as firstName, lastName, email, or SocialSecurityNumberLastFour."
           },
           {
+            "key": "advancedFilter.personNumber",
+            "name": "Person Number",
+            "dataType": "string",
+            "required": false,
+            "advanced": true,
+            "description": "Fleetworthy person number. Preserve leading zeros, for example 000114092."
+          },
+          {
+            "key": "advancedFilter.firstName",
+            "name": "First Name",
+            "dataType": "string",
+            "required": false,
+            "advanced": true,
+            "description": "Match the person's first name."
+          },
+          {
+            "key": "advancedFilter.lastName",
+            "name": "Last Name",
+            "dataType": "string",
+            "required": false,
+            "advanced": true,
+            "description": "Match the person's last name."
+          },
+          {
             "key": "sortBy[]",
             "name": "Sort By",
             "dataType": "array",
             "itemDataType": "string",
-            "required": false
+            "required": false,
+            "defaultValue": []
+          },
+          {
+            "key": "sortDesc[]",
+            "name": "Sort Descending",
+            "dataType": "array",
+            "required": false,
+            "advanced": true,
+            "description": "Sort directions corresponding to Sort By. Leave empty when no sorting is requested.",
+            "defaultValue": []
           }
         ],
         "responseSchema": [
           {
-            "key": "displayId",
-            "dataType": "string",
-            "description": "Fleetworthy person display identifier.",
-            "mockType": "string"
-          },
-          {
-            "key": "email",
-            "dataType": "string",
-            "description": "Person email address.",
-            "mockType": "string"
-          },
-          {
             "key": "firstName",
             "dataType": "string",
-            "description": "Person first name.",
-            "mockType": "string"
-          },
-          {
-            "key": "id",
-            "dataType": "string",
-            "description": "Fleetworthy person identifier.",
             "mockType": "string"
           },
           {
             "key": "isActive",
             "dataType": "boolean",
-            "description": "Whether the person is active.",
             "mockType": "boolean"
+          },
+          {
+            "key": "jobClassName",
+            "dataType": "string",
+            "mockType": "string"
+          },
+          {
+            "key": "lastChangedDate",
+            "dataType": "string",
+            "mockType": "string"
           },
           {
             "key": "lastName",
             "dataType": "string",
-            "description": "Person last name.",
+            "mockType": "string"
+          },
+          {
+            "key": "licenseNumber",
+            "dataType": "string",
+            "mockType": "string"
+          },
+          {
+            "key": "licenseState",
+            "dataType": "string",
+            "mockType": "string"
+          },
+          {
+            "key": "locationId",
+            "dataType": "string",
+            "mockType": "string"
+          },
+          {
+            "key": "locationName",
+            "dataType": "string",
             "mockType": "string"
           },
           {
             "key": "needsAttention",
-            "dataType": "boolean",
-            "description": "Whether the person needs compliance attention.",
-            "mockType": "boolean"
+            "dataType": "number",
+            "mockType": "number"
+          },
+          {
+            "key": "personDisplayId",
+            "dataType": "string",
+            "mockType": "string"
+          },
+          {
+            "key": "personId",
+            "dataType": "string",
+            "mockType": "string"
           },
           {
             "key": "personNumber",
             "dataType": "string",
-            "description": "Fleetworthy person number.",
+            "mockType": "string"
+          },
+          {
+            "key": "personStatusChangeDate",
+            "dataType": "string",
+            "mockType": "string"
+          },
+          {
+            "key": "personStatusName",
+            "dataType": "string",
             "mockType": "string"
           }
         ]
@@ -161080,6 +161164,12 @@
           "path": "/people/files",
           "baseUrl": "https://apis.fleetworthy.com/compliance-api/v1",
           "apiType": "rest",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "multipart/form-data"
+            }
+          ],
           "arguments": [
             {
               "key": "LocationId",
@@ -327972,7 +328062,7 @@
     "name": "FTP",
     "slug": "ftp",
     "nativeDocumentationUrl": "https://www.npmjs.com/package/ftp",
-    "version": "0.0.9",
+    "version": "0.0.10",
     "authentication": [
       {
         "type": "ftp",

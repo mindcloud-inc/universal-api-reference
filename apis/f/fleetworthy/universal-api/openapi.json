@@ -3,7 +3,7 @@
   "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
   "info": {
     "title": "Fleetworthy Universal API",
-    "version": "0.0.6",
+    "version": "0.0.7",
     "description": "Manage driver compliance records, regulated documents, and related files in Fleetworthy."
   },
   "servers": [
@@ -3950,31 +3950,26 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "clientRootLocationId": {
-                            "type": "string",
-                            "description": "Client root location identifier."
-                          },
-                          "displayId": {
-                            "type": "string",
-                            "description": "Fleetworthy display identifier."
-                          },
                           "generalInfo": {
                             "type": "object",
-                            "additionalProperties": true,
-                            "description": "Core person identity and contact details."
-                          },
-                          "id": {
-                            "type": "string",
-                            "description": "Fleetworthy person identifier."
-                          },
-                          "jobClass": {
-                            "type": "object",
-                            "additionalProperties": true,
-                            "description": "The person's Fleetworthy job classification."
-                          },
-                          "locationId": {
-                            "type": "string",
-                            "description": "Assigned Fleetworthy location identifier."
+                            "properties": {
+                              "firstName": {
+                                "type": "string"
+                              },
+                              "lastName": {
+                                "type": "string"
+                              },
+                              "personId": {
+                                "type": "string"
+                              },
+                              "personNumber": {
+                                "type": "string"
+                              },
+                              "statusName": {
+                                "type": "string"
+                              }
+                            },
+                            "additionalProperties": false
                           }
                         },
                         "additionalProperties": false
@@ -5955,7 +5950,8 @@
               "items": {
                 "type": "string"
               },
-              "description": "Limit the search to Fleetworthy location IDs."
+              "description": "Limit the search to Fleetworthy location IDs.",
+              "default": []
             },
             "style": "form",
             "explode": false
@@ -5964,10 +5960,10 @@
             "name": "isActive",
             "in": "query",
             "required": false,
-            "description": "Return active people when enabled.",
+            "description": "Enabled searches active people. Disabled searches inactive people. Historical migration records may be inactive.",
             "schema": {
               "type": "boolean",
-              "description": "Return active people when enabled.",
+              "description": "Enabled searches active people. Disabled searches inactive people. Historical migration records may be inactive.",
               "default": true
             }
           },
@@ -5984,6 +5980,39 @@
             }
           },
           {
+            "name": "advancedFilter.personNumber",
+            "in": "query",
+            "required": false,
+            "description": "Fleetworthy person number. Preserve leading zeros, for example 000114092.",
+            "schema": {
+              "type": "string",
+              "description": "Fleetworthy person number. Preserve leading zeros, for example 000114092.",
+              "x-mindcloud-advanced": true
+            }
+          },
+          {
+            "name": "advancedFilter.firstName",
+            "in": "query",
+            "required": false,
+            "description": "Match the person's first name.",
+            "schema": {
+              "type": "string",
+              "description": "Match the person's first name.",
+              "x-mindcloud-advanced": true
+            }
+          },
+          {
+            "name": "advancedFilter.lastName",
+            "in": "query",
+            "required": false,
+            "description": "Match the person's last name.",
+            "schema": {
+              "type": "string",
+              "description": "Match the person's last name.",
+              "x-mindcloud-advanced": true
+            }
+          },
+          {
             "name": "sortBy[]",
             "in": "query",
             "required": false,
@@ -5991,7 +6020,23 @@
               "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "default": []
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "sortDesc[]",
+            "in": "query",
+            "required": false,
+            "description": "Sort directions corresponding to Sort By. Leave empty when no sorting is requested.",
+            "schema": {
+              "type": "array",
+              "items": {},
+              "description": "Sort directions corresponding to Sort By. Leave empty when no sorting is requested.",
+              "default": [],
+              "x-mindcloud-advanced": true
             },
             "style": "form",
             "explode": false
@@ -6048,37 +6093,50 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "displayId": {
-                            "type": "string",
-                            "description": "Fleetworthy person display identifier."
-                          },
-                          "email": {
-                            "type": "string",
-                            "description": "Person email address."
-                          },
                           "firstName": {
-                            "type": "string",
-                            "description": "Person first name."
-                          },
-                          "id": {
-                            "type": "string",
-                            "description": "Fleetworthy person identifier."
+                            "type": "string"
                           },
                           "isActive": {
-                            "type": "boolean",
-                            "description": "Whether the person is active."
+                            "type": "boolean"
+                          },
+                          "jobClassName": {
+                            "type": "string"
+                          },
+                          "lastChangedDate": {
+                            "type": "string"
                           },
                           "lastName": {
-                            "type": "string",
-                            "description": "Person last name."
+                            "type": "string"
+                          },
+                          "licenseNumber": {
+                            "type": "string"
+                          },
+                          "licenseState": {
+                            "type": "string"
+                          },
+                          "locationId": {
+                            "type": "string"
+                          },
+                          "locationName": {
+                            "type": "string"
                           },
                           "needsAttention": {
-                            "type": "boolean",
-                            "description": "Whether the person needs compliance attention."
+                            "type": "number"
+                          },
+                          "personDisplayId": {
+                            "type": "string"
+                          },
+                          "personId": {
+                            "type": "string"
                           },
                           "personNumber": {
-                            "type": "string",
-                            "description": "Fleetworthy person number."
+                            "type": "string"
+                          },
+                          "personStatusChangeDate": {
+                            "type": "string"
+                          },
+                          "personStatusName": {
+                            "type": "string"
                           }
                         },
                         "additionalProperties": false

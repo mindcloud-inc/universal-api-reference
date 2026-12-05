@@ -36628,7 +36628,7 @@
     "category": "CRM",
     "categoryGroup": "Sales & CRM",
     "iconUrl": "https://images.mindcloud.co/apps/icons/sf-logo_1774370260627.png",
-    "version": "0.0.167",
+    "version": "0.0.168",
     "authentication": [
       {
         "type": "oAuth2",
@@ -582533,6 +582533,468 @@
       }
     ],
     "actions": []
+  },
+  {
+    "name": "Snowflake",
+    "slug": "snowflakeSQL",
+    "category": "Data Warehouse",
+    "categoryGroup": "Business Intelligence",
+    "iconUrl": "https://images.mindcloud.co/apps/icons/6453780_1760383156801.png",
+    "websiteUrl": "https://www.snowflake.com/en/",
+    "nativeDocumentationUrl": "https://docs.snowflake.com/en/developer-guide/snowflake-rest-api/reference",
+    "version": "0.0.18",
+    "authentication": [
+      {
+        "type": "oAuth2",
+        "name": "OAuth 2.0",
+        "scopes": "{{credentials.scope}}",
+        "documentationUrl": "https://docs.snowflake.com/en/user-guide/oauth-custom",
+        "credentials": [
+          {
+            "key": "account",
+            "name": "Account",
+            "dataType": "string",
+            "required": true,
+            "description": "Your account name (i.e. the first part of your snowflake instance URL). `https://<account_name>.snowflakecomputing.com`"
+          },
+          {
+            "key": "clientID",
+            "name": "Client ID",
+            "dataType": "string",
+            "required": true,
+            "description": "When creating your client id and secret, you will need to set the redirect URI to: `https://api.mindcloud.co/v1/oauth/snowflakeSQL/callback`\n\nFor more information on how to get your client id and secret, see [here](https://docs.snowflake.com/en/user-guide/oauth-custom)."
+          },
+          {
+            "key": "clientSecret",
+            "name": "Client Secret",
+            "dataType": "string",
+            "required": true,
+            "description": "When creating your client id and secret, you will need to set the redirect URI to: `https://api.mindcloud.co/v1/oauth/snowflakeSQL/callback`\n\nFor more information on how to get your client id and secret, see [here](https://docs.snowflake.com/en/user-guide/oauth-custom)."
+          },
+          {
+            "key": "scope",
+            "name": "Scope",
+            "dataType": "string",
+            "required": false,
+            "description": "(optional) The role you will execute statements with. Used to limit the access token to a single role that the user can consent to for the session. Only one session role scope can be specified. If this scope is left blank, then the default role for the user is used instead. To see the list of [roles](https://docs.snowflake.com/en/sql-reference/sql/show-roles), run `SHOW ROLES` in Snowflake."
+          },
+          {
+            "key": "mfaToken",
+            "name": "MFA Token",
+            "dataType": "string",
+            "required": false,
+            "description": "(optional) If MFA is enabled on your account, you will need to provide the MFA token from the Duo app. For details, see [Use an MFA passcode](https://docs.snowflake.com/en/user-guide/ui-snowsight-profile#label-snowsight-set-up-mfa)"
+          }
+        ],
+        "oauth": {
+          "authorizeUrl": "https://{{credentials.account}}.snowflakecomputing.com/oauth/authorize",
+          "accessTokenUrl": "https://{{credentials.account}}.snowflakecomputing.com/oauth/token-request",
+          "refreshTokenUrl": "https://{{credentials.account}}.snowflakecomputing.com/oauth/token-request"
+        }
+      }
+    ],
+    "nativeApis": [
+      {
+        "name": "REST",
+        "type": "rest",
+        "baseUrl": "https://{{credentials.account}}.snowflakecomputing.com/",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "responses": [
+          {
+            "parser": "auto"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "name": "Execute SQL Statement",
+        "slug": "execute-sql-statement",
+        "operation": "read",
+        "method": "GET",
+        "group": "Query",
+        "description": "Submit an SQL statement for execution.",
+        "documentationUrl": "https://docs.snowflake.com/en/developer-guide/sql-api/reference#label-sql-api-reference-post-statements",
+        "native": {
+          "method": "POST",
+          "path": "api/v2/statements",
+          "baseUrl": "https://{{credentials.account}}.snowflakecomputing.com/",
+          "apiName": "REST",
+          "apiType": "rest",
+          "arguments": [
+            {
+              "key": "async",
+              "name": "Async",
+              "dataType": "boolean",
+              "location": "query",
+              "required": false,
+              "description": "(Optional) Set to `true` to execute the statement asynchronously and return the statement handle.\n\n- If the parameter is not specified or is set to false, a statement is executed and the results are returned if the execution is completed in 45 seconds.\n- If the statement execution takes longer to complete, the statement handle is returned."
+            },
+            {
+              "key": "nullable",
+              "name": "Nullable",
+              "dataType": "boolean",
+              "location": "query",
+              "required": false,
+              "description": "(Optional) Set to `false` to return a SQL NULL value as the string \"null\", rather than as the value `null`."
+            },
+            {
+              "key": "statement",
+              "name": "Statement",
+              "dataType": "string",
+              "location": "body",
+              "required": false,
+              "description": "SQL statement to execute. See [Limitations of the SQL API](https://docs.snowflake.com/en/developer-guide/sql-api/intro.html#label-sql-api-limitations) for the lists of statements that are supported and not supported."
+            },
+            {
+              "key": "database",
+              "name": "Database",
+              "dataType": "string",
+              "location": "body",
+              "required": false,
+              "description": "(Optional) Database in which the statement should be executed. The value in this field is case-sensitive. If you omit this field, the SQL API uses the database from the value of the `DEFAULT_NAMESPACE` property of the user."
+            },
+            {
+              "key": "warehouse",
+              "name": "Warehouse",
+              "dataType": "string",
+              "location": "body",
+              "required": false,
+              "description": "(Optional) Warehouse to use when executing the statement. The value in this field is case-sensitive. If you omit this field, the SQL API uses the value of the `DEFAULT_WAREHOUSE` property of the user."
+            },
+            {
+              "key": "bindings",
+              "name": "Bindings",
+              "dataType": "object",
+              "location": "body",
+              "required": false,
+              "description": "(Optional) Values of [bind variables](https://docs.snowflake.com/en/developer-guide/sql-api/submitting-requests.html#label-sql-api-bind-variables) in the SQL statement. When executing the statement, Snowflake replaces placeholders (`?` and `:name`) in the statement with the provided values.\n\nExample: `{\"1\":{\"type\":\"FIXED\",\"value\":\"123\"},\"2\":{\"type\":\"TEXT\",\"value\":\"teststring\"}}`"
+            },
+            {
+              "key": "parameters",
+              "name": "Parameters",
+              "dataType": "object",
+              "location": "body",
+              "required": false,
+              "description": "(Optional) Session [parameters](https://docs.snowflake.com/en/sql-reference/parameters) that you want to set for this request."
+            },
+            {
+              "key": "timeout",
+              "name": "Timeout",
+              "dataType": "number",
+              "location": "body",
+              "required": false,
+              "description": "(Optional) Timeout in seconds for statement execution. To set the timeout to the maximum value (604800 seconds), set timeout to `0`."
+            },
+            {
+              "key": "schema",
+              "name": "Schema",
+              "dataType": "string",
+              "location": "body",
+              "required": false,
+              "description": "(Optional) Schema in which the statement should be executed. The value in this field is case-sensitive. If you omit this field, the SQL API uses the schema from the value of the `DEFAULT_NAMESPACE` property of the user."
+            },
+            {
+              "key": "role",
+              "name": "Role",
+              "dataType": "string",
+              "location": "body",
+              "required": false,
+              "description": "(Optional) Role to use when executing the statement. The value in this field is case-sensitive. If you omit this field, the SQL API uses the value of the `DEFAULT_ROLE` property of the user."
+            }
+          ]
+        },
+        "supports": {
+          "pagination": false,
+          "filtering": false,
+          "sorting": false
+        },
+        "arguments": [
+          {
+            "key": "async",
+            "name": "Async",
+            "dataType": "boolean",
+            "required": false,
+            "advanced": true,
+            "description": "(Optional) Set to `true` to execute the statement asynchronously and return the statement handle.\n\n- If the parameter is not specified or is set to false, a statement is executed and the results are returned if the execution is completed in 45 seconds.\n- If the statement execution takes longer to complete, the statement handle is returned."
+          },
+          {
+            "key": "nullable",
+            "name": "Nullable",
+            "dataType": "boolean",
+            "required": false,
+            "advanced": true,
+            "description": "(Optional) Set to `false` to return a SQL NULL value as the string \"null\", rather than as the value `null`."
+          },
+          {
+            "key": "statement",
+            "name": "Statement",
+            "dataType": "string",
+            "required": false,
+            "description": "SQL statement to execute. See [Limitations of the SQL API](https://docs.snowflake.com/en/developer-guide/sql-api/intro.html#label-sql-api-limitations) for the lists of statements that are supported and not supported."
+          },
+          {
+            "key": "database",
+            "name": "Database",
+            "dataType": "string",
+            "required": false,
+            "description": "(Optional) Database in which the statement should be executed. The value in this field is case-sensitive. If you omit this field, the SQL API uses the database from the value of the `DEFAULT_NAMESPACE` property of the user."
+          },
+          {
+            "key": "warehouse",
+            "name": "Warehouse",
+            "dataType": "string",
+            "required": false,
+            "description": "(Optional) Warehouse to use when executing the statement. The value in this field is case-sensitive. If you omit this field, the SQL API uses the value of the `DEFAULT_WAREHOUSE` property of the user."
+          },
+          {
+            "key": "bindings",
+            "name": "Bindings",
+            "dataType": "object",
+            "required": false,
+            "advanced": true,
+            "description": "(Optional) Values of [bind variables](https://docs.snowflake.com/en/developer-guide/sql-api/submitting-requests.html#label-sql-api-bind-variables) in the SQL statement. When executing the statement, Snowflake replaces placeholders (`?` and `:name`) in the statement with the provided values.\n\nExample: `{\"1\":{\"type\":\"FIXED\",\"value\":\"123\"},\"2\":{\"type\":\"TEXT\",\"value\":\"teststring\"}}`"
+          },
+          {
+            "key": "parameters",
+            "name": "Parameters",
+            "dataType": "object",
+            "required": false,
+            "advanced": true,
+            "description": "(Optional) Session [parameters](https://docs.snowflake.com/en/sql-reference/parameters) that you want to set for this request."
+          },
+          {
+            "key": "timeout",
+            "name": "Timeout",
+            "dataType": "number",
+            "required": false,
+            "advanced": true,
+            "description": "(Optional) Timeout in seconds for statement execution. To set the timeout to the maximum value (604800 seconds), set timeout to `0`.",
+            "defaultValue": "0"
+          },
+          {
+            "key": "schema",
+            "name": "Schema",
+            "dataType": "string",
+            "required": false,
+            "advanced": true,
+            "description": "(Optional) Schema in which the statement should be executed. The value in this field is case-sensitive. If you omit this field, the SQL API uses the schema from the value of the `DEFAULT_NAMESPACE` property of the user.",
+            "example": "TESTSCHEMA"
+          },
+          {
+            "key": "role",
+            "name": "Role",
+            "dataType": "string",
+            "required": false,
+            "advanced": true,
+            "description": "(Optional) Role to use when executing the statement. The value in this field is case-sensitive. If you omit this field, the SQL API uses the value of the `DEFAULT_ROLE` property of the user."
+          }
+        ],
+        "responseSchema": []
+      },
+      {
+        "name": "Execute SQL Statement With Pagination",
+        "slug": "execute-sql-statement-with-pagination",
+        "operation": "read",
+        "method": "GET",
+        "group": "Query",
+        "description": "Submit an SQL statement for execution.",
+        "documentationUrl": "https://docs.snowflake.com/en/developer-guide/sql-api/reference#label-sql-api-reference-post-statements",
+        "native": {
+          "method": "GET",
+          "path": "api/v2/statements/:statementHandle",
+          "baseUrl": "https://{{credentials.account}}.snowflakecomputing.com/",
+          "apiName": "REST",
+          "apiType": "rest",
+          "arguments": [
+            {
+              "key": "async",
+              "name": "Async",
+              "dataType": "boolean",
+              "location": "query",
+              "required": false,
+              "description": "(Optional) Set to `true` to execute the statement asynchronously and return the statement handle.\n\n- If the parameter is not specified or is set to false, a statement is executed and the results are returned if the execution is completed in 45 seconds.\n- If the statement execution takes longer to complete, the statement handle is returned."
+            },
+            {
+              "key": "nullable",
+              "name": "Nullable",
+              "dataType": "boolean",
+              "location": "query",
+              "required": false,
+              "description": "(Optional) Set to `false` to return a SQL NULL value as the string \"null\", rather than as the value `null`."
+            },
+            {
+              "key": "database",
+              "name": "Database",
+              "dataType": "string",
+              "location": "body",
+              "required": false,
+              "description": "(Optional) Database in which the statement should be executed. The value in this field is case-sensitive. If you omit this field, the SQL API uses the database from the value of the `DEFAULT_NAMESPACE` property of the user."
+            },
+            {
+              "key": "warehouse",
+              "name": "Warehouse",
+              "dataType": "string",
+              "location": "body",
+              "required": false,
+              "description": "(Optional) Warehouse to use when executing the statement. The value in this field is case-sensitive. If you omit this field, the SQL API uses the value of the `DEFAULT_WAREHOUSE` property of the user."
+            },
+            {
+              "key": "bindings",
+              "name": "Bindings",
+              "dataType": "object",
+              "location": "body",
+              "required": false,
+              "description": "(Optional) Values of [bind variables](https://docs.snowflake.com/en/developer-guide/sql-api/submitting-requests.html#label-sql-api-bind-variables) in the SQL statement. When executing the statement, Snowflake replaces placeholders (`?` and `:name`) in the statement with the provided values.\n\nExample: `{\"1\":{\"type\":\"FIXED\",\"value\":\"123\"},\"2\":{\"type\":\"TEXT\",\"value\":\"teststring\"}}`"
+            },
+            {
+              "key": "parameters",
+              "name": "Parameters",
+              "dataType": "object",
+              "location": "body",
+              "required": false,
+              "description": "(Optional) Session [parameters](https://docs.snowflake.com/en/sql-reference/parameters) that you want to set for this request."
+            },
+            {
+              "key": "timeout",
+              "name": "Timeout",
+              "dataType": "number",
+              "location": "body",
+              "required": false,
+              "description": "(Optional) Timeout in seconds for statement execution. To set the timeout to the maximum value (604800 seconds), set timeout to `0`."
+            },
+            {
+              "key": "schema",
+              "name": "Schema",
+              "dataType": "string",
+              "location": "body",
+              "required": false,
+              "description": "(Optional) Schema in which the statement should be executed. The value in this field is case-sensitive. If you omit this field, the SQL API uses the schema from the value of the `DEFAULT_NAMESPACE` property of the user."
+            },
+            {
+              "key": "role",
+              "name": "Role",
+              "dataType": "string",
+              "location": "body",
+              "required": false,
+              "description": "(Optional) Role to use when executing the statement. The value in this field is case-sensitive. If you omit this field, the SQL API uses the value of the `DEFAULT_ROLE` property of the user."
+            },
+            {
+              "key": "statementHandle",
+              "name": "Statement Handle",
+              "dataType": "string",
+              "location": "param",
+              "required": false
+            },
+            {
+              "key": "partition",
+              "name": "Partition",
+              "dataType": "number",
+              "location": "query",
+              "required": false
+            }
+          ]
+        },
+        "supports": {
+          "pagination": false,
+          "filtering": false,
+          "sorting": false
+        },
+        "arguments": [
+          {
+            "key": "async",
+            "name": "Async",
+            "dataType": "boolean",
+            "required": false,
+            "advanced": true,
+            "description": "(Optional) Set to `true` to execute the statement asynchronously and return the statement handle.\n\n- If the parameter is not specified or is set to false, a statement is executed and the results are returned if the execution is completed in 45 seconds.\n- If the statement execution takes longer to complete, the statement handle is returned."
+          },
+          {
+            "key": "nullable",
+            "name": "Nullable",
+            "dataType": "boolean",
+            "required": false,
+            "advanced": true,
+            "description": "(Optional) Set to `false` to return a SQL NULL value as the string \"null\", rather than as the value `null`."
+          },
+          {
+            "key": "database",
+            "name": "Database",
+            "dataType": "string",
+            "required": false,
+            "description": "(Optional) Database in which the statement should be executed. The value in this field is case-sensitive. If you omit this field, the SQL API uses the database from the value of the `DEFAULT_NAMESPACE` property of the user."
+          },
+          {
+            "key": "warehouse",
+            "name": "Warehouse",
+            "dataType": "string",
+            "required": false,
+            "description": "(Optional) Warehouse to use when executing the statement. The value in this field is case-sensitive. If you omit this field, the SQL API uses the value of the `DEFAULT_WAREHOUSE` property of the user."
+          },
+          {
+            "key": "bindings",
+            "name": "Bindings",
+            "dataType": "object",
+            "required": false,
+            "advanced": true,
+            "description": "(Optional) Values of [bind variables](https://docs.snowflake.com/en/developer-guide/sql-api/submitting-requests.html#label-sql-api-bind-variables) in the SQL statement. When executing the statement, Snowflake replaces placeholders (`?` and `:name`) in the statement with the provided values.\n\nExample: `{\"1\":{\"type\":\"FIXED\",\"value\":\"123\"},\"2\":{\"type\":\"TEXT\",\"value\":\"teststring\"}}`"
+          },
+          {
+            "key": "parameters",
+            "name": "Parameters",
+            "dataType": "object",
+            "required": false,
+            "advanced": true,
+            "description": "(Optional) Session [parameters](https://docs.snowflake.com/en/sql-reference/parameters) that you want to set for this request."
+          },
+          {
+            "key": "timeout",
+            "name": "Timeout",
+            "dataType": "number",
+            "required": false,
+            "advanced": true,
+            "description": "(Optional) Timeout in seconds for statement execution. To set the timeout to the maximum value (604800 seconds), set timeout to `0`.",
+            "defaultValue": "0"
+          },
+          {
+            "key": "schema",
+            "name": "Schema",
+            "dataType": "string",
+            "required": false,
+            "advanced": true,
+            "description": "(Optional) Schema in which the statement should be executed. The value in this field is case-sensitive. If you omit this field, the SQL API uses the schema from the value of the `DEFAULT_NAMESPACE` property of the user.",
+            "example": "TESTSCHEMA"
+          },
+          {
+            "key": "role",
+            "name": "Role",
+            "dataType": "string",
+            "required": false,
+            "advanced": true,
+            "description": "(Optional) Role to use when executing the statement. The value in this field is case-sensitive. If you omit this field, the SQL API uses the value of the `DEFAULT_ROLE` property of the user."
+          },
+          {
+            "key": "statementHandle",
+            "name": "Statement Handle",
+            "dataType": "string",
+            "required": false
+          },
+          {
+            "key": "partition",
+            "name": "Partition",
+            "dataType": "number",
+            "required": false
+          }
+        ],
+        "responseSchema": []
+      }
+    ],
+    "universalOpenApiPath": "apis/s/snowflakeSQL/universal-api/openapi.json"
   },
   {
     "name": "Snyk",

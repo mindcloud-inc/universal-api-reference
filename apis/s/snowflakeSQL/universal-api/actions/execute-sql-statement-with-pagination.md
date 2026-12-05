@@ -1,0 +1,62 @@
+# Snowflake: Execute SQL Statement With Pagination
+
+Submit an SQL statement for execution.
+
+```
+GET https://connect.mindcloud.co/v1/universal/snowflakeSQL/latest/actions/execute-sql-statement-with-pagination
+```
+
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Snowflake `connectionId` ([setup](../authentication.md)).
+
+## Example request
+
+```bash
+curl -X GET "https://connect.mindcloud.co/v1/universal/snowflakeSQL/latest/actions/execute-sql-statement-with-pagination?connectionId=$CONNECTION_ID" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+```
+
+```js
+const params = new URLSearchParams({
+  connectionId
+});
+
+const response = await fetch(`https://connect.mindcloud.co/v1/universal/snowflakeSQL/latest/actions/execute-sql-statement-with-pagination?${params}`, {
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
+  }
+});
+
+const { success, data } = await response.json();
+```
+
+## Inputs
+
+Arguments are sent as query string parameters ([conventions](../arguments.md)).
+
+| Key | Type | Required | Description |
+| --- | --- | --- | --- |
+| `database` | string | no | (Optional) Database in which the statement should be executed. The value in this field is case-sensitive. If you omit this field, the SQL API uses the database from the value of the `DEFAULT_NAMESPACE` property of the user. |
+| `warehouse` | string | no | (Optional) Warehouse to use when executing the statement. The value in this field is case-sensitive. If you omit this field, the SQL API uses the value of the `DEFAULT_WAREHOUSE` property of the user. |
+| `statementHandle` | string | no |  |
+| `partition` | number | no |  |
+
+### Advanced
+
+| Key | Type | Required | Description |
+| --- | --- | --- | --- |
+| `async` | boolean | no | (Optional) Set to `true` to execute the statement asynchronously and return the statement handle. - If the parameter is not specified or is set to false, a statement is executed and the results are returned if the execution is completed in 45 seconds. - If the statement execution takes longer to complete, the statement handle is returned. |
+| `nullable` | boolean | no | (Optional) Set to `false` to return a SQL NULL value as the string "null", rather than as the value `null`. |
+| `bindings` | object | no | (Optional) Values of [bind variables](https://docs.snowflake.com/en/developer-guide/sql-api/submitting-requests.html#label-sql-api-bind-variables) in the SQL statement. When executing the statement, Snowflake replaces placeholders (`?` and `:name`) in the statement with the provided values. Example: `{"1":{"type":"FIXED","value":"123"},"2":{"type":"TEXT","value":"teststring"}}` |
+| `parameters` | object | no | (Optional) Session [parameters](https://docs.snowflake.com/en/sql-reference/parameters) that you want to set for this request. |
+| `timeout` | number | no | (Optional) Timeout in seconds for statement execution. To set the timeout to the maximum value (604800 seconds), set timeout to `0`. Default: `0`. |
+| `schema` | string | no | (Optional) Schema in which the statement should be executed. The value in this field is case-sensitive. If you omit this field, the SQL API uses the schema from the value of the `DEFAULT_NAMESPACE` property of the user. Example: `TESTSCHEMA`. |
+| `role` | string | no | (Optional) Role to use when executing the statement. The value in this field is case-sensitive. If you omit this field, the SQL API uses the value of the `DEFAULT_ROLE` property of the user. |
+
+## Response
+
+The response envelope is `{ "success": true, "data": [...], "meta": {} }`. The `data` schema for this action is dynamic; it mirrors what the native Snowflake API returns.
+
+## Native endpoint
+
+Through the native Snowflake API, this operation is `GET api/v2/statements/:statementHandle` (base URL `https://{{credentials.account}}.snowflakecomputing.com/`). The Universal API call above is translated to it by MindCloud, including authentication. See the [native action reference](../../native-api/actions/execute-sql-statement-with-pagination.md) for the provider-specific parameters and requirements.
+

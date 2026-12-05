@@ -1,6 +1,6 @@
 # Native API documentation by app
 
-The official vendor API documentation for each of the 3242 apps in this repo. Each app name links to our normalized reference for it.
+The official vendor API documentation for each of the 3243 apps in this repo. Each app name links to our normalized reference for it.
 
 - [aamarPay](../apis/a/aamarPay/native-api) - https://aamarpay.readme.io/reference/overview
 - [Abbreviations](../apis/a/abbreviations/native-api) - https://www.abbreviations.com/abbr_api.php
@@ -1675,7 +1675,7 @@ The official vendor API documentation for each of the 3242 apps in this repo. Ea
 - [Microsoft Exchange](../apis/m/microsoftExchange/native-api) - https://learn.microsoft.com/en-us/graph/api/resources/mail-api-overview?view=graph-rest-1.0
 - [Microsoft Intune](../apis/m/microsoftIntune/native-api) - https://learn.microsoft.com/en-us/graph/api/resources/intune-graph-overview?view=graph-rest-1.0
 - [Microsoft Power BI](../apis/m/microsoftPowerBI/native-api) - https://learn.microsoft.com/en-us/rest/api/power-bi/
-- [Microsoft SharePoint Online](../apis/m/microsoftSharePointOnline/native-api) - https://learn.microsoft.com/en-us/graph/api/resources/sharepoint?view=graph-rest-1.0
+- [Microsoft SharePoint Online](../apis/m/microsoftSharePointOnline/native-api) - https://learn.microsoft.com/en-us/graph/sharepoint-concept-overview
 - [Microsoft Teams](../apis/m/microsoftTeams/native-api) - https://learn.microsoft.com/en-us/graph/api/resources/teams-api-overview?view=graph-rest-1.0
 - [Middesk](../apis/m/middesk/native-api) - https://docs.middesk.com/build/api-keys
 - [Mifiel](../apis/m/mifiel/native-api) - https://docs.mifiel.com/en/
@@ -1740,7 +1740,7 @@ The official vendor API documentation for each of the 3242 apps in this repo. Ea
 - [Mozilla Observatory](../apis/m/mozillaObservatory/native-api) - https://developer.mozilla.org/en-US/observatory/docs/faq
 - [MQTT](../apis/m/mQTT/native-api) - https://docs.hivemq.com/hivemq-cloud/rest-api.html
 - [MRPeasy](../apis/m/mrpeasy/native-api) - https://www.mrpeasy.com/resources/api/
-- [MS SharePoint](../apis/m/mSSharePoint/native-api) - https://learn.microsoft.com/en-us/graph/api/resources/sharepoint?view=graph-rest-1.0
+- [MS SharePoint](../apis/m/mSSharePoint/native-api) - https://learn.microsoft.com/en-us/graph/sharepoint-concept-overview
 - [Microsoft SQL](../apis/m/mssql/native-api) - https://learn.microsoft.com/en-us/sql/
 - [Muna](../apis/m/muna/native-api) - https://docs.muna.ai/
 - [Mural](../apis/m/mural/native-api) - https://developers.mural.co/public/reference/intro
@@ -2598,6 +2598,7 @@ The official vendor API documentation for each of the 3242 apps in this repo. Ea
 - [Snappy](../apis/s/snappy/native-api) - https://docs.snappy.com/reference
 - [Sniffmail](../apis/s/sniffmail/native-api) - https://sniffmail.io/docs
 - [Snitcher](../apis/s/snitcher/native-api) - https://docs.snitcher.com/product/rest-api/introduction
+- [Snowflake](../apis/s/snowflakeSQL/native-api) - https://docs.snowflake.com/en/developer-guide/snowflake-rest-api/reference
 - [Snyk](../apis/s/snyk/native-api) - https://docs.snyk.io/snyk-api/reference
 - [Socialbu](../apis/s/socialbu/native-api) - https://socialbu.com/developers/docs
 - [Social Intents](../apis/s/socialIntents/native-api) - https://www.socialintents.com/docs/integrations/rest-api-overview

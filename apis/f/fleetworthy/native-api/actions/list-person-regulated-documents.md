@@ -3,7 +3,7 @@
 ## Endpoint
 
 - **Method:** `GET`
-- **Path:** `/people-documents/regulated/{personId}`
+- **Path:** `/people-documents/regulated/:personId`
 - **Base URL:** `https://apis.fleetworthy.com/compliance-api/v1`
 - **Official documentation:** [List Person Regulated Documents](https://developer.fleetworthy.com/api-details#api=prod-compliance-v1&operation=get-people-documents-regulated-personid)
 
