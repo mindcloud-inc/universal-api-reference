@@ -1,6 +1,6 @@
 # API specifications
 
-Machine-readable API descriptions for 3243 apps. Universal API specifications are generated from the same action definitions as this reference; Native API links point to specifications published by each provider.
+Machine-readable API descriptions for 3244 apps. Universal API specifications are generated from the same action definitions as this reference; Native API links point to specifications published by each provider.
 
 | App | Universal API | Native API |
 | --- | --- | --- |
@@ -3064,6 +3064,7 @@ Machine-readable API descriptions for 3243 apps. Universal API specifications ar
 | [xAI](../apis/x/xAI) | [OpenAPI 3.1](../apis/x/xAI/universal-api/openapi.json) |  |
 | [Xano](../apis/x/xano) | [OpenAPI 3.1](../apis/x/xano/universal-api/openapi.json) | [Provider OpenAPI](https://x8ki-letl-twmt.n7.xano.io/apispec:meta?type=json) |
 | [Xata](../apis/x/xata) | [OpenAPI 3.1](../apis/x/xata/universal-api/openapi.json) | [Provider OpenAPI](https://api.xata.tech/openapi.json) |
+| [Xcelerator](../apis/x/xcelerator) | [OpenAPI 3.1](../apis/x/xcelerator/universal-api/openapi.json) |  |
 | [XenForo](../apis/x/xenForo) | [OpenAPI 3.1](../apis/x/xenForo/universal-api/openapi.json) | [Provider OpenAPI](https://docs.xenforo.com/api/openapi.json) |
 | [Xkcd](../apis/x/xkcd) | [OpenAPI 3.1](../apis/x/xkcd/universal-api/openapi.json) |  |
 | [xMatters](../apis/x/xMatters) | [OpenAPI 3.1](../apis/x/xMatters/universal-api/openapi.json) |  |

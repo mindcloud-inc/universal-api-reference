@@ -19,6 +19,7 @@ Send these additional headers for this operation:
 
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| `CustomerOrder.value` | body | `string` | no | — |
 | `id` | body | `string` | no | Existing Acumatica entity GUID when updating; leave blank to create. |
 | `OrderType` | body | `object` | no | — |
 | `OrderType.value` | body | `string` | yes | — |
@@ -27,6 +28,7 @@ Send these additional headers for this operation:
 | `CustomerID` | body | `object` | no | — |
 | `CustomerID.value` | body | `string` | yes | — |
 | `Date` | body | `object` | no | — |
+| `CustomerOrder` | body | `object` | no | — |
 | `Date.value` | body | `date` | no | — |
 | `Description` | body | `object` | no | — |
 | `Description.value` | body | `string` | no | — |

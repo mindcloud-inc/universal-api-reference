@@ -52,10 +52,12 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
+| `CustomerOrder.value` | string | no |  |
 | `OrderType` | object | no |  |
 | `OrderType.value` | string | yes | Example: `SO`. |
 | `CustomerID` | object | no |  |
 | `CustomerID.value` | string | yes | Example: `AACUSTOMER`. |
+| `CustomerOrder` | object | no |  |
 | `Description` | object | no |  |
 | `Description.value` | string | no | Example: `MindCloud sandbox test order`. |
 | `Hold` | object | no |  |

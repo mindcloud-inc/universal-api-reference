@@ -42,7 +42,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | `modifiedOnOrAfter` | string | no |  |
 | `invoicedOnOrAfter` | string | no |  |
 | `invoicedOnBefore` | string | no |  |
-| `ids` | number | no |  |
+| `ids` | string | no | Comma-separated invoice IDs (ServiceTitan accepts up to 50), e.g. 13502366,13502750. A single ID also works. |
 | `orderBy` | string | no |  |
 | `orderByDirection` | string | no | Order direction of the retuned list of invoices. Values of "desc" or "descending" will order the list in descending order, otherwise the list will be ordered in ascending order. |
 | `customerId` | string | no |  |

@@ -1,6 +1,6 @@
 # ServiceTitan: Native API Reference
 
-A consolidated summary of ServiceTitan's API configuration and 139 documented operations, with links to official documentation.
+A consolidated summary of ServiceTitan's API configuration and 140 documented operations, with links to official documentation.
 
 - **Official docs:** https://developer.servicetitan.io/api-details/#api=tenant-crm-v2
 - **API base URL:** `https://{baseUrl}/`
@@ -45,7 +45,7 @@ The next-page cursor is read from `continueFrom`. The current page number is rea
 
 Use `pageSize` in the query string to set the page size (default 50; accepted range 1–1000). Use `page` in the query string to choose the page; numbering starts at 1.
 
-## Endpoints (139 documented)
+## Endpoints (140 documented)
 
 | Operation | Method & path | Vendor docs |
 | --- | --- | --- |
@@ -183,6 +183,7 @@ Use `pageSize` in the query string to set the page size (default 50; accepted ra
 | [Update Payment](actions/update-payment.md) | `PATCH accounting/v2/tenant/{{credentials.tenant}}/payments/{{paymentId}}` |  |
 | [Update Payment Status](actions/update-payment-status.md) | `POST accounting/v2/tenant/{{credentials.tenant}}/payments/status` |  |
 | [Update Purchase Order](actions/update-purchase-order.md) | `PATCH inventory/v2/tenant/{{credentials.tenant}}/purchase-orders/:id` | [docs](https://developer.servicetitan.io/docs/apis/tenant-inventory-v2/endpoints/PurchaseOrders_Update) |
+| [Update Purchase Order Custom Fields](actions/update-purchase-order-custom-fields.md) | `PATCH inventory/v2/tenant/{{credentials.tenant}}/purchase-orders/custom-fields` | [docs](https://developer.servicetitan.io/docs/apis/tenant-inventory-v2/endpoints/PurchaseOrders_UpdateCustomFields) |
 | [Update Technician](actions/update-technician.md) | `PATCH settings/v2/tenant/{{credentials.tenant}}/technicians/:id` | [docs](https://developer.servicetitan.io/docs/apis/tenant-settings-v2/endpoints/Technicians_Update) |
 | [Update Technician Payroll Settings](actions/update-technician-payroll-settings.md) | `PUT payroll/v2/tenant/{{credentials.tenant}}/technicians/:technician/payroll-settings` | [docs](https://developer.servicetitan.io/docs/apis/tenant-payroll-v2/endpoints/PayrollSettings_UpdateTechnicianPayrollSettings) |
 | [Update Vendor](actions/update-vendor.md) | `PATCH inventory/v2/tenant/{{credentials.tenant}}/vendors/:id` |  |

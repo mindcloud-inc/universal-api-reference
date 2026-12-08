@@ -1,6 +1,6 @@
 # Native API documentation by app
 
-The official vendor API documentation for each of the 3243 apps in this repo. Each app name links to our normalized reference for it.
+The official vendor API documentation for each of the 3244 apps in this repo. Each app name links to our normalized reference for it.
 
 - [aamarPay](../apis/a/aamarPay/native-api) - https://aamarpay.readme.io/reference/overview
 - [Abbreviations](../apis/a/abbreviations/native-api) - https://www.abbreviations.com/abbr_api.php
@@ -3147,6 +3147,7 @@ The official vendor API documentation for each of the 3243 apps in this repo. Ea
 - [xAI](../apis/x/xAI/native-api) - https://docs.x.ai/developers/rest-api-reference/inference
 - [Xano](../apis/x/xano/native-api) - https://docs.xano.com/xano-features/metadata-api
 - [Xata](../apis/x/xata/native-api) - https://xata.io/docs/api-reference/organizations/get-list-of-organizations
+- [Xcelerator](../apis/x/xcelerator/native-api) - https://linear.app/mindcloud/document/project-details-96ddeacd4215
 - [XenForo](../apis/x/xenForo/native-api) - https://docs.xenforo.com/api
 - [Xkcd](../apis/x/xkcd/native-api) - https://xkcd.com/json.html
 - [xMatters](../apis/x/xMatters/native-api) - https://help.xmatters.com/xmapi/index.html

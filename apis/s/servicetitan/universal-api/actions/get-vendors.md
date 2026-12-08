@@ -41,7 +41,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | --- | --- | --- | --- |
 | `ids` | string | no |  |
 | `name` | string | no | Returns vendors whose name contains the supplied value (partial, case-insensitive match). |
-| `active` | string | no |  |
+| `active` | string | no | Default: `any`. |
 | `createdBefore` | string | no |  |
 | `createdOnOrAfter` | string | no |  |
 | `externalDataApplicationGuid` | string | no |  |

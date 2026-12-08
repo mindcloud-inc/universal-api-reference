@@ -20,7 +20,7 @@ This operation supports [pagination](../README.md#pagination).
 | `modifiedOnOrAfter` | query | `string` | no | — |
 | `invoicedOnOrAfter` | query | `string` | no | — |
 | `invoicedOnBefore` | query | `string` | no | — |
-| `ids` | query | `number` | no | — |
+| `ids` | query | `string` | no | Comma-separated invoice IDs (ServiceTitan accepts up to 50), e.g. 13502366,13502750. A single ID also works. |
 | `orderBy` | query | `string` | no | — |
 | `orderByDirection` | query | `string` | no | Order direction of the retuned list of invoices. Values of "desc" or "descending" will order the list in descending order, otherwise the list will be ordered in ascending order. |
 | `customerId` | query | `string` | no | — |

@@ -1,6 +1,6 @@
 # Other apps
 
-280 apps in the Other category, with MindCloud's generated Universal API reference and the vendor's native documentation where available.
+281 apps in the Other category, with MindCloud's generated Universal API reference and the vendor's native documentation where available.
 
 - **Abbreviations** · [Universal API reference](../../apis/a/abbreviations/universal-api) · [Native API reference](../../apis/a/abbreviations/native-api) · [Native API docs](https://www.abbreviations.com/abbr_api.php)
 - **Abstract Holidays** · [Universal API reference](../../apis/a/abstractHolidays/universal-api) · [Native API reference](../../apis/a/abstractHolidays/native-api) · [Native API docs](https://docs.abstractapi.com/api/holidays)
@@ -274,6 +274,7 @@
 - **wtfismyip** · [Universal API reference](../../apis/w/wtfismyip/universal-api) · [Native API reference](../../apis/w/wtfismyip/native-api) · [Native API docs](https://wtfismyip.com/)
 - **wttr.in** · [Universal API reference](../../apis/w/wttrin/universal-api) · [Native API reference](../../apis/w/wttrin/native-api) · [Native API docs](https://github.com/chubin/wttr.in)
 - **xAI** · [Universal API reference](../../apis/x/xAI/universal-api) · [Native API reference](../../apis/x/xAI/native-api) · [Native API docs](https://docs.x.ai/developers/rest-api-reference/inference)
+- **Xcelerator** · [Universal API reference](../../apis/x/xcelerator/universal-api) · [Native API reference](../../apis/x/xcelerator/native-api) · [Native API docs](https://linear.app/mindcloud/document/project-details-96ddeacd4215)
 - **XenForo** · [Universal API reference](../../apis/x/xenForo/universal-api) · [Native API reference](../../apis/x/xenForo/native-api) · [Native API docs](https://docs.xenforo.com/api)
 - **Xkcd** · [Universal API reference](../../apis/x/xkcd/universal-api) · [Native API reference](../../apis/x/xkcd/native-api) · [Native API docs](https://xkcd.com/json.html)
 - **XPS Ship** · [Universal API reference](../../apis/x/xPSShip/universal-api) · [Native API reference](../../apis/x/xPSShip/native-api) · [Native API docs](https://xpsshipper.com/restapi/docs/v1-ecommerce/endpoints/overview/)
