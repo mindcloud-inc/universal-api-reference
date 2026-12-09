@@ -30,3 +30,10 @@ This operation supports [pagination](../README.md#pagination).
 | `Document_No` | body | `string` | no | — |
 | `Description_2` | body | `string` | no | External ID |
 | `Tax_Group_Code` | body | `string` | no | — |
+| `Shortcut_Dimension_2_Code` | body | `string` | no | — |
+| `ShortcutDimCode3` | body | `string` | no | — |
+| `ShortcutDimCode4` | body | `string` | no | — |
+| `ShortcutDimCode5` | body | `string` | no | — |
+| `ShortcutDimCode6` | body | `string` | no | — |
+| `ShortcutDimCode7` | body | `string` | no | — |
+| `ShortcutDimCode8` | body | `string` | no | — |

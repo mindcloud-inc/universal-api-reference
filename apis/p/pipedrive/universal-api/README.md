@@ -4,7 +4,7 @@ Manage deals, activities, contacts, and sales pipelines
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/pipedrive/latest
 - **Category:** Sales & CRM / CRM
-- **Actions:** 37
+- **Actions:** 39
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor website:** https://www.pipedrive.com
 - **Vendor API docs:** https://developers.pipedrive.com/docs/api/v1
@@ -22,7 +22,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/pipedrive/latest/actions/
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
-## Actions (37)
+## Actions (39)
 
 ### Activity
 
@@ -39,11 +39,23 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/pipedrive/latest/actions/
 | --- | --- | --- |
 | [Get All Deal Fields](actions/get-all-deal-fields.md) | GET | Retrieves deal fields from Pipedrive. |
 
+### Custom Fields Of A Person
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [Get All Person Fields](actions/get-all-person-fields.md) | GET |  |
+
 ### Custom Fields Of A Product
 
 | Action | Method | Description |
 | --- | --- | --- |
 | [Get All Product Fields](actions/get-all-deal-fields-copy.md) | GET | Retrieves product fields from Pipedrive. |
+
+### Custom Fields Of An Organization
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [Get All Organization Fields](actions/get-all-organization-fields.md) | GET |  |
 
 ### Deal
 

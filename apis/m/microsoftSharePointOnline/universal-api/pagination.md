@@ -23,4 +23,6 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftSharePointOnline
 - [List List Items](actions/list-list-items.md)
 - [List Site Drives](actions/list-site-drives.md)
 - [List Site Lists](actions/list-site-lists.md)
+- [List Subsites](actions/list-subsites.md)
+- [Search Drive Items](actions/search-drive-items.md)
 - [Search Sites](actions/search-sites.md)

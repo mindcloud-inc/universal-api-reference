@@ -16,7 +16,7 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/microsoftDynamics365Sale
   -H "Content-Type: application/json" \
   -d '{
   "connectionId": "$CONNECTION_ID",
-  "aspireOpportunityId": 1,
+  "aspireOpportunityId": "string",
   "fields": {}
 }'
 ```
@@ -30,7 +30,7 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/microsof
   },
   body: JSON.stringify({
     connectionId,
-    "aspireOpportunityId": 1,
+    "aspireOpportunityId": "string",
     "fields": {}
   })
 });
@@ -44,7 +44,7 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
-| `aspireOpportunityId` | number | yes | Required positive int32 Aspire OpportunityID. Sent as Dynamics opportunity.grny_aspireid in the POST body; duplicate values are rejected by active alternate key grny_uniqueaspireid. |
+| `aspireOpportunityId` | string | yes | Aspire OpportunityID as text; stored in grny_aspireid (Text); duplicates rejected by alternate key grny_uniqueaspireid. |
 | `fields` | object | yes | Required Opportunity JSON object using writable Dataverse logical column names. Include name (max 300). Use verified @odata.bind navigation properties for relationships. Omit grny_aspireid because it is in the URL; exclude statecode/statuscode and other unsupported fields. |
 
 ## Response

@@ -55,6 +55,7 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `stageId` | number | no | Stage ID. |
 | `value` | number | no | Deal value. |
 | `probability` | number | no | Win probability percentage. |
+| `customFields` | object | no | Object of custom field values keyed by the 40-character Pipedrive field key, e.g. {"1ebfcbeab9cccd04a04b4340d5fb5a83a256792a": "123"}. Use it when the field keys come from data (they differ per Pipedrive account). Custom arguments with the same key take precedence. |
 
 ## Response
 

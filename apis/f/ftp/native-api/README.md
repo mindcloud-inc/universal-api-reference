@@ -1,6 +1,6 @@
 # FTP: Native API Reference
 
-A consolidated summary of FTP's API configuration, with links to official documentation.
+A consolidated summary of FTP's API configuration and 1 documented operations, with links to official documentation.
 
 - **Official docs:** https://www.npmjs.com/package/ftp
 
@@ -21,3 +21,9 @@ https://docs.google.com/document/d/141-r2bwEFg0Tr-ORFrIUPRbbGcxe2KfXqs6kcYZuevY/
 - **Reject Unauthorized:** `rejectUnauthorized` · optional
 - **Use SFTP:** `useSftp` · optional
 - **Private Key:** `privateKey` · optional · SSH private key to be used with SFTP connections
+
+## Endpoints (1 documented)
+
+| Operation | Method & path |
+| --- | --- |
+| [Delete File](actions/delete-file.md) | `DELETE` |

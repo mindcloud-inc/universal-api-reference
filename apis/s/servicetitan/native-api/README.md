@@ -1,6 +1,6 @@
 # ServiceTitan: Native API Reference
 
-A consolidated summary of ServiceTitan's API configuration and 140 documented operations, with links to official documentation.
+A consolidated summary of ServiceTitan's API configuration and 141 documented operations, with links to official documentation.
 
 - **Official docs:** https://developer.servicetitan.io/api-details/#api=tenant-crm-v2
 - **API base URL:** `https://{baseUrl}/`
@@ -45,7 +45,7 @@ The next-page cursor is read from `continueFrom`. The current page number is rea
 
 Use `pageSize` in the query string to set the page size (default 50; accepted range 1–1000). Use `page` in the query string to choose the page; numbering starts at 1.
 
-## Endpoints (140 documented)
+## Endpoints (141 documented)
 
 | Operation | Method & path | Vendor docs |
 | --- | --- | --- |
@@ -85,6 +85,7 @@ Use `pageSize` in the query string to set the page size (default 50; accepted ra
 | [Get Business Units](actions/get-business-units.md) | `GET settings/v2/tenant/{{credentials.tenant}}/business-units` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-settings-v2&operation=BusinessUnits_GetList) |
 | [Get Campaigns](actions/get-campaigns.md) | `GET https://api.servicetitan.io/marketing/v2/tenant/{{credentials.tenant}}/campaigns` |  |
 | [Get Credit Memo](actions/get-credit-memo.md) | `GET accounting/v2/tenant/{{credentials.tenant}}/credit-memos` | [docs](https://developer.servicetitan.io/docs/api-resources-accounting/) |
+| [Get Custom Fields For Customer](actions/get-custom-fields-by-customer.md) | `GET /crm/v2/tenant/{{credentials.tenant}}/customers/custom-fields/` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-crm-v2&operation=Customers_GetCustomFieldTypes) |
 | [Get Customer By Id](actions/get-customer-by-id.md) | `GET crm/v2/tenant/{{credentials.tenant}}/customers/:id` |  |
 | [Get Customers](actions/get-customers.md) | `GET crm/v2/tenant/{{credentials.tenant}}/customers` |  |
 | [Get Discount and Fees](actions/get-discount-and-fees.md) | `GET pricebook/v2/tenant/{{credentials.tenant}}/discounts-and-fees` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-pricebook-v2&operation=DiscountAndFees_GetList) |

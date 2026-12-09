@@ -41,7 +41,7 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
 | `opportunityId` | string | no | Dynamics Opportunity GUID; provide this or Aspire Opportunity ID. |
-| `aspireOpportunityId` | number | no | Aspire ID resolved by Dynamics alternate key grny_aspireid; provide this or Opportunity ID. |
+| `aspireOpportunityId` | string | no | Aspire OpportunityID as text; resolved by Dynamics alternate key grny_aspireid. Provide this or Opportunity ID. |
 | `status` | number | no | Win: 3. Lose: 4 (Canceled) or 5 (Out-Sold). Default: `3`. |
 | `subject` | string | no | Opportunity Close activity subject. Default: `Won`. |
 | `actualEnd` | string | no | Calendar date exactly as YYYY-MM-DD; no timezone conversion. |

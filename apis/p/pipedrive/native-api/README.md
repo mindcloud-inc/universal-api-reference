@@ -1,6 +1,6 @@
 # Pipedrive: Native API Reference
 
-A consolidated summary of Pipedrive's API configuration and 37 documented operations, with links to official documentation.
+A consolidated summary of Pipedrive's API configuration and 39 documented operations, with links to official documentation.
 
 - **Official docs:** https://developers.pipedrive.com/docs/api/v1
 - **API base URL:** `{api_domain}/api`
@@ -44,7 +44,7 @@ Responses from this API use JSON. Response data is read from `data`. The next-pa
 
 Use `limit` in the query string to set the page size (default 100; accepted range 1–500). Use `cursor` in the query string as the pagination cursor.
 
-## Endpoints (37 documented)
+## Endpoints (39 documented)
 
 | Operation | Method & path | Vendor docs |
 | --- | --- | --- |
@@ -64,6 +64,8 @@ Use `limit` in the query string to set the page size (default 100; accepted rang
 | [Get Activities](actions/get-activities.md) | `GET v2/activities` | [docs](https://developers.pipedrive.com/docs/api/v1/Activities#getActivities) |
 | [Get All Deal Fields](actions/get-all-deal-fields.md) | `GET v2/dealFields` | [docs](https://developers.pipedrive.com/docs/api/v1/DealFields#getDealFields) |
 | [Get All Product Fields](actions/get-all-deal-fields-copy.md) | `GET v2/productFields` | [docs](https://developers.pipedrive.com/docs/api/v1/DealFields#getDealFields) |
+| [Get All Organization Fields](actions/get-all-organization-fields.md) | `GET v2/organizationFields` | [docs](https://developers.pipedrive.com/docs/api/v1/OrganizationFields) |
+| [Get All Person Fields](actions/get-all-person-fields.md) | `GET v2/personFields` | [docs](https://developers.pipedrive.com/docs/api/v1/PersonFields) |
 | [Get Deal](actions/get-deal.md) | `GET v2/deals/:id` | [docs](https://developers.pipedrive.com/docs/api/v1/Deals#getDeal) |
 | [Get Deal Stage](actions/get-deal-stage.md) | `GET v2/stages/:id` | [docs](https://developers.pipedrive.com/docs/api/v1/Deals#getDeal) |
 | [Get Deals Summary](actions/get-deals-summary.md) | `GET v1/deals/summary` | [docs](https://developers.pipedrive.com/docs/api/v1/Deals#getDealsSummary) |

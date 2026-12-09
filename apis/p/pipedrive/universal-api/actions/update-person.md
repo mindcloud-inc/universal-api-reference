@@ -50,6 +50,7 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `emails` | list<object> | no | Updated email array for the person. |
 | `phones` | list<object> | no | Updated phone array for the person. |
 | `visibleTo` | string | no | Updated visibility setting. |
+| `customFields` | object | no | Object of custom field values keyed by the 40-character Pipedrive field key, e.g. {"7968de4ea3ce6ed7edd33ec8002f782f402453c1": 123}. Use it when the field keys come from data (they differ per Pipedrive account). Custom arguments with the same key take precedence. |
 
 ## Response
 

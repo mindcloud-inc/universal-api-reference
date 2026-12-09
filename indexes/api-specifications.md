@@ -1046,6 +1046,7 @@ Machine-readable API descriptions for 3244 apps. Universal API specifications ar
 | [Front](../apis/f/front) | [OpenAPI 3.1](../apis/f/front/universal-api/openapi.json) | [Provider OpenAPI](https://raw.githubusercontent.com/frontapp/front-api-specs/main/core-api/core-api.json) |
 | [Frontegg](../apis/f/frontegg) | [OpenAPI 3.1](../apis/f/frontegg/universal-api/openapi.json) | [Provider OpenAPI](https://raw.githubusercontent.com/frontegg/openapi-public/master/apis-combined.json) |
 | [Fruityvice](../apis/f/fruityvice) | [OpenAPI 3.1](../apis/f/fruityvice/universal-api/openapi.json) |  |
+| [FTP](../apis/f/ftp) | [OpenAPI 3.1](../apis/f/ftp/universal-api/openapi.json) |  |
 | [FTrack](../apis/f/fTrack) | [OpenAPI 3.1](../apis/f/fTrack/universal-api/openapi.json) |  |
 | [FullSession](../apis/f/fullSession) | [OpenAPI 3.1](../apis/f/fullSession/universal-api/openapi.json) |  |
 | [Fun Translations](../apis/f/funTranslations) | [OpenAPI 3.1](../apis/f/funTranslations/universal-api/openapi.json) |  |

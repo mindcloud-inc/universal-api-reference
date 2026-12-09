@@ -3,7 +3,7 @@
   "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
   "info": {
     "title": "Pipedrive Universal API",
-    "version": "0.0.30",
+    "version": "0.0.31",
     "description": "Manage deals, activities, contacts, and sales pipelines"
   },
   "servers": [
@@ -426,6 +426,11 @@
                   "probability": {
                     "type": "number",
                     "description": "Win probability percentage."
+                  },
+                  "customFields": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "Object of custom field values keyed by the 40-character Pipedrive field key, e.g. {\"1ebfcbeab9cccd04a04b4340d5fb5a83a256792a\": \"123\"}. Use it when the field keys come from data (they differ per Pipedrive account). Custom arguments with the same key take precedence."
                   }
                 },
                 "additionalProperties": false
@@ -1011,6 +1016,11 @@
                   "visibleTo": {
                     "type": "string",
                     "description": "Visibility setting for the organization record."
+                  },
+                  "customFields": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "Object of custom field values keyed by the 40-character Pipedrive field key, e.g. {\"c7dc041cb8b6f225b9bfc058efb9bf58cfaed806\": \"123\"}. Use it when the field keys come from data (they differ per Pipedrive account). Custom arguments with the same key take precedence."
                   }
                 },
                 "additionalProperties": false
@@ -1274,6 +1284,11 @@
                   "visibleTo": {
                     "type": "string",
                     "description": "Visibility setting for the person record."
+                  },
+                  "customFields": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "Object of custom field values keyed by the 40-character Pipedrive field key, e.g. {\"7968de4ea3ce6ed7edd33ec8002f782f402453c1\": 123}. Use it when the field keys come from data (they differ per Pipedrive account). Custom arguments with the same key take precedence."
                   }
                 },
                 "additionalProperties": false
@@ -3845,6 +3860,418 @@
             "schema": {
               "type": "integer",
               "minimum": 0
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated response fields to include.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "fieldCode": {
+                            "type": "string"
+                          },
+                          "fieldName": {
+                            "type": "string"
+                          },
+                          "fieldType": {
+                            "type": "string"
+                          },
+                          "isCustomField": {
+                            "type": "boolean"
+                          },
+                          "isOptionalResponseField": {
+                            "type": "boolean"
+                          },
+                          "options": {
+                            "type": "object",
+                            "additionalProperties": true
+                          },
+                          "subfields": {
+                            "type": "object",
+                            "additionalProperties": true
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The MindCloud API key is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The API key or connection cannot access this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The action failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/universal/pipedrive/latest/actions/get-all-organization-fields": {
+      "get": {
+        "operationId": "pipedrive.get-all-organization-fields",
+        "summary": "Get All Organization Fields",
+        "externalDocs": {
+          "url": "https://mindcloud.co/docs/universal/rest/pipedrive/latest/actions/get-all-organization-fields"
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "connectionId",
+            "in": "query",
+            "required": true,
+            "description": "The MindCloud connection ID for this app.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated response fields to include.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "fieldCode": {
+                            "type": "string"
+                          },
+                          "fieldName": {
+                            "type": "string"
+                          },
+                          "fieldType": {
+                            "type": "string"
+                          },
+                          "isCustomField": {
+                            "type": "boolean"
+                          },
+                          "isOptionalResponseField": {
+                            "type": "boolean"
+                          },
+                          "options": {
+                            "type": "object",
+                            "additionalProperties": true
+                          },
+                          "subfields": {
+                            "type": "object",
+                            "additionalProperties": true
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The MindCloud API key is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The API key or connection cannot access this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The action failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/universal/pipedrive/latest/actions/get-all-person-fields": {
+      "get": {
+        "operationId": "pipedrive.get-all-person-fields",
+        "summary": "Get All Person Fields",
+        "externalDocs": {
+          "url": "https://mindcloud.co/docs/universal/rest/pipedrive/latest/actions/get-all-person-fields"
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "connectionId",
+            "in": "query",
+            "required": true,
+            "description": "The MindCloud connection ID for this app.",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -9458,6 +9885,11 @@
                   "probability": {
                     "type": "number",
                     "description": "Win probability percentage."
+                  },
+                  "customFields": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "Object of custom field values keyed by the 40-character Pipedrive field key, e.g. {\"1ebfcbeab9cccd04a04b4340d5fb5a83a256792a\": \"123\"}. Use it when the field keys come from data (they differ per Pipedrive account). Custom arguments with the same key take precedence."
                   }
                 },
                 "additionalProperties": false
@@ -9778,6 +10210,11 @@
                   "visibleTo": {
                     "type": "string",
                     "description": "Updated visibility setting."
+                  },
+                  "customFields": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "Object of custom field values keyed by the 40-character Pipedrive field key, e.g. {\"c7dc041cb8b6f225b9bfc058efb9bf58cfaed806\": \"123\"}. Use it when the field keys come from data (they differ per Pipedrive account). Custom arguments with the same key take precedence."
                   }
                 },
                 "additionalProperties": false
@@ -10044,6 +10481,11 @@
                   "visibleTo": {
                     "type": "string",
                     "description": "Updated visibility setting."
+                  },
+                  "customFields": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "Object of custom field values keyed by the 40-character Pipedrive field key, e.g. {\"7968de4ea3ce6ed7edd33ec8002f782f402453c1\": 123}. Use it when the field keys come from data (they differ per Pipedrive account). Custom arguments with the same key take precedence."
                   }
                 },
                 "additionalProperties": false

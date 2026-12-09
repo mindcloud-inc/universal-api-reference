@@ -54,6 +54,13 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | `Document_No` | string | no |  |
 | `Description_2` | string | no | External ID |
 | `Tax_Group_Code` | string | no |  |
+| `Shortcut_Dimension_2_Code` | string | no |  |
+| `ShortcutDimCode3` | string | no |  |
+| `ShortcutDimCode4` | string | no |  |
+| `ShortcutDimCode5` | string | no |  |
+| `ShortcutDimCode6` | string | no |  |
+| `ShortcutDimCode7` | string | no |  |
+| `ShortcutDimCode8` | string | no |  |
 
 ## Response
 

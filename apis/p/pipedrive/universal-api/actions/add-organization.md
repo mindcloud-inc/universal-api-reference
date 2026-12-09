@@ -47,6 +47,7 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `address` | object | no | Address object for the organization. |
 | `labelIds` | list<number> | no | Label IDs to assign to the organization. |
 | `visibleTo` | string | no | Visibility setting for the organization record. |
+| `customFields` | object | no | Object of custom field values keyed by the 40-character Pipedrive field key, e.g. {"c7dc041cb8b6f225b9bfc058efb9bf58cfaed806": "123"}. Use it when the field keys come from data (they differ per Pipedrive account). Custom arguments with the same key take precedence. |
 
 ## Response
 

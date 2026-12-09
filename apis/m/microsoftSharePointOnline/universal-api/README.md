@@ -4,7 +4,7 @@ Access Microsoft SharePoint Online sites, document libraries, files, folders, li
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/microsoftSharePointOnline/latest
 - **Category:** Content & Files / Storage
-- **Actions:** 17
+- **Actions:** 24
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor website:** https://www.microsoft.com/microsoft-365/sharepoint/collaboration
 - **Vendor API docs:** https://learn.microsoft.com/en-us/graph/sharepoint-concept-overview
@@ -22,7 +22,13 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftSharePointOnline
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
-## Actions (17)
+## Actions (24)
+
+### Columns
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [List List Columns](actions/list-list-columns.md) | GET |  |
 
 ### Drive Items
 
@@ -32,11 +38,13 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftSharePointOnline
 | [Get Drive Item](actions/get-drive-item.md) | GET | Retrieves a drive item from Microsoft SharePoint Online. |
 | [List Drive Root Items](actions/list-drive-root-items.md) | GET | Retrieves root drive items from Microsoft SharePoint Online. |
 | [List Folder Items](actions/list-folder-items.md) | GET | Retrieves folder items from Microsoft SharePoint Online. |
+| [Search Drive Items](actions/search-drive-items.md) | GET |  |
 
 ### Drives
 
 | Action | Method | Description |
 | --- | --- | --- |
+| [Get Drive](actions/get-drive.md) | GET |  |
 | [List Site Drives](actions/list-site-drives.md) | GET | Retrieves drives from a site in Microsoft SharePoint Online. |
 
 ### Files
@@ -51,6 +59,12 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftSharePointOnline
 | Action | Method | Description |
 | --- | --- | --- |
 | [Create Folder](actions/create-folder.md) | POST | Creates a folder in Microsoft SharePoint Online. |
+
+### List Item Fields
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [Get List Item Fields](actions/get-list-item-fields.md) | GET |  |
 
 ### List Items
 
@@ -68,11 +82,19 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftSharePointOnline
 | [Get List](actions/get-list.md) | GET | Retrieves a list from Microsoft SharePoint Online. |
 | [List Site Lists](actions/list-site-lists.md) | GET | Retrieves lists from a site in Microsoft SharePoint Online. |
 
+### Permissions
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [List Drive Item Permissions](actions/list-drive-item-permissions.md) | GET |  |
+
 ### Sites
 
 | Action | Method | Description |
 | --- | --- | --- |
 | [Get Root Site](actions/get-root-site.md) | GET | Retrieves the root site from Microsoft SharePoint Online. |
 | [Get Site](actions/get-site.md) | GET | Retrieves a site from Microsoft SharePoint Online. |
+| [Get Site By Path](actions/get-site-by-path.md) | GET |  |
+| [List Subsites](actions/list-subsites.md) | GET |  |
 | [Search Sites](actions/search-sites.md) | GET | Finds sites in Microsoft SharePoint Online by keyword. |
 

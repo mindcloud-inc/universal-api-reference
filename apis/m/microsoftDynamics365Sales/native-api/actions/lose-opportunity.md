@@ -20,7 +20,7 @@ Send these additional headers for this operation:
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `opportunityId` | body | `string` | no | Dynamics Opportunity GUID; provide this or Aspire Opportunity ID. |
-| `aspireOpportunityId` | body | `number` | no | Aspire ID resolved by Dynamics alternate key grny_aspireid; provide this or Opportunity ID. |
+| `aspireOpportunityId` | body | `string` | no | Aspire OpportunityID as text; resolved by Dynamics alternate key grny_aspireid. Provide this or Opportunity ID. |
 | `status` | body | `number` | no | Win: 3. Lose: 4 (Canceled) or 5 (Out-Sold). |
 | `subject` | body | `string` | no | Opportunity Close activity subject. |
 | `actualEnd` | body | `string` | no | Calendar date exactly as YYYY-MM-DD; no timezone conversion. |
