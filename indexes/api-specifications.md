@@ -1,6 +1,6 @@
 # API specifications
 
-Machine-readable API descriptions for 3244 apps. Universal API specifications are generated from the same action definitions as this reference; Native API links point to specifications published by each provider.
+Machine-readable API descriptions for 3245 apps. Universal API specifications are generated from the same action definitions as this reference; Native API links point to specifications published by each provider.
 
 | App | Universal API | Native API |
 | --- | --- | --- |
@@ -2695,6 +2695,7 @@ Machine-readable API descriptions for 3244 apps. Universal API specifications ar
 | [TeamUp](../apis/t/teamUp) | [OpenAPI 3.1](../apis/t/teamUp/universal-api/openapi.json) | [Provider OpenAPI](https://stoplight.io/api/v1/projects/teamup/api/nodes/reference/generated_docs_public.yaml) |
 | [Teamwork Projects](../apis/t/teamworkProjects) | [OpenAPI 3.1](../apis/t/teamworkProjects/universal-api/openapi.json) |  |
 | [Techy](../apis/t/techy) | [OpenAPI 3.1](../apis/t/techy/universal-api/openapi.json) |  |
+| [Tecsys](../apis/t/tecsys) | [OpenAPI 3.1](../apis/t/tecsys/universal-api/openapi.json) |  |
 | [TED Radio Hour Podcast](../apis/t/tEDRadioHourPodcast) | [OpenAPI 3.1](../apis/t/tEDRadioHourPodcast/universal-api/openapi.json) |  |
 | [TeleSign](../apis/t/teleSign) | [OpenAPI 3.1](../apis/t/teleSign/universal-api/openapi.json) |  |
 | [Teletype App](../apis/t/teletypeApp) | [OpenAPI 3.1](../apis/t/teletypeApp/universal-api/openapi.json) |  |

@@ -1,6 +1,6 @@
 # Native API documentation by app
 
-The official vendor API documentation for each of the 3244 apps in this repo. Each app name links to our normalized reference for it.
+The official vendor API documentation for each of the 3245 apps in this repo. Each app name links to our normalized reference for it.
 
 - [aamarPay](../apis/a/aamarPay/native-api) - https://aamarpay.readme.io/reference/overview
 - [Abbreviations](../apis/a/abbreviations/native-api) - https://www.abbreviations.com/abbr_api.php
@@ -2767,6 +2767,7 @@ The official vendor API documentation for each of the 3244 apps in this repo. Ea
 - [TeamUp](../apis/t/teamUp/native-api) - https://apidocs.teamup.com/docs/api/f835b6c908790-teamup-com-api-overview
 - [Teamwork Projects](../apis/t/teamworkProjects/native-api) - https://apidocs.teamwork.com/docs/teamwork
 - [Techy](../apis/t/techy/native-api) - https://github.com/PerryPal21/Techy-API
+- [Tecsys](../apis/t/tecsys/native-api)
 - [TED Radio Hour Podcast](../apis/t/tEDRadioHourPodcast/native-api) - https://www.npr.org/podcasts/510298/ted-radio-hour
 - [TeleSign](../apis/t/teleSign/native-api) - https://developer.telesign.com/enterprise/reference
 - [Teletype App](../apis/t/teletypeApp/native-api) - https://teletype.app/help/api/

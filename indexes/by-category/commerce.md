@@ -1,6 +1,6 @@
 # Commerce apps
 
-326 apps in the Commerce category, with MindCloud's generated Universal API reference and the vendor's native documentation where available.
+327 apps in the Commerce category, with MindCloud's generated Universal API reference and the vendor's native documentation where available.
 
 - **aamarPay** · [Universal API reference](../../apis/a/aamarPay/universal-api) · [Native API reference](../../apis/a/aamarPay/native-api) · [Native API docs](https://aamarpay.readme.io/reference/overview)
 - **Ablefy** · [Universal API reference](../../apis/a/ablefy/universal-api) · [Native API reference](../../apis/a/ablefy/native-api) · [Native API docs](https://api.myablefy.com/api/swagger_doc/)
@@ -284,6 +284,7 @@
 - **Swell** · [Universal API reference](../../apis/s/swell/universal-api) · [Native API reference](../../apis/s/swell/native-api) · [Native API docs](https://developers.swell.is/backend-api/introduction)
 - **Swiss QR Invoice** · [Universal API reference](../../apis/s/swissQRInvoice/universal-api) · [Native API reference](../../apis/s/swissQRInvoice/native-api) · [Native API docs](https://magicheidi.ch/qr-invoice-developer-api)
 - **TaxBandits** · [Universal API reference](../../apis/t/taxBandits/universal-api) · [Native API reference](../../apis/t/taxBandits/native-api) · [Native API docs](https://developer.taxbandits.com/docs/apireference/gettingstarted/)
+- **Tecsys** · [Universal API reference](../../apis/t/tecsys/universal-api) · [Native API reference](../../apis/t/tecsys/native-api)
 - **Temu** · [Universal API reference](../../apis/t/temu/universal-api) · [Native API reference](../../apis/t/temu/native-api)
 - **Tenderplan** · [Universal API reference](../../apis/t/tenderplan/universal-api) · [Native API reference](../../apis/t/tenderplan/native-api) · [Native API docs](https://tenderplan.ru/api/doc/)
 - **Tidely** · [Universal API reference](../../apis/t/tidely/universal-api) · [Native API reference](../../apis/t/tidely/native-api) · [Native API docs](https://faq.tidely.com/de/api-rechnungen)
