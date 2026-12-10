@@ -13,7 +13,7 @@ This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/walmart/latest/actions/get-recon-report?connectionId=$CONNECTION_ID&limit=25&offset=0&reportDate=v1" \
+curl -X GET "https://connect.mindcloud.co/v1/universal/walmart/latest/actions/get-recon-report?connectionId=$CONNECTION_ID&limit=25&offset=0&reportDate=string" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
@@ -22,7 +22,7 @@ const params = new URLSearchParams({
   connectionId,
   limit: '25',
   offset: '0',
-  "reportDate": "v1"
+  "reportDate": "string"
 });
 
 const response = await fetch(`https://connect.mindcloud.co/v1/universal/walmart/latest/actions/get-recon-report?${params}`, {
@@ -40,7 +40,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
-| `reportDate` | string | yes | Date of the settlement report. Default: `v1`. Example: `v1`. |
+| `reportDate` | string | yes | Date of the settlement report. |
 
 ## Response
 

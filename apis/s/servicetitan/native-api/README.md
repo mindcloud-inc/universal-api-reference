@@ -1,6 +1,6 @@
 # ServiceTitan: Native API Reference
 
-A consolidated summary of ServiceTitan's API configuration and 141 documented operations, with links to official documentation.
+A consolidated summary of ServiceTitan's API configuration and 145 documented operations, with links to official documentation.
 
 - **Official docs:** https://developer.servicetitan.io/api-details/#api=tenant-crm-v2
 - **API base URL:** `https://{baseUrl}/`
@@ -45,7 +45,7 @@ The next-page cursor is read from `continueFrom`. The current page number is rea
 
 Use `pageSize` in the query string to set the page size (default 50; accepted range 1–1000). Use `page` in the query string to choose the page; numbering starts at 1.
 
-## Endpoints (141 documented)
+## Endpoints (145 documented)
 
 | Operation | Method & path | Vendor docs |
 | --- | --- | --- |
@@ -56,6 +56,7 @@ Use `pageSize` in the query string to set the page size (default 50; accepted ra
 | [Create Customer](actions/create-customer.md) | `POST crm/v2/tenant/{{credentials.tenant}}/customers` |  |
 | [Create Customer Contact](actions/create-customer-contact.md) | `POST crm/v2/tenant/{{credentials.tenant}}/customers/:id/contacts` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-crm-v2&operation=Customers_CreateContact) |
 | [Create Customer Membership](actions/create-customer-membership.md) | `POST memberships/v2/tenant/{{credentials.tenant}}/memberships/sale` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-memberships-v2&operation=CustomerMemberships_Create) |
+| [Create Estimate](actions/create-estimate.md) | `POST sales/v2/tenant/{{credentials.tenant}}/estimates` | [docs](https://developer.servicetitan.io/docs/apis/tenant-salestech-v2/endpoints/Estimates_Create) |
 | [Create GL Account](actions/create-gl-account.md) | `POST accounting/v2/tenant/{{credentials.tenant}}/gl-accounts` |  |
 | [Create Job](actions/create-job.md) | `POST jpm/v2/tenant/{{credentials.tenant}}/jobs` |  |
 | [Create Job Note](actions/create-job-note.md) | `POST jpm/v2/tenant/{{credentials.tenant}}/jobs/:id/notes` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-jpm-v2&operation=Projects_CreateNote) |
@@ -86,12 +87,15 @@ Use `pageSize` in the query string to set the page size (default 50; accepted ra
 | [Get Campaigns](actions/get-campaigns.md) | `GET https://api.servicetitan.io/marketing/v2/tenant/{{credentials.tenant}}/campaigns` |  |
 | [Get Credit Memo](actions/get-credit-memo.md) | `GET accounting/v2/tenant/{{credentials.tenant}}/credit-memos` | [docs](https://developer.servicetitan.io/docs/api-resources-accounting/) |
 | [Get Custom Fields For Customer](actions/get-custom-fields-by-customer.md) | `GET /crm/v2/tenant/{{credentials.tenant}}/customers/custom-fields/` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-crm-v2&operation=Customers_GetCustomFieldTypes) |
+| [Get Custom Fields For Job](actions/get-custom-fields-for-job.md) | `GET /jpm/v2/tenant/{{credentials.tenant}}/jobs/custom-fields/` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-crm-v2&operation=Customers_GetCustomFieldTypes) |
 | [Get Customer By Id](actions/get-customer-by-id.md) | `GET crm/v2/tenant/{{credentials.tenant}}/customers/:id` |  |
 | [Get Customers](actions/get-customers.md) | `GET crm/v2/tenant/{{credentials.tenant}}/customers` |  |
 | [Get Discount and Fees](actions/get-discount-and-fees.md) | `GET pricebook/v2/tenant/{{credentials.tenant}}/discounts-and-fees` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-pricebook-v2&operation=DiscountAndFees_GetList) |
 | [Get Employees](actions/get-employees.md) | `GET settings/v2/tenant/{{credentials.tenant}}/employees` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-settings-v2&operation=Employees_GetList) |
 | [Get Equipment by Id](actions/get-equipment-by-id.md) | `GET pricebook/v2/tenant/{{credentials.tenant}}/equipment/:id` |  |
 | [Get Equipments](actions/get-equipments.md) | `GET pricebook/v2/tenant/{{credentials.tenant}}/equipment` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-pricebook-v2&operation=Equipment_GetList) |
+| [Get Estimate](actions/get-estimate.md) | `GET sales/v2/tenant/{{credentials.tenant}}/estimates/:estimateId` | [docs](https://developer.servicetitan.io/docs/apis/tenant-salestech-v2/endpoints/Estimates_Get) |
+| [Get Estimates](actions/get-estimates.md) | `GET sales/v2/tenant/{{credentials.tenant}}/estimates` | [docs](https://developer.servicetitan.io/docs/apis/tenant-salestech-v2/endpoints/Estimates_GetList) |
 | [Get Forms](actions/get-forms.md) | `GET forms/v2/tenant/{{credentials.tenant}}/forms?:from&:includeRecentChanges` |  |
 | [Get Forms Submissions](actions/get-forms-submissions.md) | `GET forms/v2/tenant/{{credentials.tenant}}/submissions` |  |
 | [Get GL Account Types](actions/get-gl-account-types.md) | `GET accounting/v2/tenant/{{credentials.tenant}}/gl-accounts/types` |  |

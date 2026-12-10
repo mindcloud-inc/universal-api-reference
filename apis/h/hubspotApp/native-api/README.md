@@ -1,6 +1,6 @@
 # HubSpot: Native API Reference
 
-A consolidated summary of HubSpot's API configuration and 94 documented operations, with links to official documentation.
+A consolidated summary of HubSpot's API configuration and 97 documented operations, with links to official documentation.
 
 - **Official docs:** https://developers.hubspot.com/docs/api-reference/latest/overview
 - **REST - Query Pagination base URL:** `https://api.hubapi.com`
@@ -78,7 +78,7 @@ Responses from this API use JSON. The next-page cursor is read from `paging.next
 
 - **REST - Body Pagination:** Retry responses with status codes `429,500,502,503,504`. Wait 1000 ms before the first retry. Stop after 3 attempts. Multiply the delay by 2 after each failed attempt.
 
-## Endpoints (94 documented)
+## Endpoints (97 documented)
 
 | Operation | API | Method & path | Vendor docs |
 | --- | --- | --- | --- |
@@ -94,6 +94,8 @@ Responses from this API use JSON. The next-page cursor is read from `paging.next
 | [Batch Read Projects](actions/batch-read-projects.md) | REST - Query Pagination | `POST crm/objects/2026-03/projects/batch/read` | [docs](https://developers.hubspot.com/docs/api-reference/latest/crm/using-object-apis) |
 | [Batch Update Projects](actions/batch-update-projects.md) | REST - Query Pagination | `POST crm/objects/2026-03/projects/batch/update` | [docs](https://developers.hubspot.com/docs/api-reference/latest/crm/using-object-apis) |
 | [Batch Upsert Contacts](actions/batch-upsert-contacts.md) | REST - Query Pagination | `POST crm/objects/2026-03/contacts/batch/upsert` | [docs](https://developers.hubspot.com/docs/api-reference/latest/crm/objects/contacts/batch/upsert-contacts) |
+| [Batch Create Properties](actions/create-a-batch-of-properties.md) | REST - Query Pagination | `POST crm/properties/2026-09/:objectType/batch/create` | [docs](https://developers.hubspot.com/docs/api-reference/latest/crm/properties/batch/create-properties) |
+| [Create a Property Group](actions/create-a-property-group.md) | REST - Query Pagination | `POST crm/properties/2026-09/:objectType/groups` | [docs](https://developers.hubspot.com/docs/api-reference/latest/crm/properties/property-groups/create-property) |
 | [Create Company](actions/create-company.md) | REST - Query Pagination | `POST crm/v3/objects/companies` | [docs](https://developers.hubspot.com/docs/api-reference/crm-companies-v3/basic/post-crm-v3-objects-companies) |
 | [Create Contact](actions/create-contact.md) | REST - Query Pagination | `POST crm/v3/objects/contacts` | [docs](https://developers.hubspot.com/docs/api-reference/crm-contacts-v3/basic/post-crm-v3-objects-contacts) |
 | [Create Deal](actions/create-deal.md) | REST - Query Pagination | `POST crm/v3/objects/deals` | [docs](https://developers.hubspot.com/docs/api-reference/crm-deals-v3/basic/post-crm-v3-objects-0-3) |
@@ -149,6 +151,7 @@ Responses from this API use JSON. The next-page cursor is read from `paging.next
 | [List Pipelines](actions/list-pipelines.md) | REST - Query Pagination | `GET crm/v3/pipelines/:objectType` | [docs](https://developers.hubspot.com/docs/api-reference/crm-pipelines-v3/pipelines/get-crm-v3-pipelines-objectType) |
 | [List Projects](actions/list-projects.md) | REST - Query Pagination | `GET crm/objects/2026-03/projects` | [docs](https://developers.hubspot.com/docs/api-reference/latest/crm/objects/projects/guide) |
 | [List Properties](actions/list-properties.md) | REST - Query Pagination | `GET crm/v3/properties/:objectType` | [docs](https://developers.hubspot.com/docs/api-reference/crm-properties-v3/core/get-crm-v3-properties-objectType) |
+| [List Property Groups](actions/list-property-groups.md) | REST - Query Pagination | `GET crm/properties/2026-09/:objectType/groups` | [docs](https://developers.hubspot.com/docs/api-reference/latest/crm/properties/property-groups/get-properties) |
 | [List Subscriptions](actions/list-subscriptions.md) | REST - Query Pagination | `GET crm/v3/objects/subscriptions` | [docs](https://developers.hubspot.com/docs/api-reference/latest/crm/objects/commerce-subscriptions/get-commerce-subscriptions) |
 | [List Tasks](actions/list-tasks.md) | REST - Query Pagination | `GET crm/objects/2026-03/tasks` | [docs](https://developers.hubspot.com/docs/api-reference/latest/crm/activities/tasks/guide) |
 | [List Tickets](actions/list-tickets.md) | REST - Query Pagination | `GET crm/v3/objects/tickets` | [docs](https://developers.hubspot.com/docs/api-reference/crm-tickets-v3/basic/get-crm-v3-objects-tickets) |

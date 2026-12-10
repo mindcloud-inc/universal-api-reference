@@ -4,7 +4,7 @@ Manage contacts, track deals, run campaigns, and support customers.
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/hubspotApp/latest
 - **Category:** Sales & CRM / CRM
-- **Actions:** 94
+- **Actions:** 97
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor website:** https://www.hubspot.com/
 - **Vendor API docs:** https://developers.hubspot.com/docs/api-reference/latest/overview
@@ -22,7 +22,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/hubspotApp/latest/actions
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
-## Actions (94)
+## Actions (97)
 
 ### Account Info
 
@@ -216,6 +216,18 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/hubspotApp/latest/actions
 | [Search Projects](actions/search-projects.md) | GET |  |
 | [Update Project by ID](actions/update-project-by-id.md) | PUT |  |
 
+### Properties
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [Batch Create Properties](actions/create-a-batch-of-properties.md) | POST | Create a batch of properties using the same rules as when creating an individual property. |
+
+### Properties > Property Groups
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [List Property Groups](actions/list-property-groups.md) | GET | Read all existing property groups for the specified object type and HubSpot account. |
+
 ### Property
 
 | Action | Method | Description |
@@ -226,6 +238,12 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/hubspotApp/latest/actions
 | [Get Property Details](actions/get-property-details.md) | GET | Retrieves property details from HubSpot. |
 | [Get Shipping Method](actions/get-shipping-method.md) | GET | Retrieves the shipping method property from HubSpot. |
 | [List Properties](actions/list-properties.md) | GET | Retrieves properties from HubSpot. |
+
+### Property Groups
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [Create a Property Group](actions/create-a-property-group.md) | POST | Create and return a copy of a new property group. |
 
 ### Quote
 

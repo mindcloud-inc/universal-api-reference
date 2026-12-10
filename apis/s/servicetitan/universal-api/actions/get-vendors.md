@@ -41,6 +41,8 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | --- | --- | --- | --- |
 | `ids` | string | no |  |
 | `name` | string | no | Returns vendors whose name contains the supplied value (partial, case-insensitive match). |
+| `customFieldName` | string | no | Name of a vendor custom field to filter by (e.g. Foundation ID). Use together with Custom Field Value. |
+| `customFieldValue` | string | no | Value the custom field must have (e.g. 10565). Use together with Custom Field Name. |
 | `active` | string | no | Default: `any`. |
 | `createdBefore` | string | no |  |
 | `createdOnOrAfter` | string | no |  |
@@ -51,6 +53,12 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | `modifiedBefore` | string | no |  |
 | `modifiedOnOrAfter` | string | no |  |
 | `sort` | string | no |  |
+
+### Advanced
+
+| Key | Type | Required | Description |
+| --- | --- | --- | --- |
+| `customFieldOperator` | string | no | How to combine more than one custom field filter: And or Or. |
 
 ## Response
 

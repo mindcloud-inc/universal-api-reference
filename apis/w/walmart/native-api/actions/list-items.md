@@ -10,6 +10,10 @@ Retrieve all items from a partner’s catalog.
 - **API:** REST (nextCursor)
 - **Official documentation:** [List Items](https://developer.walmart.com/us-marketplace/reference/getallitems)
 
+## Capabilities
+
+This operation supports [pagination](../README.md#pagination).
+
 ## Parameters
 
 | Parameter | Location | Type | Required | Description |

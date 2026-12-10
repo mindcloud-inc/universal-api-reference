@@ -84,7 +84,7 @@ Shared headers:
 - **REST:** Use `noOfRecords` in the query string to set the page size (default 100; maximum 200). Use `offset` in the query string as the record offset.
 - **REST (nextCursor):** Use `limit` in the query string to set the page size (default 20; maximum 1000). Use `offset` in the query string as the record offset.
 - **REST (nextCursor) v2:** Use `limit` in the query string to set the page size (default 10; accepted range 1–50). Use `nextCursor` in the query string as the pagination cursor.
-- **REST (Recon Report cursor):** Use `noOfRecords` in the query string to set the page size (default 100; maximum 200). Use `offset` in the query string as the pagination cursor; numbering starts at 0.
+- **REST (Recon Report cursor):** Use `noOfRecords` in the query string to set the page size (default 1000; accepted range 100–1000). Use `offset` in the query string as the pagination cursor; numbering starts at 0.
 
 ## Filtering
 

@@ -4,7 +4,7 @@ ServiceTitan is a cloud-based software platform for home and commercial service 
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/servicetitan/latest
 - **Category:** Support / Field Service
-- **Actions:** 141
+- **Actions:** 145
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor API docs:** https://developer.servicetitan.io/api-details/#api=tenant-crm-v2
 
@@ -21,7 +21,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actio
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
-## Actions (141)
+## Actions (145)
 
 ### Access Tokens
 
@@ -97,6 +97,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actio
 | --- | --- | --- |
 | [Create Customer](actions/create-customer.md) | POST | Creates a new customer in ServiceTitan. |
 | [Get Custom Fields For Customer](actions/get-custom-fields-by-customer.md) | GET | Retrieves customer custom fields from ServiceTitan. |
+| [Get Custom Fields For Job](actions/get-custom-fields-for-job.md) | GET | Retrieves job custom fields from ServiceTitan. |
 | [Get Customer By Id](actions/get-customer-by-id.md) | GET |  |
 | [Get Customers](actions/get-customers.md) | GET |  |
 | [List Customer Contact](actions/list-customer-contact.md) | GET | Retrieves contacts from ServiceTitan for a customer. |
@@ -122,6 +123,14 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actio
 | Action | Method | Description |
 | --- | --- | --- |
 | [List Gross Pay Items](actions/list-gross-pay-items.md) | GET | Retrieves gross pay items from ServiceTitan. |
+
+### Estimates
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [Create Estimate](actions/create-estimate.md) | POST |  |
+| [Get Estimate](actions/get-estimate.md) | GET | Retrieve a ServiceTitan estimate by its required Estimate ID, including status, project and job references, totals, and line-item details. |
+| [Get Estimates](actions/get-estimates.md) | GET | Retrieve paginated ServiceTitan estimates with project, job, creation and modification date filters, including estimate line items. |
 
 ### Form Submissions
 

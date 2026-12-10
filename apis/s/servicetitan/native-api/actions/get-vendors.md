@@ -19,6 +19,9 @@ This operation supports [pagination](../README.md#pagination).
 | --- | --- | --- | --- | --- |
 | `ids` | query | `string` | no | — |
 | `name` | query | `string` | no | Returns vendors whose name contains the supplied value (partial, case-insensitive match). |
+| `customField.Fields[0].Key` | query | `string` | no | Name of a vendor custom field to filter by (e.g. Foundation ID). Use together with Custom Field Value. |
+| `customField.Fields[0].Value` | query | `string` | no | Value the custom field must have (e.g. 10565). Use together with Custom Field Name. |
+| `customField.Operator` | query | `string` | no | How to combine more than one custom field filter: And or Or. |
 | `active` | query | `string` | no | — |
 | `createdBefore` | query | `string` | no | — |
 | `createdOnOrAfter` | query | `string` | no | — |
