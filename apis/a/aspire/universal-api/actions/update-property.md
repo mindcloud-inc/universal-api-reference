@@ -82,7 +82,7 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `Note` | string | no |  |
 | `SnowNote` | string | no |  |
 | `CollectionNotes` | string | no |  |
-| `IntegrationID` | number | no |  |
+| `IntegrationID` | string | no |  |
 | `PropertyTypeID` | list<number> | no |  |
 | `productionManagerContactID` | list<number> | no |  |
 | `PropertyTags` | string | no |  |
