@@ -46,12 +46,12 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
-| `issuedAt` | date | yes | The date and time at which this Work Order was issued. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `issuedAt` | date | yes | The date and time at which this Work Order was issued. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
 | `workOrderStatusId` | number | yes |  |
 | `vehicleId` | number | yes |  |
 | `vendorId` | number | no |  |
-| `startedAt` | date | no | The date and time at which this Work Order was started. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
-| `completedAt` | date | no | The date and time at which this Work Order was completed. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `startedAt` | date | no | The date and time at which this Work Order was started. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `completedAt` | date | no | The date and time at which this Work Order was completed. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
 | `invoiceNumber` | string | no | The number of the `Invoice` associated with this Work Order. |
 | `vendorName` | string | no | The name of the `Vendor` associated with this Work Order. |
 | `vehicleName` | string | no | The name of the `Vehicle` associated with this Work Order. |
@@ -76,24 +76,24 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `purchaseOrderNumber` | string | no | The number of the `Purchase Order` associated with this Work Order. |
 | `description` | string | no | A description of this Work Order. |
 | `number` | number | no | The number to be applied to this Work Order. Must be unique. |
-| `meterEntryAttributes` | object | no | A Work Order may also be associated with a [Meter Entry](/docs/api/meter-entries). |
-| `secondaryMeterEntryAttributes` | object | no | A Work Order may also be associated with a secondary [Meter Entry](/docs/api/meter-entries). |
+| `meterEntryAttributes` | object | no | A Work Order may also be associated with a [Meter Entry](https://developer.fleetio.com/docs/api/meter-entries). |
+| `secondaryMeterEntryAttributes` | object | no | A Work Order may also be associated with a secondary [Meter Entry](https://developer.fleetio.com/docs/api/meter-entries). |
 | `startingMeterEntryAttributes` | object | no | The meter reading at the start of this Work Order. |
 | `endingMeterEntryAttributes` | object | no | The meter reading at the end of this Work Order. |
 | `startingSecondaryMeterEntryAttributes` | object | no | The secondary meter reading at the start of this Work Order. |
 | `endingSecondaryMeterEntryAttributes` | object | no | The secondary meter reading at the end of this Work Order. |
-| `customFields` | object | no | *Full details on working with Custom Fields [here](/docs/overview/custom-fields). |
+| `customFields` | object | no | *Full details on working with Custom Fields [here](https://developer.fleetio.com/docs/overview/custom-fields). |
 | `endingMeterSameAsStart` | boolean | no | Use start meter for completion meter? |
 | `vmrsRepairPriorityClassId` | number | no |  |
-| `scheduledAt` | date | no | The date and time at which this Work Order is scheduled. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
-| `expectedCompletedAt` | date | no | The date and time at which this Work Order is expected to be completed. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `scheduledAt` | date | no | The date and time at which this Work Order is scheduled. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `expectedCompletedAt` | date | no | The date and time at which this Work Order is expected to be completed. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
 | `commentsAttributes[]` | array<object> | no | A list of `Comments` to be added to this Work Order. Accepts multiple values as an array. |
 | `workOrderLineItemsAttributes[]` | array<object> | no | A list of `Work Order Line Items` to be added to this Work Order. Accepts multiple values as an array. |
 | `workOrderSubLineItemsAttributes[]` | array<object> | no | A list of `Work Order Sub Line Items` to be added to this Work Order. Accepts multiple values as an array. |
 | `issueIds[]` | array<number> | no | A list of `Issues` to be added to this Work Order. Accepts multiple values as an array. |
 | `labelIds[]` | array<number> | no | A list of `Labels` to be added to this Work Order. Accepts multiple values as an array. |
-| `documentsAttributes[]` | array<object> | no | An array of one or more document objects to add to the record. Follow our [Attaching Documents and Images](/docs/overview/attaching-documents-and-images) guide to upload to our third party storage provider in order to obtain `file_url`. Accepts multiple values as an array. |
-| `imagesAttributes[]` | array<object> | no | An array of one or more image objects to add to the record. Follow our [Attaching Documents and Images](/docs/overview/attaching-documents-and-images) guide to upload to our third party storage provider in order to obtain `file_url`. Accepts multiple values as an array. |
+| `documentsAttributes[]` | array<object> | no | An array of one or more document objects to add to the record. Follow our [Attaching Documents and Images](https://developer.fleetio.com/docs/overview/attaching-documents-and-images) guide to upload to our third party storage provider in order to obtain `file_url`. Accepts multiple values as an array. |
+| `imagesAttributes[]` | array<object> | no | An array of one or more image objects to add to the record. Follow our [Attaching Documents and Images](https://developer.fleetio.com/docs/overview/attaching-documents-and-images) guide to upload to our third party storage provider in order to obtain `file_url`. Accepts multiple values as an array. |
 
 ## Response
 

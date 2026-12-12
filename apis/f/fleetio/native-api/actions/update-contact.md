@@ -19,8 +19,8 @@ Updates an existing contact in Fleetio.
 | `first_name` | body | `string` | no | This Contact's first name. |
 | `middle_name` | body | `string` | no | This Contact's middle name. |
 | `last_name` | body | `string` | no | This Contact's last name. |
-| `birth_date` | body | `date` | no | This Contact's birth date. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
-| `group_hierarchy` | body | `string` | no | If this Contact belongs to a [Group](/docs/api/groups), this will be a pipe delimited string representing the Group hierarchy. Each Group in the list is the parent of the `Groups` which follow. |
+| `birth_date` | body | `date` | no | This Contact's birth date. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `group_hierarchy` | body | `string` | no | If this Contact belongs to a [Group](https://developer.fleetio.com/docs/api/groups), this will be a pipe delimited string representing the Group hierarchy. Each Group in the list is the parent of the `Groups` which follow. |
 | `email` | body | `string` | no | This Contact's email address. |
 | `mobile_phone_number` | body | `string` | no | This Contact's mobile phone number. |
 | `home_phone_number` | body | `string` | no | This Contact's home phone number. |
@@ -34,16 +34,16 @@ Updates an existing contact in Fleetio.
 | `country` | body | `string` | no | The country where this Contact resides. |
 | `employee_number` | body | `string` | no | This Contact's employee number. Must be unique. |
 | `job_title` | body | `string` | no | This Contact's job title. |
-| `start_date` | body | `date` | no | The date at which this Contact started, or is expected to start. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
-| `leave_date` | body | `date` | no | The date at which this Contact left, or is expected to leave. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `start_date` | body | `date` | no | The date at which this Contact started, or is expected to start. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `leave_date` | body | `date` | no | The date at which this Contact left, or is expected to leave. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
 | `vehicle_operator` | body | `boolean` | no | Whether this Contact is a Vehicle Operator. |
 | `license_number` | body | `string` | no | The license number of this Contact. |
 | `license_class` | body | `string` | no | The class of this Contact's license. |
 | `license_state` | body | `string` | no | The state, province, region, or territory of this Contact's license. |
 | `hourly_labor_rate` | body | `number` | no | The hourly labor rate for this Contact. |
-| `custom_fields` | body | `object` | no | *Full details on working with Custom Fields [here](/docs/overview/custom-fields). |
+| `custom_fields` | body | `object` | no | *Full details on working with Custom Fields [here](https://developer.fleetio.com/docs/overview/custom-fields). |
 | `group_id` | body | `number` | no | — |
-| `license_expiration` | body | `date` | no | The date and time at which this Contact's license expires. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `license_expiration` | body | `date` | no | The date and time at which this Contact's license expires. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
 | `employee` | body | `boolean` | no | Whether this Contact is an Employee. |
 | `technician` | body | `boolean` | no | Whether this Contact is a Technician. |
 | `user_access` | body | `boolean` | no | Whether this Contact has User Access. This must be set to true if using `account_membership_attributes`. |

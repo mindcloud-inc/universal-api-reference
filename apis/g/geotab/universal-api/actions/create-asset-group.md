@@ -42,11 +42,27 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
-| `entity` | object | yes | Complete Group entity to add. Include the parent group relationship required by MyGeotab. |
+| `entity` | object | yes | MyGeotab Group payload. Provide the group name and the parent group as `parent: { id: "<parent group ID>" }`. |
 
 ## Response
 
-The response envelope is `{ "success": true, "data": [...], "meta": {} }`. The `data` schema for this action is dynamic; it mirrors what the native Geotab API returns.
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "response": "string"
+    }
+  ],
+  "meta": {}
+}
+```
+
+### Response fields
+
+| Key | Type | Description |
+| --- | --- | --- |
+| `response` | string |  |
 
 ## Native endpoint
 

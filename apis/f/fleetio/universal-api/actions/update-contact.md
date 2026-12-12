@@ -46,8 +46,8 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `firstName` | string | no | This Contact's first name. |
 | `middleName` | string | no | This Contact's middle name. |
 | `lastName` | string | no | This Contact's last name. |
-| `birthDate` | date | no | This Contact's birth date. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
-| `groupHierarchy` | string | no | If this Contact belongs to a [Group](/docs/api/groups), this will be a pipe delimited string representing the Group hierarchy. Each Group in the list is the parent of the `Groups` which follow. |
+| `birthDate` | date | no | This Contact's birth date. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `groupHierarchy` | string | no | If this Contact belongs to a [Group](https://developer.fleetio.com/docs/api/groups), this will be a pipe delimited string representing the Group hierarchy. Each Group in the list is the parent of the `Groups` which follow. |
 | `email` | string | no | This Contact's email address. |
 | `mobilePhoneNumber` | string | no | This Contact's mobile phone number. |
 | `homePhoneNumber` | string | no | This Contact's home phone number. |
@@ -61,16 +61,16 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `country` | string | no | The country where this Contact resides. |
 | `employeeNumber` | string | no | This Contact's employee number. Must be unique. |
 | `jobTitle` | string | no | This Contact's job title. |
-| `startDate` | date | no | The date at which this Contact started, or is expected to start. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
-| `leaveDate` | date | no | The date at which this Contact left, or is expected to leave. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `startDate` | date | no | The date at which this Contact started, or is expected to start. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `leaveDate` | date | no | The date at which this Contact left, or is expected to leave. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
 | `vehicleOperator` | boolean | no | Whether this Contact is a Vehicle Operator. |
 | `licenseNumber` | string | no | The license number of this Contact. |
 | `licenseClass` | string | no | The class of this Contact's license. |
 | `licenseState` | string | no | The state, province, region, or territory of this Contact's license. |
 | `hourlyLaborRate` | number | no | The hourly labor rate for this Contact. |
-| `customFields` | object | no | *Full details on working with Custom Fields [here](/docs/overview/custom-fields). |
+| `customFields` | object | no | *Full details on working with Custom Fields [here](https://developer.fleetio.com/docs/overview/custom-fields). |
 | `groupId` | number | no |  |
-| `licenseExpiration` | date | no | The date and time at which this Contact's license expires. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `licenseExpiration` | date | no | The date and time at which this Contact's license expires. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
 | `employee` | boolean | no | Whether this Contact is an Employee. |
 | `technician` | boolean | no | Whether this Contact is a Technician. |
 | `userAccess` | boolean | no | Whether this Contact has User Access. This must be set to true if using `account_membership_attributes`. |

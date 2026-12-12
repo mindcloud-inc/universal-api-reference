@@ -14,9 +14,9 @@ Updates an existing work order in Fleetio.
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `id` | path | `string` | yes | The id of the relevant record |
-| `issued_at` | body | `date` | no | The date and time at which this Work Order was issued. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
-| `started_at` | body | `date` | no | The date and time at which this Work Order was started. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
-| `completed_at` | body | `date` | no | The date and time at which this Work Order was completed. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `issued_at` | body | `date` | no | The date and time at which this Work Order was issued. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `started_at` | body | `date` | no | The date and time at which this Work Order was started. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `completed_at` | body | `date` | no | The date and time at which this Work Order was completed. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
 | `work_order_status_id` | body | `number` | no | — |
 | `invoice_number` | body | `string` | no | The number of the `Invoice` associated with this Work Order. |
 | `vendor_id` | body | `number` | no | — |
@@ -44,21 +44,21 @@ Updates an existing work order in Fleetio.
 | `purchase_order_number` | body | `string` | no | The number of the `Purchase Order` associated with this Work Order. |
 | `description` | body | `string` | no | A description of this Work Order. |
 | `number` | body | `number` | no | The number to be applied to this Work Order. Must be unique. |
-| `meter_entry_attributes` | body | `object` | no | A Work Order may also be associated with a [Meter Entry](/docs/api/meter-entries). |
-| `secondary_meter_entry_attributes` | body | `object` | no | A Work Order may also be associated with a secondary [Meter Entry](/docs/api/meter-entries). |
+| `meter_entry_attributes` | body | `object` | no | A Work Order may also be associated with a [Meter Entry](https://developer.fleetio.com/docs/api/meter-entries). |
+| `secondary_meter_entry_attributes` | body | `object` | no | A Work Order may also be associated with a secondary [Meter Entry](https://developer.fleetio.com/docs/api/meter-entries). |
 | `starting_meter_entry_attributes` | body | `object` | no | The meter reading at the start of this Work Order. |
 | `ending_meter_entry_attributes` | body | `object` | no | The meter reading at the end of this Work Order. |
 | `starting_secondary_meter_entry_attributes` | body | `object` | no | The secondary meter reading at the start of this Work Order. |
 | `ending_secondary_meter_entry_attributes` | body | `object` | no | The secondary meter reading at the end of this Work Order. |
-| `custom_fields` | body | `object` | no | *Full details on working with Custom Fields [here](/docs/overview/custom-fields). |
+| `custom_fields` | body | `object` | no | *Full details on working with Custom Fields [here](https://developer.fleetio.com/docs/overview/custom-fields). |
 | `ending_meter_same_as_start` | body | `boolean` | no | Use start meter for completion meter? |
 | `vmrs_repair_priority_class_id` | body | `number` | no | — |
-| `scheduled_at` | body | `date` | no | The date and time at which this Work Order is scheduled. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
-| `expected_completed_at` | body | `date` | no | The date and time at which this Work Order is expected to be completed. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `scheduled_at` | body | `date` | no | The date and time at which this Work Order is scheduled. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `expected_completed_at` | body | `date` | no | The date and time at which this Work Order is expected to be completed. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
 | `comments_attributes` | body | `array<object>` | no | A list of `Comments` to be added to this Work Order. |
 | `work_order_line_items_attributes` | body | `array<object>` | no | A list of `Work Order Line Items` to be added to this Work Order. |
 | `work_order_sub_line_items_attributes` | body | `array<object>` | no | A list of `Work Order Sub Line Items` to be added to this Work Order. |
 | `issue_ids` | body | `array<number>` | no | A list of `Issues` to be added to this Work Order. |
 | `label_ids` | body | `array<number>` | no | A list of `Labels` to be added to this Work Order. |
-| `documents_attributes` | body | `array<object>` | no | An array of one or more document objects to add to the record. Follow our [Attaching Documents and Images](/docs/overview/attaching-documents-and-images) guide to upload to our third party storage provider in order to obtain `file_url`. |
-| `images_attributes` | body | `array<object>` | no | An array of one or more image objects to add to the record. Follow our [Attaching Documents and Images](/docs/overview/attaching-documents-and-images) guide to upload to our third party storage provider in order to obtain `file_url`. |
+| `documents_attributes` | body | `array<object>` | no | An array of one or more document objects to add to the record. Follow our [Attaching Documents and Images](https://developer.fleetio.com/docs/overview/attaching-documents-and-images) guide to upload to our third party storage provider in order to obtain `file_url`. |
+| `images_attributes` | body | `array<object>` | no | An array of one or more image objects to add to the record. Follow our [Attaching Documents and Images](https://developer.fleetio.com/docs/overview/attaching-documents-and-images) guide to upload to our third party storage provider in order to obtain `file_url`. |

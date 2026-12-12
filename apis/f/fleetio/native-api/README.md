@@ -40,6 +40,10 @@ The next-page cursor is read from `nextCursor`. The current page number is read 
 
 Use `per_page` in the query string to set the page size (default 100; accepted range 2–100). Use `start_cursor` in the query string as the pagination cursor.
 
+## Filtering
+
+Send filters in the query string.
+
 ## Endpoints (38 documented)
 
 | Operation | Method & path | Vendor docs |

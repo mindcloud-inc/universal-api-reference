@@ -42,7 +42,205 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 ## Response
 
-The response envelope is `{ "success": true, "data": [...], "meta": {} }`. The `data` schema for this action is dynamic; it mirrors what the native Geotab API returns.
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "accelerationWarningThreshold": 1,
+      "accelerometerThresholdWarningFactor": 1,
+      "activeFrom": "string",
+      "activeTo": "string",
+      "auxWarningSpeed": [
+        1
+      ],
+      "brakingWarningThreshold": 1,
+      "comment": "string",
+      "corneringWarningThreshold": 1,
+      "deviceFlags": {
+        "activeFeatures": [
+          "string"
+        ],
+        "isActiveTrackingAllowed": true,
+        "isContinuousConnectAllowed": true,
+        "isEngineAllowed": true,
+        "isGarminAllowed": true,
+        "isHOSAllowed": true,
+        "isIridiumAllowed": true,
+        "isOdometerAllowed": true,
+        "isTripDetailAllowed": true,
+        "isUIAllowed": true,
+        "isVINAllowed": true
+      },
+      "devicePlanBillingInfo": [
+        {
+          "billingLevel": 1,
+          "devicePlanName": "Ava Chen"
+        }
+      ],
+      "devicePlans": [
+        "string"
+      ],
+      "deviceType": "string",
+      "disableBuzzer": true,
+      "enableAuxWarning": [
+        true
+      ],
+      "enableBeepOnDangerousDriving": true,
+      "enableBeepOnIdle": true,
+      "enableBeepOnRpm": true,
+      "enableControlExternalRelay": true,
+      "enableMustReprogram": true,
+      "enableSpeedWarning": true,
+      "engineHourOffset": 1,
+      "engineType": "string",
+      "engineVehicleIdentificationNumber": "string",
+      "ensureHotStart": true,
+      "externalDeviceShutDownDelay": 1,
+      "forceActiveTracking": true,
+      "fuelTankCapacity": 1,
+      "goTalkLanguage": "string",
+      "gpsOffDelay": 1,
+      "groups": [
+        {
+          "id": "string"
+        }
+      ],
+      "id": "string",
+      "idleMinutes": 1,
+      "ignoreDownloadsUntil": "string",
+      "immobilizeArming": 1,
+      "immobilizeUnit": true,
+      "isActiveTrackingEnabled": true,
+      "isAuxIgnTrigger": [
+        true
+      ],
+      "isAuxInverted": [
+        true
+      ],
+      "isContinuousConnectEnabled": true,
+      "isDriverSeatbeltWarningOn": true,
+      "isIoxConnectionEnabled": true,
+      "isPassengerSeatbeltWarningOn": true,
+      "isReverseDetectOn": true,
+      "isSpeedIndicator": true,
+      "licensePlate": "string",
+      "licenseState": "string",
+      "listenOnlyModeReason": "string",
+      "major": 1,
+      "maxSecondsBetweenLogs": 1,
+      "minAccidentSpeed": 1,
+      "minor": 1,
+      "name": "Ava Chen",
+      "obdAlertEnabled": true,
+      "odometerFactor": 1,
+      "odometerOffset": 1,
+      "parameterVersion": 1,
+      "parameterVersionOnDevice": 1,
+      "pinDevice": true,
+      "productId": 1,
+      "rpmValue": 1,
+      "seatbeltWarningSpeed": 1,
+      "serialNumber": "string",
+      "speedingOff": 1,
+      "speedingOn": 1,
+      "supportsEngineHours": true,
+      "timeToDownload": "string",
+      "timeZoneId": "string",
+      "vehicleIdentificationNumber": "string",
+      "vinInfoVehicleType": 1,
+      "workTime": "string"
+    }
+  ],
+  "meta": {}
+}
+```
+
+### Response fields
+
+| Key | Type | Description |
+| --- | --- | --- |
+| `accelerationWarningThreshold` | number |  |
+| `accelerometerThresholdWarningFactor` | number |  |
+| `activeFrom` | string |  |
+| `activeTo` | string |  |
+| `auxWarningSpeed[]` | number |  |
+| `brakingWarningThreshold` | number |  |
+| `comment` | string |  |
+| `corneringWarningThreshold` | number |  |
+| `deviceFlags.activeFeatures[]` | string |  |
+| `deviceFlags.isActiveTrackingAllowed` | boolean |  |
+| `deviceFlags.isContinuousConnectAllowed` | boolean |  |
+| `deviceFlags.isEngineAllowed` | boolean |  |
+| `deviceFlags.isGarminAllowed` | boolean |  |
+| `deviceFlags.isHOSAllowed` | boolean |  |
+| `deviceFlags.isIridiumAllowed` | boolean |  |
+| `deviceFlags.isOdometerAllowed` | boolean |  |
+| `deviceFlags.isTripDetailAllowed` | boolean |  |
+| `deviceFlags.isUIAllowed` | boolean |  |
+| `deviceFlags.isVINAllowed` | boolean |  |
+| `devicePlanBillingInfo[].billingLevel` | number |  |
+| `devicePlanBillingInfo[].devicePlanName` | string |  |
+| `devicePlans[]` | string |  |
+| `deviceType` | string |  |
+| `disableBuzzer` | boolean |  |
+| `enableAuxWarning[]` | boolean |  |
+| `enableBeepOnDangerousDriving` | boolean |  |
+| `enableBeepOnIdle` | boolean |  |
+| `enableBeepOnRpm` | boolean |  |
+| `enableControlExternalRelay` | boolean |  |
+| `enableMustReprogram` | boolean |  |
+| `enableSpeedWarning` | boolean |  |
+| `engineHourOffset` | number |  |
+| `engineType` | string |  |
+| `engineVehicleIdentificationNumber` | string |  |
+| `ensureHotStart` | boolean |  |
+| `externalDeviceShutDownDelay` | number |  |
+| `forceActiveTracking` | boolean |  |
+| `fuelTankCapacity` | number |  |
+| `goTalkLanguage` | string |  |
+| `gpsOffDelay` | number |  |
+| `groups[].id` | string |  |
+| `id` | string |  |
+| `idleMinutes` | number |  |
+| `ignoreDownloadsUntil` | string |  |
+| `immobilizeArming` | number |  |
+| `immobilizeUnit` | boolean |  |
+| `isActiveTrackingEnabled` | boolean |  |
+| `isAuxIgnTrigger[]` | boolean |  |
+| `isAuxInverted[]` | boolean |  |
+| `isContinuousConnectEnabled` | boolean |  |
+| `isDriverSeatbeltWarningOn` | boolean |  |
+| `isIoxConnectionEnabled` | boolean |  |
+| `isPassengerSeatbeltWarningOn` | boolean |  |
+| `isReverseDetectOn` | boolean |  |
+| `isSpeedIndicator` | boolean |  |
+| `licensePlate` | string |  |
+| `licenseState` | string |  |
+| `listenOnlyModeReason` | string |  |
+| `major` | number |  |
+| `maxSecondsBetweenLogs` | number |  |
+| `minAccidentSpeed` | number |  |
+| `minor` | number |  |
+| `name` | string |  |
+| `obdAlertEnabled` | boolean |  |
+| `odometerFactor` | number |  |
+| `odometerOffset` | number |  |
+| `parameterVersion` | number |  |
+| `parameterVersionOnDevice` | number |  |
+| `pinDevice` | boolean |  |
+| `productId` | number |  |
+| `rpmValue` | number |  |
+| `seatbeltWarningSpeed` | number |  |
+| `serialNumber` | string |  |
+| `speedingOff` | number |  |
+| `speedingOn` | number |  |
+| `supportsEngineHours` | boolean |  |
+| `timeToDownload` | string |  |
+| `timeZoneId` | string |  |
+| `vehicleIdentificationNumber` | string |  |
+| `vinInfoVehicleType` | number |  |
+| `workTime` | string |  |
 
 ## Native endpoint
 

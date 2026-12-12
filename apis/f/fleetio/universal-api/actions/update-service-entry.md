@@ -43,8 +43,8 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
 | `id` | string | yes | The id of the relevant record |
-| `completedAt` | date | no | The date and time at which the Service Entry was completed. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
-| `startedAt` | date | no | The date and time at which the Service Entry was started. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `completedAt` | date | no | The date and time at which the Service Entry was completed. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `startedAt` | date | no | The date and time at which the Service Entry was started. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
 | `vehicleId` | number | no |  |
 | `vehicleVin` | string | no | The VIN of the `Vehicle` associated with this Service Entry. |
 | `vendorId` | number | no |  |
@@ -52,15 +52,15 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `labelList` | string | no | A comma separated list of tags associated with this record. The only delimiter allowed is a comma (`,`). Please remove any commas from your labels before saving the record. |
 | `generalNotes` | string | no | Any general notes about this Service Entry. |
 | `vmrsRepairPriorityClassId` | number | no |  |
-| `customFields` | object | no | *Full details on working with Custom Fields [here](/docs/overview/custom-fields). |
-| `meterEntryAttributes` | object | no | A Service Entry may be associated with a [Meter Entry](/docs/api/meter-entries) |
-| `secondaryMeterEntryAttributes` | object | no | A Service Entry may also be associated with a secondary [Meter Entry](/docs/api/meter-entries) |
+| `customFields` | object | no | *Full details on working with Custom Fields [here](https://developer.fleetio.com/docs/overview/custom-fields). |
+| `meterEntryAttributes` | object | no | A Service Entry may be associated with a [Meter Entry](https://developer.fleetio.com/docs/api/meter-entries) |
+| `secondaryMeterEntryAttributes` | object | no | A Service Entry may also be associated with a secondary [Meter Entry](https://developer.fleetio.com/docs/api/meter-entries) |
 | `serviceEntryLineItemsAttributes` | array<object> | no |  |
 | `issueIds` | array<number> | no | The IDs of any Issues associated with this Service Entry. |
 | `serviceTaskIds` | array<number> | no | The IDs of any Service Tasks associated with this Service Entry. |
 | `commentsAttributes` | array<object> | no |  |
-| `documentsAttributes` | array<object> | no | An array of one or more document objects to add to the record. Follow our [Attaching Documents and Images](/docs/overview/attaching-documents-and-images) guide to upload to our third party storage provider in order to obtain `file_url`. |
-| `imagesAttributes` | array<object> | no | An array of one or more image objects to add to the record. Follow our [Attaching Documents and Images](/docs/overview/attaching-documents-and-images) guide to upload to our third party storage provider in order to obtain `file_url`. |
+| `documentsAttributes` | array<object> | no | An array of one or more document objects to add to the record. Follow our [Attaching Documents and Images](https://developer.fleetio.com/docs/overview/attaching-documents-and-images) guide to upload to our third party storage provider in order to obtain `file_url`. |
+| `imagesAttributes` | array<object> | no | An array of one or more image objects to add to the record. Follow our [Attaching Documents and Images](https://developer.fleetio.com/docs/overview/attaching-documents-and-images) guide to upload to our third party storage provider in order to obtain `file_url`. |
 | `laborSubtotal` | number | no | The total cost of labor for this Service Entry. This is calculated by summing the `labor_cost` of each `Service Entry Line Item`. |
 | `partsSubtotal` | number | no | The total cost of `Parts` for this Service Entry. This is calculated by summing the `parts_cost` of each `Service Entry Line Item`. |
 | `subtotal` | number | no | The subtotal amount of this Service Entry before any discounts or taxes. This is calculated by summing the `subtotal` of each `Service Entry Line Item`. |

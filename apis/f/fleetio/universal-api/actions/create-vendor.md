@@ -59,7 +59,7 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `service` | boolean | no | Indicates whether the Vendor provides service. This Vendor will be able to be listed on `Service Entries` and `Work Orders`. |
 | `parts` | boolean | no | Indicates whether the Vendor provides parts. This Vendor will be able to be listed on `Parts` and `Purchase Orders`. |
 | `vehicle` | boolean | no | Indicates whether the Vendor provides vehicles. This Vendor will be able to be listed on `Acquisitions` and `Vehicles`. |
-| `customFields` | object | no | *Full details on working with Custom Fields [here](/docs/overview/custom-fields). |
+| `customFields` | object | no | *Full details on working with Custom Fields [here](https://developer.fleetio.com/docs/overview/custom-fields). |
 
 ## Response
 

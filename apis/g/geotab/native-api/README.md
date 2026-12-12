@@ -1,6 +1,6 @@
 # Geotab: Native API Reference
 
-A consolidated summary of Geotab's API configuration and 14 documented operations, with links to official documentation.
+A consolidated summary of Geotab's API configuration and 20 documented operations, with links to official documentation.
 
 - **Official docs:** https://developers.geotab.com/myGeotab/introduction/
 - **API base URL:** `https://{server}/apiv1`
@@ -30,7 +30,7 @@ Shared headers:
 | --- | --- |
 | `Content-Type` | `application/json` |
 
-## Endpoints (14 documented)
+## Endpoints (20 documented)
 
 | Operation | Method & path | Vendor docs |
 | --- | --- | --- |
@@ -46,5 +46,11 @@ Shared headers:
 | [Get Asset Group](actions/get-asset-group.md) | `POST` | [docs](https://developers.geotab.com/myGeotab/apiReference/methods/Get/) |
 | [List Asset Groups](actions/list-asset-groups.md) | `POST` | [docs](https://developers.geotab.com/myGeotab/apiReference/methods/Get/) |
 | [List Assets](actions/list-assets.md) | `POST` | [docs](https://developers.geotab.com/myGeotab/apiReference/methods/Get/) |
+| [List Diagnostics](actions/list-diagnostics.md) | `POST /` | [docs](https://developers.geotab.com/myGeotab/apiReference/objects/Diagnostic/) |
+| [List Exception Events](actions/list-exception-events.md) | `POST /` | [docs](https://developers.geotab.com/myGeotab/apiReference/objects/ExceptionEvent/) |
+| [List Fill-Ups](actions/list-fill-ups.md) | `POST /` | [docs](https://developers.geotab.com/myGeotab/apiReference/objects/FillUp/) |
+| [List Rules](actions/list-rules.md) | `POST /` | [docs](https://developers.geotab.com/myGeotab/apiReference/objects/Rule/) |
+| [List Status Data](actions/list-status-data.md) | `POST /` | [docs](https://developers.geotab.com/myGeotab/apiReference/objects/StatusData/) |
+| [List Trips](actions/list-trips.md) | `POST /` | [docs](https://developers.geotab.com/myGeotab/apiReference/objects/Trip/) |
 | [Update Asset](actions/update-asset.md) | `POST` | [docs](https://developers.geotab.com/myGeotab/apiReference/methods/Set/) |
 | [Update Asset Group](actions/update-asset-group.md) | `POST` | [docs](https://developers.geotab.com/myGeotab/apiReference/methods/Set/) |

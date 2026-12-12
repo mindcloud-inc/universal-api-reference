@@ -30,4 +30,4 @@ Creates a new vendor in Fleetio.
 | `service` | body | `boolean` | no | Indicates whether the Vendor provides service. This Vendor will be able to be listed on `Service Entries` and `Work Orders`. |
 | `parts` | body | `boolean` | no | Indicates whether the Vendor provides parts. This Vendor will be able to be listed on `Parts` and `Purchase Orders`. |
 | `vehicle` | body | `boolean` | no | Indicates whether the Vendor provides vehicles. This Vendor will be able to be listed on `Acquisitions` and `Vehicles`. |
-| `custom_fields` | body | `object` | no | *Full details on working with Custom Fields [here](/docs/overview/custom-fields). |
+| `custom_fields` | body | `object` | no | *Full details on working with Custom Fields [here](https://developer.fleetio.com/docs/overview/custom-fields). |

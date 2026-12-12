@@ -72,18 +72,18 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `year` | number | no | This Vehicle's model year. |
 | `linkedVehicleIds[]` | array<number> | no | The `vehicle_id`(s) of any Vehicles to link to this Vehicle. Accepts multiple values as an array. |
 | `purchaseDetail` | object | no |  |
-| `externalIds` | object | no | Any [External IDs](/docs/guides/vehicles/external-vehicle-ids) associated with this Vehicle. |
+| `externalIds` | object | no | Any [External IDs](https://developer.fleetio.com/docs/guides/vehicles/external-vehicle-ids) associated with this Vehicle. |
 | `vehicleStatusName` | string | no | The name of the `Vehicle Status` associated with this Vehicle. |
 | `vehicleTypeName` | string | no | The name of the `Vehicle Type` associated with this Vehicle. |
-| `inServiceDate` | date | no | The date on which this Vehicle was put into service. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `inServiceDate` | date | no | The date on which this Vehicle was put into service. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
 | `inServiceMeterValue` | string | no | The meter value at which this Vehicle was put into service. |
 | `estimatedServiceMonths` | number | no | The estimated number of months this Vehicle will be in service. |
 | `estimatedReplacementMileage` | number | no | The estimated number of miles before which this Vehicle will be replaced. |
 | `estimatedResalePrice` | number | no | The estimated resale price of this Vehicle. |
-| `outOfServiceDate` | date | no | The date on which this Vehicle was or will be retired. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `outOfServiceDate` | date | no | The date on which this Vehicle was or will be retired. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
 | `outOfServiceMeterValue` | string | no | The meter value at which this Vehicle was or will be retired. |
 | `specs` | object | no |  |
-| `customFields` | object | no | *Full details on working with Custom Fields [here](/docs/overview/custom-fields). |
+| `customFields` | object | no | *Full details on working with Custom Fields [here](https://developer.fleetio.com/docs/overview/custom-fields). |
 
 ## Response
 

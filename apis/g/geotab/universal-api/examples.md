@@ -81,7 +81,11 @@ Example response:
 ```json
 {
   "success": true,
-  "data": [],
+  "data": [
+    {
+      "response": "string"
+    }
+  ],
   "meta": {}
 }
 ```

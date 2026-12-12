@@ -10,4 +10,4 @@
 
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `entity` | body | `object` | yes | Complete Group entity to add. Include the parent group relationship required by MyGeotab. |
+| `entity` | body | `object` | yes | MyGeotab Group payload. Provide the group name and the parent group as `parent: { id: "<parent group ID>" }`. |

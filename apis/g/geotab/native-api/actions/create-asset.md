@@ -10,4 +10,4 @@
 
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `entity` | body | `object` | yes | Complete Device entity to add. Required properties depend on the concrete Device type. |
+| `entity` | body | `object` | yes | MyGeotab Device payload. For an untracked asset, pass a name and explicitly set `serialNumber` to an empty string. For a tracked asset, use the Geotab device serial number. Include group IDs when assigning the asset to groups. |

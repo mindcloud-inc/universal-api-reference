@@ -46,7 +46,47 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 ## Response
 
-The response envelope is `{ "success": true, "data": [...], "meta": {} }`. The `data` schema for this action is dynamic; it mirrors what the native Geotab API returns.
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "children": [
+        {
+          "id": "string"
+        }
+      ],
+      "color": {
+        "a": 1,
+        "b": 1,
+        "g": 1,
+        "r": 1
+      },
+      "comments": "string",
+      "id": "string",
+      "isGlobalReportingGroup": true,
+      "name": "Ava Chen",
+      "reference": "string"
+    }
+  ],
+  "meta": {}
+}
+```
+
+### Response fields
+
+| Key | Type | Description |
+| --- | --- | --- |
+| `children[].id` | string |  |
+| `color.a` | number |  |
+| `color.b` | number |  |
+| `color.g` | number |  |
+| `color.r` | number |  |
+| `comments` | string |  |
+| `id` | string |  |
+| `isGlobalReportingGroup` | boolean |  |
+| `name` | string |  |
+| `reference` | string |  |
 
 ## Native endpoint
 

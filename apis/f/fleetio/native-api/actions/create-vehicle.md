@@ -37,15 +37,15 @@ Creates a new vehicle in Fleetio.
 | `year` | body | `number` | no | This Vehicle's model year. |
 | `linked_vehicle_ids[]` | body | `array<number>` | no | The `vehicle_id`(s) of any Vehicles to link to this Vehicle. Send multiple values as a array. |
 | `purchase_detail` | body | `object` | no | — |
-| `external_ids` | body | `object` | no | Any [External IDs](/docs/guides/vehicles/external-vehicle-ids) associated with this Vehicle. |
+| `external_ids` | body | `object` | no | Any [External IDs](https://developer.fleetio.com/docs/guides/vehicles/external-vehicle-ids) associated with this Vehicle. |
 | `vehicle_status_name` | body | `string` | no | The name of the `Vehicle Status` associated with this Vehicle. |
 | `vehicle_type_name` | body | `string` | no | The name of the `Vehicle Type` associated with this Vehicle. |
-| `in_service_date` | body | `date` | no | The date on which this Vehicle was put into service. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `in_service_date` | body | `date` | no | The date on which this Vehicle was put into service. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
 | `in_service_meter_value` | body | `string` | no | The meter value at which this Vehicle was put into service. |
 | `estimated_service_months` | body | `number` | no | The estimated number of months this Vehicle will be in service. |
 | `estimated_replacement_mileage` | body | `number` | no | The estimated number of miles before which this Vehicle will be replaced. |
 | `estimated_resale_price` | body | `number` | no | The estimated resale price of this Vehicle. |
-| `out_of_service_date` | body | `date` | no | The date on which this Vehicle was or will be retired. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `out_of_service_date` | body | `date` | no | The date on which this Vehicle was or will be retired. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
 | `out_of_service_meter_value` | body | `string` | no | The meter value at which this Vehicle was or will be retired. |
 | `specs` | body | `object` | no | — |
-| `custom_fields` | body | `object` | no | *Full details on working with Custom Fields [here](/docs/overview/custom-fields). |
+| `custom_fields` | body | `object` | no | *Full details on working with Custom Fields [here](https://developer.fleetio.com/docs/overview/custom-fields). |

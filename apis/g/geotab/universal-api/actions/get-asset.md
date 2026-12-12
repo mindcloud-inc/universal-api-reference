@@ -44,7 +44,75 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 ## Response
 
-The response envelope is `{ "success": true, "data": [...], "meta": {} }`. The `data` schema for this action is dynamic; it mirrors what the native Geotab API returns.
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "activeFrom": "string",
+      "activeTo": "string",
+      "comment": "string",
+      "communicationThresholdIntervalMoving": 1,
+      "communicationThresholdIntervalStationary": 1,
+      "deviceType": "string",
+      "engineHourOffset": 1,
+      "engineVehicleIdentificationNumber": "string",
+      "groups": [
+        {
+          "id": "string"
+        }
+      ],
+      "id": "string",
+      "ignoreDownloadsUntil": "string",
+      "licensePlate": "string",
+      "licenseState": "string",
+      "maxSecondsBetweenLogs": 1,
+      "name": "Ava Chen",
+      "odometerFactor": 1,
+      "odometerOffset": 1,
+      "pinDevice": true,
+      "productId": 1,
+      "serialNumber": "string",
+      "supportsEngineHours": true,
+      "timeToDownload": "string",
+      "timeZoneId": "string",
+      "vehicleIdentificationNumber": "string",
+      "workTime": "string"
+    }
+  ],
+  "meta": {}
+}
+```
+
+### Response fields
+
+| Key | Type | Description |
+| --- | --- | --- |
+| `activeFrom` | string |  |
+| `activeTo` | string |  |
+| `comment` | string |  |
+| `communicationThresholdIntervalMoving` | number |  |
+| `communicationThresholdIntervalStationary` | number |  |
+| `deviceType` | string |  |
+| `engineHourOffset` | number |  |
+| `engineVehicleIdentificationNumber` | string |  |
+| `groups[].id` | string |  |
+| `id` | string |  |
+| `ignoreDownloadsUntil` | string |  |
+| `licensePlate` | string |  |
+| `licenseState` | string |  |
+| `maxSecondsBetweenLogs` | number |  |
+| `name` | string |  |
+| `odometerFactor` | number |  |
+| `odometerOffset` | number |  |
+| `pinDevice` | boolean |  |
+| `productId` | number |  |
+| `serialNumber` | string |  |
+| `supportsEngineHours` | boolean |  |
+| `timeToDownload` | string |  |
+| `timeZoneId` | string |  |
+| `vehicleIdentificationNumber` | string |  |
+| `workTime` | string |  |
 
 ## Native endpoint
 

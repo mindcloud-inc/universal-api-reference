@@ -42,11 +42,27 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
-| `entity` | object | yes | Complete Device entity to add. Required properties depend on the concrete Device type. |
+| `entity` | object | yes | MyGeotab Device payload. For an untracked asset, pass a name and explicitly set `serialNumber` to an empty string. For a tracked asset, use the Geotab device serial number. Include group IDs when assigning the asset to groups. |
 
 ## Response
 
-The response envelope is `{ "success": true, "data": [...], "meta": {} }`. The `data` schema for this action is dynamic; it mirrors what the native Geotab API returns.
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "response": "string"
+    }
+  ],
+  "meta": {}
+}
+```
+
+### Response fields
+
+| Key | Type | Description |
+| --- | --- | --- |
+| `response` | string |  |
 
 ## Native endpoint
 

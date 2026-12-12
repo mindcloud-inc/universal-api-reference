@@ -51,21 +51,21 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `assetId` | number | yes | The ID of the asset associated with the Issue. |
 | `assetType` | string | yes | The type of the asset associated with the Issue. |
 | `summary` | string | yes | A short summary of the Issue. |
-| `reportedAt` | date | yes | The date and time this Issue is reported. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `reportedAt` | date | yes | The date and time this Issue is reported. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
 | `description` | string | no | A longer description of the Issue. |
 | `reportedById` | number | no | The id of the `Contact` who reported this Issue. |
 | `issuePriorityId` | number | no | The id of the associated `IssuePriority` for this Issue. |
 | `number` | number | no | A unique identifier for the Issue. |
-| `dueDate` | date | no | The date on which this Issue should be resolved by. We recommend using [ISO-8601](/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
+| `dueDate` | date | no | The date on which this Issue should be resolved by. We recommend using [ISO-8601](https://developer.fleetio.com/docs/overview/date-formatting) formatted dates to avoid ambiguity. |
 | `dueMeterValue` | number | no | The meter value at which this Issue should be resolved by. |
 | `dueSecondaryMeterValue` | number | no | The secondary meter value at which this Issue should be resolved by. |
 | `faultId` | number | no | The id of the `Fault` associated with this Issue. |
-| `customFields` | object | no | *Full details on working with Custom Fields [here](/docs/overview/custom-fields). |
-| `meterEntryAttributes` | object | no | An Issue may be associated with a [Meter Entry](/docs/api/meter-entries). |
-| `secondaryMeterEntryAttributes` | object | no | An Issue may be associated with a secondary [Meter Entry](/docs/api/meter-entries). |
+| `customFields` | object | no | *Full details on working with Custom Fields [here](https://developer.fleetio.com/docs/overview/custom-fields). |
+| `meterEntryAttributes` | object | no | An Issue may be associated with a [Meter Entry](https://developer.fleetio.com/docs/api/meter-entries). |
+| `secondaryMeterEntryAttributes` | object | no | An Issue may be associated with a secondary [Meter Entry](https://developer.fleetio.com/docs/api/meter-entries). |
 | `commentsAttributes[]` | array<object> | no | Accepts multiple values as an array. |
-| `documentsAttributes[]` | array<object> | no | An array of one or more document objects to add to the record. Follow our [Attaching Documents and Images](/docs/overview/attaching-documents-and-images) guide to upload to our third party storage provider in order to obtain `file_url`. Accepts multiple values as an array. |
-| `imagesAttributes[]` | array<object> | no | An array of one or more image objects to add to the record. Follow our [Attaching Documents and Images](/docs/overview/attaching-documents-and-images) guide to upload to our third party storage provider in order to obtain `file_url`. Accepts multiple values as an array. |
+| `documentsAttributes[]` | array<object> | no | An array of one or more document objects to add to the record. Follow our [Attaching Documents and Images](https://developer.fleetio.com/docs/overview/attaching-documents-and-images) guide to upload to our third party storage provider in order to obtain `file_url`. Accepts multiple values as an array. |
+| `imagesAttributes[]` | array<object> | no | An array of one or more image objects to add to the record. Follow our [Attaching Documents and Images](https://developer.fleetio.com/docs/overview/attaching-documents-and-images) guide to upload to our third party storage provider in order to obtain `file_url`. Accepts multiple values as an array. |
 | `assignedContactIds[]` | array<number> | no | An array of ids of assigned `Contacts` related to the Issue. Accepts multiple values as an array. |
 | `labelIds[]` | array<number> | no | Accepts multiple values as an array. |
 
