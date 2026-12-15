@@ -19,6 +19,7 @@ Enter TWILIO_API_KEY_SID in Username and TWILIO_API_KEY_SECRET in Password. Acco
 - **Scopes:** `scopes` · optional
 - **Twilio Phone Number:** `twilioPhoneNumber` · optional
 - **Twilio Messaging Service SID:** `twilioMessagingServiceSid` · optional
+- **Account SID:** `accountSid` · required · Account SID (starts with AC) of the Twilio account or subaccount where the API key was created. Find it in the Twilio Console under Account Info.
 
 Join the username and password with a colon, Base64-encode the result, and send it with the `Basic` authorization scheme:
 

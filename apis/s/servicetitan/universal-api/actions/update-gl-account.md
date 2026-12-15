@@ -15,7 +15,8 @@ curl -X PUT "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actio
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "$CONNECTION_ID",
+  "id": "string"
 }'
 ```
 
@@ -27,7 +28,8 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/servicet
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    "id": "string"
   })
 });
 
@@ -45,7 +47,8 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `description` | string | no |  |
 | `type` | string | no |  |
 | `subtype` | string | no |  |
-| `id` | string | no |  |
+| `id` | string | yes | Long integer id of the General Ledger account to be updated |
+| `active` | boolean | no |  |
 
 ## Response
 

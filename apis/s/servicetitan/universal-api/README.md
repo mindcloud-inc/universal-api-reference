@@ -4,7 +4,7 @@ ServiceTitan is a cloud-based software platform for home and commercial service 
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/servicetitan/latest
 - **Category:** Support / Field Service
-- **Actions:** 145
+- **Actions:** 146
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor API docs:** https://developer.servicetitan.io/api-details/#api=tenant-crm-v2
 
@@ -21,7 +21,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actio
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
-## Actions (145)
+## Actions (146)
 
 ### Access Tokens
 
@@ -252,6 +252,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actio
 | Action | Method | Description |
 | --- | --- | --- |
 | [Create Customer Membership](actions/create-customer-membership.md) | POST | Creates a customer membership sale in ServiceTitan. |
+| [Delete Invoice Item](actions/delete-invoice-item.md) | PUT |  |
 | [List Memberships](actions/list-memberships.md) | GET | Retrieves customer memberships from ServiceTitan. |
 | [Update Customer Membership](actions/update-customer-membership.md) | PUT | Updates an existing customer membership in ServiceTitan. |
 

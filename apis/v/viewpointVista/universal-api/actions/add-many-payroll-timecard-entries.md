@@ -64,6 +64,7 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `items[].data.TypeDetails.Job` | object | no |  |
 | `items[].data.TypeDetails.Job.Job` | string | no |  |
 | `items[].data.BatchId` | number | yes | Key to pr/time_batches(Co, Mth, BatchId). |
+| `items[].data.TypeDetails.GLCo` | number | no | GL company for this timecard line; key to GL companies. If omitted, Vista's default is used. Ignored when time is posted to a Job. |
 | `items[].data.TypeDetails.Job.Phase` | string | no |  |
 | `items[].data.Employee` | number | yes | Key to pr/employees(PRCo, Employee). |
 | `items[].data.PostDate` | string | yes | Date you are entering time for. Format `YYYY-MM-DD` and is sent as a literal calendar date. |

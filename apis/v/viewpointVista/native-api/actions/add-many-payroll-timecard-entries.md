@@ -25,6 +25,7 @@ Add an array of time batch entries
 | `items[].data.TypeDetails.Job` | body | `object` | no | — |
 | `items[].data.TypeDetails.Job.Job` | body | `string` | no | — |
 | `items[].data.BatchId` | body | `number` | yes | Key to pr/time_batches(Co, Mth, BatchId). |
+| `items[].data.TypeDetails.GLCo` | body | `number` | no | GL company for this timecard line; key to GL companies. If omitted, Vista's default is used. Ignored when time is posted to a Job. |
 | `items[].data.TypeDetails.Job.Phase` | body | `string` | no | — |
 | `items[].data.Employee` | body | `number` | yes | Key to pr/employees(PRCo, Employee). |
 | `items[].data.PostDate` | body | `string` | yes | Date you are entering time for. Format `YYYY-MM-DD` and is sent as a literal calendar date. |

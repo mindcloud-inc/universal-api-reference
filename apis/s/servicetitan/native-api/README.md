@@ -1,6 +1,6 @@
 # ServiceTitan: Native API Reference
 
-A consolidated summary of ServiceTitan's API configuration and 145 documented operations, with links to official documentation.
+A consolidated summary of ServiceTitan's API configuration and 146 documented operations, with links to official documentation.
 
 - **Official docs:** https://developer.servicetitan.io/api-details/#api=tenant-crm-v2
 - **API base URL:** `https://{baseUrl}/`
@@ -45,7 +45,7 @@ The next-page cursor is read from `continueFrom`. The current page number is rea
 
 Use `pageSize` in the query string to set the page size (default 50; accepted range 1–1000). Use `page` in the query string to choose the page; numbering starts at 1.
 
-## Endpoints (145 documented)
+## Endpoints (146 documented)
 
 | Operation | Method & path | Vendor docs |
 | --- | --- | --- |
@@ -69,6 +69,7 @@ Use `pageSize` in the query string to set the page size (default 50; accepted ra
 | [Get Task Management Data](actions/create-task-management-data.md) | `GET taskmanagement/v2/tenant/{{credentials.tenant}}/data` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-task-management-v2&operation=Tasks_Create) |
 | [Create Technician](actions/create-technician.md) | `POST settings/v2/tenant/{{credentials.tenant}}/technicians` | [docs](https://developer.servicetitan.io/docs/apis/tenant-settings-v2/endpoints/Technicians_Create) |
 | [Create Technician Skill](actions/create-technician-skill.md) | `POST dispatch/v2/tenant/{{credentials.tenant}}/technician-skills` | [docs](https://developer.servicetitan.io/docs/apis/tenant-dispatch-v2/endpoints) |
+| [Delete Invoice Item](actions/delete-invoice-item.md) | `DELETE accounting/v2/tenant/{{credentials.tenant}}/invoices/:invoiceId/items/:itemId` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-memberships-v2&operation=CustomerMemberships_Update) |
 | [Delete Technician Skill](actions/delete-technician-skill.md) | `DELETE dispatch/v2/tenant/{{credentials.tenant}}/technician-skills/:id` | [docs](https://developer.servicetitan.io/docs/apis/tenant-dispatch-v2/endpoints) |
 | [Export Adjustments](actions/export-adjustments.md) | `GET inventory/v2/tenant/{{credentials.tenant}}/export/adjustments?:from&:includeRecentChanges` |  |
 | [Export Job Notes](actions/export-job-notes.md) | `GET jpm/v2/tenant/{{credentials.tenant}}/export/job-notes` | [docs](https://developer.servicetitan.io/api-details/#api=tenant-jpm-v2&operation=Export_JobNotes) |

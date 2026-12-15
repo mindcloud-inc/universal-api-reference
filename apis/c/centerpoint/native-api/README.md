@@ -13,6 +13,7 @@ A consolidated summary of Centerpoint's API configuration and 66 documented oper
 
 - **API Key:** `apiKey` · required
 - **Header:** `header` · optional
+- **Environment:** `environment` · optional · Enter the environment value provided by Centerpoint for your dedicated database. Leave blank for standard routing.
 
 Send these headers with each API request:
 

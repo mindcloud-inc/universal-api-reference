@@ -33,6 +33,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actio
 - [Get Employees](actions/get-employees.md)
 - [Get Equipments](actions/get-equipments.md)
 - [Get Estimates](actions/get-estimates.md)
+- [Get GL Accounts](actions/get-gl-accounts.md)
 - [Get Invoices](actions/get-invoices.md)
 - [Get Invoices By Job Id](actions/get-invoices-by-job-id.md)
 - [Get Item Receipts](actions/get-item-receipts.md)
