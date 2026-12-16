@@ -29,4 +29,4 @@ This operation supports [pagination](../README.md#pagination).
 | `sorts[]` | body | `array<string>` | no | Fields used to sort the returned companies. |
 | `filterGroups[].filters[].highValue` | body | `string` | no | — |
 | `properties[]` | body | `array<string>` | no | Company properties to include in the response. |
-| `filterGroups` | body | `object<object>` | no | Provide the full HubSpot filterGroups array, for example [{"filters":[{"propertyName":"hs_object_id","operator":"EQ","value":"123"}]}]. |
+| `filterGroups[]` | body | `array<object>` | no | Provide the full HubSpot filterGroups array, for example [{"filters":[{"propertyName":"hs_object_id","operator":"EQ","value":"123"}]}]. |

@@ -58,113 +58,114 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
   "success": true,
   "data": [
     {
-      "Products": {
-        "AdditionalAttribute1": "string",
-        "AdditionalAttribute10": "string",
-        "AdditionalAttribute2": "string",
-        "AdditionalAttribute3": "string",
-        "AdditionalAttribute4": "string",
-        "AdditionalAttribute5": "string",
-        "AdditionalAttribute6": "string",
-        "AdditionalAttribute7": "string",
-        "AdditionalAttribute8": "string",
-        "AdditionalAttribute9": "string",
-        "AssemblyCostEstimationMethod": "string",
-        "AssemblyInstructionURL": "https://example.com",
-        "Attachments": [
-          "string"
-        ],
-        "AttributeSet": "string",
-        "AutoAssembly": "string",
-        "AutoDisassembly": "string",
-        "AverageCost": "string",
-        "Barcode": "string",
-        "BillOfMaterial": "string",
-        "BillOfMaterialsProducts": [
-          "string"
-        ],
-        "BillOfMaterialsServices": [
-          "string"
-        ],
-        "BOMType": "string",
-        "Brand": "string",
-        "CartonHeight": "string",
-        "CartonInnerQuantity": "string",
-        "CartonLength": "string",
-        "CartonQuantity": "string",
-        "CartonWidth": "string",
-        "Category": "string",
-        "COGSAccount": "string",
-        "CostingMethod": "string",
-        "CountryOfOrigin": "string",
-        "CountryOfOriginCode": "string",
-        "CustomPrices": [
-          "string"
-        ],
-        "DefaultLocation": "string",
-        "Description": "string",
-        "DimensionsUnits": "string",
-        "DiscountRule": "string",
-        "DropShipMode": "string",
-        "ExpenseAccount": "string",
-        "Height": "string",
-        "HSCode": "string",
-        "ID": "string",
-        "InternalNote": "string",
-        "InventoryAccount": "string",
-        "LastModifiedOn": "string",
-        "Length": "string",
-        "MinimumBeforeReorder": "string",
-        "Movements": [
-          "string"
-        ],
-        "Name": "Ava Chen",
-        "PickZones": "string",
-        "PriceTier1": "string",
-        "PriceTier10": "string",
-        "PriceTier2": "string",
-        "PriceTier3": "string",
-        "PriceTier4": "string",
-        "PriceTier5": "string",
-        "PriceTier6": "string",
-        "PriceTier7": "string",
-        "PriceTier8": "string",
-        "PriceTier9": "string",
-        "PriceTiers": {
-          "Tier 1": "string",
-          "Tier 10": "string",
-          "Tier 2": "string",
-          "Tier 3": "string",
-          "Tier 4": "string",
-          "Tier 5": "string",
-          "Tier 6": "string",
-          "Tier 7": "string",
-          "Tier 8": "string",
-          "Tier 9": "string"
-        },
-        "PurchaseTaxRule": "string",
-        "QuantityToProduce": "string",
-        "ReorderLevels": [
-          "string"
-        ],
-        "ReorderQuantity": "string",
-        "RevenueAccount": "string",
-        "SaleTaxRule": "string",
-        "Sellable": "string",
-        "ShortDescription": "string",
-        "SKU": "string",
-        "Status": "string",
-        "StockLocator": "string",
-        "Suppliers": [
-          "string"
-        ],
-        "Tags": "string",
-        "Type": "string",
-        "UOM": "string",
-        "Weight": "string",
-        "WeightUnits": "string",
-        "Width": "string"
-      }
+      "additionalAttribute1": "string",
+      "additionalAttribute10": "string",
+      "additionalAttribute2": "string",
+      "additionalAttribute3": "string",
+      "additionalAttribute4": "string",
+      "additionalAttribute5": "string",
+      "additionalAttribute6": "string",
+      "additionalAttribute7": "string",
+      "additionalAttribute8": "string",
+      "additionalAttribute9": "string",
+      "alwaysShowQuantity": 1,
+      "assemblyCostEstimationMethod": "string",
+      "assemblyInstructionURL": "https://example.com",
+      "attachments": [
+        "string"
+      ],
+      "attributeSet": "string",
+      "autoAssembly": true,
+      "autoDisassembly": true,
+      "averageCost": 1,
+      "barcode": "string",
+      "billOfMaterial": true,
+      "billOfMaterialsProducts": [
+        "string"
+      ],
+      "billOfMaterialsServices": [
+        "string"
+      ],
+      "bOMType": "string",
+      "brand": "string",
+      "cartonHeight": 1,
+      "cartonInnerQuantity": 1,
+      "cartonLength": 1,
+      "cartonQuantity": 1,
+      "cartonWidth": 1,
+      "category": "string",
+      "cOGSAccount": "string",
+      "costingMethod": "string",
+      "countryOfOrigin": "string",
+      "countryOfOriginCode": "string",
+      "createdDate": "string",
+      "customPrices": [
+        "string"
+      ],
+      "defaultLocation": "string",
+      "description": "string",
+      "dimensionsUnits": "string",
+      "discountRule": "string",
+      "dropShipMode": "string",
+      "expenseAccount": "string",
+      "height": 1,
+      "hSCode": "string",
+      "id": "string",
+      "internalNote": "string",
+      "inventoryAccount": "string",
+      "lastModifiedOn": "string",
+      "length": 1,
+      "minimumBeforeReorder": 1,
+      "movements": [
+        "string"
+      ],
+      "name": "Ava Chen",
+      "pickZones": "string",
+      "priceTier1": 1,
+      "priceTier10": 1,
+      "priceTier2": 1,
+      "priceTier3": 1,
+      "priceTier4": 1,
+      "priceTier5": 1,
+      "priceTier6": 1,
+      "priceTier7": 1,
+      "priceTier8": 1,
+      "priceTier9": 1,
+      "priceTiers": {
+        "tier1": 1,
+        "tier10": 1,
+        "tier2": 1,
+        "tier3": 1,
+        "tier4": 1,
+        "tier5": 1,
+        "tier6": 1,
+        "tier7": 1,
+        "tier8": 1,
+        "tier9": 1
+      },
+      "purchaseTaxRule": "string",
+      "quantityToProduce": 1,
+      "reorderLevels": [
+        "string"
+      ],
+      "reorderQuantity": 1,
+      "revenueAccount": "string",
+      "saleTaxRule": "string",
+      "sellable": true,
+      "shortDescription": "string",
+      "sku": "string",
+      "status": "string",
+      "stockLocator": "string",
+      "suppliers": [
+        "string"
+      ],
+      "tags": "string",
+      "type": "string",
+      "uom": "string",
+      "warrantyName": "Ava Chen",
+      "weight": 1,
+      "weightUnits": "string",
+      "width": 1
     }
   ],
   "meta": {}
@@ -175,97 +176,99 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 | Key | Type | Description |
 | --- | --- | --- |
-| `Products` | array |  |
-| `Products.AdditionalAttribute1` | string |  |
-| `Products.AdditionalAttribute10` | string |  |
-| `Products.AdditionalAttribute2` | string |  |
-| `Products.AdditionalAttribute3` | string |  |
-| `Products.AdditionalAttribute4` | string |  |
-| `Products.AdditionalAttribute5` | string |  |
-| `Products.AdditionalAttribute6` | string |  |
-| `Products.AdditionalAttribute7` | string |  |
-| `Products.AdditionalAttribute8` | string |  |
-| `Products.AdditionalAttribute9` | string |  |
-| `Products.AssemblyCostEstimationMethod` | string |  |
-| `Products.AssemblyInstructionURL` | string |  |
-| `Products.Attachments` | array |  |
-| `Products.AttributeSet` | string |  |
-| `Products.AutoAssembly` | string |  |
-| `Products.AutoDisassembly` | string |  |
-| `Products.AverageCost` | string |  |
-| `Products.Barcode` | string |  |
-| `Products.BillOfMaterial` | string |  |
-| `Products.BillOfMaterialsProducts` | array |  |
-| `Products.BillOfMaterialsServices` | array |  |
-| `Products.BOMType` | string |  |
-| `Products.Brand` | string |  |
-| `Products.CartonHeight` | string |  |
-| `Products.CartonInnerQuantity` | string |  |
-| `Products.CartonLength` | string |  |
-| `Products.CartonQuantity` | string |  |
-| `Products.CartonWidth` | string |  |
-| `Products.Category` | string |  |
-| `Products.COGSAccount` | string |  |
-| `Products.CostingMethod` | string |  |
-| `Products.CountryOfOrigin` | string |  |
-| `Products.CountryOfOriginCode` | string |  |
-| `Products.CustomPrices` | array |  |
-| `Products.DefaultLocation` | string |  |
-| `Products.Description` | string |  |
-| `Products.DimensionsUnits` | string |  |
-| `Products.DiscountRule` | string |  |
-| `Products.DropShipMode` | string |  |
-| `Products.ExpenseAccount` | string |  |
-| `Products.Height` | string |  |
-| `Products.HSCode` | string |  |
-| `Products.ID` | string |  |
-| `Products.InternalNote` | string |  |
-| `Products.InventoryAccount` | string |  |
-| `Products.LastModifiedOn` | string |  |
-| `Products.Length` | string |  |
-| `Products.MinimumBeforeReorder` | string |  |
-| `Products.Movements` | array |  |
-| `Products.Name` | string |  |
-| `Products.PickZones` | string |  |
-| `Products.PriceTier1` | string |  |
-| `Products.PriceTier10` | string |  |
-| `Products.PriceTier2` | string |  |
-| `Products.PriceTier3` | string |  |
-| `Products.PriceTier4` | string |  |
-| `Products.PriceTier5` | string |  |
-| `Products.PriceTier6` | string |  |
-| `Products.PriceTier7` | string |  |
-| `Products.PriceTier8` | string |  |
-| `Products.PriceTier9` | string |  |
-| `Products.PriceTiers` | object |  |
-| `Products.PriceTiers.Tier 1` | string |  |
-| `Products.PriceTiers.Tier 10` | string |  |
-| `Products.PriceTiers.Tier 2` | string |  |
-| `Products.PriceTiers.Tier 3` | string |  |
-| `Products.PriceTiers.Tier 4` | string |  |
-| `Products.PriceTiers.Tier 5` | string |  |
-| `Products.PriceTiers.Tier 6` | string |  |
-| `Products.PriceTiers.Tier 7` | string |  |
-| `Products.PriceTiers.Tier 8` | string |  |
-| `Products.PriceTiers.Tier 9` | string |  |
-| `Products.PurchaseTaxRule` | string |  |
-| `Products.QuantityToProduce` | string |  |
-| `Products.ReorderLevels` | array |  |
-| `Products.ReorderQuantity` | string |  |
-| `Products.RevenueAccount` | string |  |
-| `Products.SaleTaxRule` | string |  |
-| `Products.Sellable` | string |  |
-| `Products.ShortDescription` | string |  |
-| `Products.SKU` | string |  |
-| `Products.Status` | string |  |
-| `Products.StockLocator` | string |  |
-| `Products.Suppliers` | array |  |
-| `Products.Tags` | string |  |
-| `Products.Type` | string |  |
-| `Products.UOM` | string |  |
-| `Products.Weight` | string |  |
-| `Products.WeightUnits` | string |  |
-| `Products.Width` | string |  |
+| `additionalAttribute1` | string |  |
+| `additionalAttribute10` | string |  |
+| `additionalAttribute2` | string |  |
+| `additionalAttribute3` | string |  |
+| `additionalAttribute4` | string |  |
+| `additionalAttribute5` | string |  |
+| `additionalAttribute6` | string |  |
+| `additionalAttribute7` | string |  |
+| `additionalAttribute8` | string |  |
+| `additionalAttribute9` | string |  |
+| `alwaysShowQuantity` | number |  |
+| `assemblyCostEstimationMethod` | string |  |
+| `assemblyInstructionURL` | string |  |
+| `attachments` | array |  |
+| `attributeSet` | string |  |
+| `autoAssembly` | boolean |  |
+| `autoDisassembly` | boolean |  |
+| `averageCost` | number |  |
+| `barcode` | string |  |
+| `billOfMaterial` | boolean |  |
+| `billOfMaterialsProducts` | array |  |
+| `billOfMaterialsServices` | array |  |
+| `bOMType` | string |  |
+| `brand` | string |  |
+| `cartonHeight` | number |  |
+| `cartonInnerQuantity` | number |  |
+| `cartonLength` | number |  |
+| `cartonQuantity` | number |  |
+| `cartonWidth` | number |  |
+| `category` | string |  |
+| `cOGSAccount` | string |  |
+| `costingMethod` | string |  |
+| `countryOfOrigin` | string |  |
+| `countryOfOriginCode` | string |  |
+| `createdDate` | string |  |
+| `customPrices` | array |  |
+| `defaultLocation` | string |  |
+| `description` | string |  |
+| `dimensionsUnits` | string |  |
+| `discountRule` | string |  |
+| `dropShipMode` | string |  |
+| `expenseAccount` | string |  |
+| `height` | number |  |
+| `hSCode` | string |  |
+| `id` | string |  |
+| `internalNote` | string |  |
+| `inventoryAccount` | string |  |
+| `lastModifiedOn` | string |  |
+| `length` | number |  |
+| `minimumBeforeReorder` | number |  |
+| `movements` | array |  |
+| `name` | string |  |
+| `pickZones` | string |  |
+| `priceTier1` | number |  |
+| `priceTier10` | number |  |
+| `priceTier2` | number |  |
+| `priceTier3` | number |  |
+| `priceTier4` | number |  |
+| `priceTier5` | number |  |
+| `priceTier6` | number |  |
+| `priceTier7` | number |  |
+| `priceTier8` | number |  |
+| `priceTier9` | number |  |
+| `priceTiers` | object |  |
+| `priceTiers.tier1` | number |  |
+| `priceTiers.tier10` | number |  |
+| `priceTiers.tier2` | number |  |
+| `priceTiers.tier3` | number |  |
+| `priceTiers.tier4` | number |  |
+| `priceTiers.tier5` | number |  |
+| `priceTiers.tier6` | number |  |
+| `priceTiers.tier7` | number |  |
+| `priceTiers.tier8` | number |  |
+| `priceTiers.tier9` | number |  |
+| `purchaseTaxRule` | string |  |
+| `quantityToProduce` | number |  |
+| `reorderLevels` | array |  |
+| `reorderQuantity` | number |  |
+| `revenueAccount` | string |  |
+| `saleTaxRule` | string |  |
+| `sellable` | boolean |  |
+| `shortDescription` | string |  |
+| `sku` | string |  |
+| `status` | string |  |
+| `stockLocator` | string |  |
+| `suppliers` | array |  |
+| `tags` | string |  |
+| `type` | string |  |
+| `uom` | string |  |
+| `warrantyName` | string |  |
+| `weight` | number |  |
+| `weightUnits` | string |  |
+| `width` | number |  |
 
 ## Native endpoint
 
