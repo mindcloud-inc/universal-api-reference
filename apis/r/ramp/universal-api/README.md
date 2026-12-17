@@ -3,7 +3,7 @@
 Ramp through the MindCloud Universal API.
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/ramp/latest
-- **Actions:** 8
+- **Actions:** 9
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor API docs:** https://docs.ramp.com/developer-api/v1/overview/introduction
 
@@ -20,7 +20,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/ramp/latest/actions/list-
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
-## Actions (8)
+## Actions (9)
 
 ### Other
 
@@ -47,6 +47,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/ramp/latest/actions/list-
 
 | Action | Method | Description |
 | --- | --- | --- |
-| [Verify Webhook Endpoint](actions/new-action1.md) | POST |  |
+| [Delete Webhook Subscription](actions/delete-webhook-subscription.md) | DELETE |  |
 | [Subscribe To Events](actions/subscribe-to-events.md) | POST | This actions is used in conjunction with the Verify Webhook Endpoint action to register a webhook event in Ramp |
+| [Verify Webhook Endpoint](actions/verify-webhook-endpoint.md) | POST |  |
 

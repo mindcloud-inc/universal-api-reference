@@ -8,7 +8,7 @@ A consolidated summary of Salesforce's API configuration and 30 documented opera
 
 ## Authentication
 
-### OAuth 2.0
+### OAuth 2.0 - MindCloud ECA
 
 ### Credentials
 
@@ -22,7 +22,7 @@ Register an OAuth application with the provider to obtain client credentials and
 
 Requested scopes: `full refresh_token api offline_access`.
 
-Refresh expired access tokens with a POST request to https://{{credentials.companyDomainName}}.my.salesforce.com/services/oauth2/token.
+PKCE is enabled with the `s256` challenge method. Refresh expired access tokens with a POST request to https://{{credentials.companyDomainName}}.my.salesforce.com/services/oauth2/token.
 
 ## API conventions
 

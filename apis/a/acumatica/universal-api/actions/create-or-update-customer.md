@@ -16,7 +16,6 @@ curl -X PUT "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/
   -H "Content-Type: application/json" \
   -d '{
   "connectionId": "$CONNECTION_ID",
-  "CustomerID.value": "MCTEST001",
   "CustomerName.value": "MindCloud Test Customer"
 }'
 ```
@@ -30,7 +29,6 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/acumatic
   },
   body: JSON.stringify({
     connectionId,
-    "CustomerID.value": "MCTEST001",
     "CustomerName.value": "MindCloud Test Customer"
   })
 });
@@ -45,26 +43,38 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
 | `CustomerID` | object | no |  |
-| `CustomerID.value` | string | yes | Unique Acumatica customer identifier. Example: `MCTEST001`. |
+| `CustomerID.value` | string | no | Unique Acumatica customer identifier. Required if updating an existing customer. Leave blank to create a new customer. Example: `MCTEST001`. |
 | `CustomerName` | object | no |  |
-| `CustomerName.value` | string | yes | Example: `MindCloud Test Customer`. |
 | `CustomerClass` | object | no |  |
-| `CustomerClass.value` | string | no | Example: `DEFAULT`. |
+| `CustomerName.value` | string | yes | Example: `MindCloud Test Customer`. |
 | `Status` | object | no |  |
+| `CustomerClass.value` | string | no | Example: `DEFAULT`. |
 | `Status.value` | string | no | Example: `Active`. |
 
 ### Advanced
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
-| `AccountRef` | object | no |  |
-| `AccountRef.value` | string | no |  |
-| `MainContact` | object | no |  |
+| `MainContact.DisplayName` | object | no |  |
+| `MainContact.Phone2.value` | string | no |  |
+| `MainContact.Phone2Type.value` | string | no |  |
 | `MainContact.Email` | object | no |  |
-| `MainContact.Email.value` | string | no |  |
 | `MainContact.Phone1` | object | no |  |
-| `MainContact.Phone1.value` | string | no |  |
+| `MainContact.Phone1Type` | object | no |  |
+| `AccountRef` | object | no |  |
+| `MainContact.Phone2` | object | no |  |
+| `MainContact` | object | no |  |
+| `MainContact.Phone2Type` | object | no |  |
+| `MainContact.value` | object | no |  |
+| `RestrictVisibilityTo` | object | no |  |
 | `MainContact.Address` | object | no |  |
+| `AccountRef.value` | string | no |  |
+| `RestrictVisibilityTo.value` | string | no | Enter the ID of a Branch, Company or Company Group to restrict visibility to that entity. This setting is not enabled by default. To enable it: - Go to Enable/Disable Features (CS100000) - Under Standard Financials (or Multibranch Support), check whether Customer and Vendor Visibility Restriction is enabled. |
+| `MainContact.DisplayName.value` | string | no |  |
+| `MainContact.Email.value` | string | no |  |
+| `MainContact.Phone1.value` | string | no |  |
+| `MainContact.Phone1Type.value` | string | no |  |
+| `MainContact.value.value` | string | no |  |
 | `MainContact.Address.AddressLine1` | object | no |  |
 | `MainContact.Address.AddressLine1.value` | string | no |  |
 | `MainContact.Address.AddressLine2` | object | no |  |

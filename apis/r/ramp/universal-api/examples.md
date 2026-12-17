@@ -37,23 +37,22 @@ Example response:
 
 See the full [List Vendors action reference](actions/list-vendors.md), or [try it interactively](https://mindcloud.co/docs/universal/rest/ramp/latest/actions/list-vendors).
 
-## Verify Webhook Endpoint
+## Subscribe To Events
 
-
+This actions is used in conjunction with the Verify Webhook Endpoint action to register a webhook event in Ramp
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ramp/latest/actions/new-action1" \
+curl -X POST "https://connect.mindcloud.co/v1/universal/ramp/latest/actions/subscribe-to-events" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
   "connectionId": "$CONNECTION_ID",
-  "challenge": "string",
-  "webhookId": "string"
+  "endpointURL": "https://example.com"
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ramp/latest/actions/new-action1', {
+const response = await fetch('https://connect.mindcloud.co/v1/universal/ramp/latest/actions/subscribe-to-events', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,8 +60,7 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ramp/lat
   },
   body: JSON.stringify({
     connectionId,
-    "challenge": "string",
-    "webhookId": "string"
+    "endpointURL": "https://example.com"
   })
 });
 
@@ -79,4 +77,4 @@ Example response:
 }
 ```
 
-See the full [Verify Webhook Endpoint action reference](actions/new-action1.md), or [try it interactively](https://mindcloud.co/docs/universal/rest/ramp/latest/actions/new-action1).
+See the full [Subscribe To Events action reference](actions/subscribe-to-events.md), or [try it interactively](https://mindcloud.co/docs/universal/rest/ramp/latest/actions/subscribe-to-events).

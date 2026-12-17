@@ -39,6 +39,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
+| `dateFrom` | string | no | Only recordings started on or after this date (YYYY-MM-DD, inclusive, Plaud server timezone). Filters on recording time, not on creation or update. A date-time is cut to its date. Example: `2026-09-16`. |
 
 ### Advanced
 

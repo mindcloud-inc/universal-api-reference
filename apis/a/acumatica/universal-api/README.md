@@ -4,7 +4,7 @@ An intuitive Cloud ERP system to power your whole business.
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/acumatica/latest
 - **Category:** Commerce / ERP
-- **Actions:** 63
+- **Actions:** 65
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor website:** https://www.acumatica.com/
 - **Vendor API docs:** https://help.acumatica.com/Help?ScreenId=ShowWiki&pageid=91dda8ed-5e92-48a5-a176-9a255506d0d6
@@ -22,7 +22,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
-## Actions (63)
+## Actions (65)
 
 ### Bill
 
@@ -47,6 +47,12 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/
 | [Create or Update Customer](actions/create-or-update-customer.md) | PUT |  |
 | [Get Customer](actions/get-customer.md) | GET |  |
 | [List Customers](actions/list-customers.md) | GET |  |
+
+### Employees
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [Create Employee](actions/create-employee.md) | POST |  |
 
 ### Endpoints & Erp Version
 
@@ -111,12 +117,12 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/
 | Action | Method | Description |
 | --- | --- | --- |
 | [Activate Project](actions/activate-project.md) | PUT | Make an existing Acumatica project active by setting Hold to false. |
+| [Create Project](actions/create-project.md) | POST |  |
 | [Create Revenue Budget](actions/create-revenue-budget.md) | POST | Create an Income project budget line with account group, cost code, description, original budgeted quantity, UOM, and original budgeted… |
 | [Get File](actions/get-file.md) | GET | Retrieve a base64 encoded file content using Acumatica the '/files/{id}' Endpoint. |
 | [Get Project Balance](actions/get-project-balance.md) | GET |  |
 | [Get Project by ID](actions/get-project-by-id.md) | GET |  |
 | [List Projects](actions/list-projects.md) | GET |  |
-| [Create Project](actions/new-action1.md) | POST |  |
 | [Search By Entity](actions/search-by-entity.md) | GET | Search the 'Default' Acumatica Endpoint for a Specific Entity |
 | [Search By Generic Inquiry](actions/search-by-generic-inquiry.md) | GET | Search the 'Default' Acumatica Endpoint for a Generic Inquiry. This need to be a PUT |
 
@@ -139,7 +145,8 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/
 
 | Action | Method | Description |
 | --- | --- | --- |
-| [List Purchase Receipts](actions/get-purchase-receipt.md) | GET |  |
+| [Get Purchase Receipt](actions/get-purchase-receipt.md) | GET |  |
+| [List Purchase Receipts](actions/list-purchase-receipts.md) | GET |  |
 
 ### Sales Order
 

@@ -22,6 +22,8 @@ Send these headers with each API request:
 Authorization: Bearer <custom.accessToken>
 ```
 
+[Official authentication documentation](https://developer.paylocity.com/integrations/reference/authentication)
+
 ## API conventions
 
 Request bodies use JSON.

@@ -1,4 +1,4 @@
-# Acumatica: List Purchase Receipts
+# Acumatica: Get Purchase Receipt
 
 
 
@@ -8,20 +8,17 @@ GET https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/get-purch
 
 Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Acumatica `connectionId` ([setup](../authentication.md)).
 
-This action also supports [pagination](../pagination.md) (`limit`, `offset`).
-
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/get-purchase-receipt?connectionId=$CONNECTION_ID&limit=25&offset=0" \
+curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/get-purchase-receipt?connectionId=$CONNECTION_ID&id=4d243b2c-d87f-e411-beca-00b56d0561c2" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
 ```js
 const params = new URLSearchParams({
   connectionId,
-  limit: '25',
-  offset: '0'
+  "id": "4d243b2c-d87f-e411-beca-00b56d0561c2"
 });
 
 const response = await fetch(`https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/get-purchase-receipt?${params}`, {
@@ -39,6 +36,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
+| `id` | string | yes | The Acumatica entity ID (GUID) returned in the record's id field. Example: `4d243b2c-d87f-e411-beca-00b56d0561c2`. |
 
 ### Advanced
 
@@ -46,7 +44,6 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | --- | --- | --- | --- |
 | `select` | string | no | Comma-separated entity fields to return. Example: `ReceiptNbr,Type,Status,VendorID`. |
 | `expand` | string | no | Comma-separated detail or linked entities to expand. Example: `Details,OrderDetails`. |
-| `filter` | string | no | Acumatica OData filter expression used to qualify returned records. Example: `Status eq 'Open'`. |
 | `custom` | string | no | Comma-separated custom fields to return. Example: `ReceiptNbr,Status`. |
 
 ## Response
@@ -175,5 +172,5 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 ## Native endpoint
 
-Through the native Acumatica API, this operation is `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/PurchaseReceipt` (base URL `{{credentials.uRL}}`). The Universal API call above is translated to it by MindCloud, including authentication and pagination. See the [native action reference](../../native-api/actions/get-purchase-receipt.md) for the provider-specific parameters and requirements.
+Through the native Acumatica API, this operation is `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/PurchaseReceipt/:id` (base URL `{{credentials.uRL}}`). The Universal API call above is translated to it by MindCloud, including authentication. See the [native action reference](../../native-api/actions/get-purchase-receipt.md) for the provider-specific parameters and requirements.
 

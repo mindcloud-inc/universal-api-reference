@@ -117,6 +117,7 @@ Creates a shipping label in one Shippo API call.
 | `shipment.customs_declaration.items[].value_amount` | body | `number` | no | — |
 | `shipment.extra.insurance` | body | `object` | no | — |
 | `shipment.parcels[].extra` | body | `object` | no | — |
+| `shipment.customs_declaration.items[].manufacturer_code` | body | `string` | no | — |
 | `shipment.customs_declaration.items[].value_currency` | body | `string` | no | — |
 | `shipment.customs_declaration.non_delivery_option` | body | `string` | no | — |
 | `shipment.extra.dangerous_goods_code` | body | `string` | no | — |

@@ -15,7 +15,7 @@ This operation supports [pagination](../README.md#pagination).
 
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `$select` | query | `string` | no | Comma-separated entity fields to return. |
+| `$select` | query | `string` | no | Comma-separated entity fields to return. Send multiple values as a string. |
 | `$expand` | query | `string` | no | Comma-separated detail or linked entities to expand. |
 | `$filter` | query | `string` | no | Acumatica OData filter expression used to qualify returned records. |
 | `$custom` | query | `string` | no | Comma-separated custom fields to return. |

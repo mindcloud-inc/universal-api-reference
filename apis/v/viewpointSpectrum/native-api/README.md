@@ -1,6 +1,6 @@
 # Viewpoint Spectrum: Native API Reference
 
-A consolidated summary of Viewpoint Spectrum's API configuration and 24 documented operations, with links to official documentation.
+A consolidated summary of Viewpoint Spectrum's API configuration and 25 documented operations, with links to official documentation.
 
 - **Official docs:** https://help.trimble.com/en/spectrum/spectrum/api-web-services/api-web-services
 - **REST base URL:** `{url}:8482/`
@@ -44,7 +44,7 @@ Responses from this API use plain text.
 
 - **REST:** Use `$limit` in the query string to set the page size (default 25; accepted range 1–500). Use `$skip` in the query string as the record offset.
 
-## Endpoints (24 documented)
+## Endpoints (25 documented)
 
 | Operation | API | Method & path | Vendor docs |
 | --- | --- | --- | --- |
@@ -55,6 +55,7 @@ Responses from this API use plain text.
 | [Create AR Customer Invoice Multi-Line](actions/create-ar-customer-invoice-multi-line.md) | REST | `POST customer/invoice` | [docs](https://help.trimble.com/doc/spectrum/spectrum/api-web-services/list-of-web-services/accounts-receivable-services/multi-line-customer-invoice) |
 | [Create Customer](actions/create-customer.md) | REST | `POST ws/AddCustomer` | [docs](https://help.trimble.com/en/spectrum/spectrum/api-web-services/list-of-web-services/accounts-receivable-services/add-customer) |
 | [Create Customer Invoice](actions/create-customer-invoice.md) | REST | `POST ws/AddARInvoice` | [docs](https://help.trimble.com/en/spectrum/spectrum/api-web-services/list-of-web-services/accounts-payable-services/add-vendor-invoices) |
+| [Create Job](actions/create-job.md) | REST | `POST ws/AddJob` | [docs](https://help.trimble.com/en/spectrum/spectrum/api-web-services/list-of-web-services/accounts-receivable-services/add-customer) |
 | [Create Purchase Order](actions/create-purchase-order.md) | REST | `POST purchaseOrders` | [docs](https://help.trimble.com/doc/spectrum/spectrum/api-web-services/list-of-web-services/purchase-order-services/purchase-order-batch) |
 | [Create Vendor](actions/create-vendor.md) | REST | `POST ws/AddVendor` | [docs](https://help.trimble.com/en/spectrum/spectrum/api-web-services/list-of-web-services/accounts-payable-services/add-vendor) |
 | [Create Vendor Invoice](actions/create-vendor-invoice.md) | REST | `POST ws/AddAPInvoice` | [docs](https://help.trimble.com/en/spectrum/spectrum/api-web-services/list-of-web-services/accounts-payable-services/add-vendor-invoices) |

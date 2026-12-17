@@ -19,7 +19,6 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/
 ## Acumatica actions that support pagination
 
 - [List Purchase Orders](actions/get-purchase-orders-list.md)
-- [List Purchase Receipts](actions/get-purchase-receipt.md)
 - [List Bills](actions/list-bills.md)
 - [List Contacts](actions/list-contacts.md)
 - [List Customers](actions/list-customers.md)
@@ -28,6 +27,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/
 - [List Payments](actions/list-payments.md)
 - [List Project Tasks](actions/list-project-tasks.md)
 - [List Projects](actions/list-projects.md)
+- [List Purchase Receipts](actions/list-purchase-receipts.md)
 - [List Sales Orders](actions/list-sales-orders.md)
 - [List Shipments](actions/list-shipments.md)
 - [List Vendors](actions/list-vendors.md)

@@ -44,7 +44,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
-| `select` | string | no | Comma-separated entity fields to return. Example: `CustomerID,CustomerName`. |
+| `select` | string | no | Comma-separated entity fields to return. Accepts multiple values in one string. Example: `CustomerID,CustomerName`. |
 | `expand` | string | no | Comma-separated detail or linked entities to expand. Example: `MainContact,MainContact/Address`. |
 | `filter` | string | no | Acumatica OData filter expression used to qualify returned records. Example: `CustomerID eq 'ABARTENDE'`. |
 | `custom` | string | no | Comma-separated custom fields to return. Example: `CustomerID,CustomerName`. |

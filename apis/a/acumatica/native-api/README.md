@@ -1,6 +1,6 @@
 # Acumatica: Native API Reference
 
-A consolidated summary of Acumatica's API configuration and 63 documented operations, with links to official documentation.
+A consolidated summary of Acumatica's API configuration and 65 documented operations, with links to official documentation.
 
 - **Official docs:** https://help.acumatica.com/Help?ScreenId=ShowWiki&pageid=91dda8ed-5e92-48a5-a176-9a255506d0d6
 - **API base URL:** `{uRL}`
@@ -33,7 +33,7 @@ Shared headers:
 
 Use `$top` in the query string to set the page size (default 25; accepted range 1–5000). Use `$skip` in the query string as the record offset.
 
-## Endpoints (63 documented)
+## Endpoints (65 documented)
 
 | Operation | Method & path | Vendor docs |
 | --- | --- | --- |
@@ -41,12 +41,14 @@ Use `$top` in the query string to set the page size (default 25; accepted range 
 | [Cancel Sales Order](actions/cancel-sales-order.md) | `POST /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/SalesOrder/CancelSalesOrder` | [docs](https://help.acumatica.com/Wiki/ShowWiki.aspx?PageID=91dda8ed-5e92-48a5-a176-9a255506d0d6&wikiname=HelpRoot_Dev_Integration) |
 | [Confirm Shipment](actions/confirm-shipment.md) | `POST /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Shipment/ConfirmShipment` | [docs](https://help.acumatica.com/Wiki/ShowWiki.aspx?PageID=91dda8ed-5e92-48a5-a176-9a255506d0d6&wikiname=HelpRoot_Dev_Integration) |
 | [Correct Shipment](actions/correct-shipment.md) | `POST /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Shipment/CorrectShipment` | [docs](https://help.acumatica.com/Wiki/ShowWiki.aspx?PageID=91dda8ed-5e92-48a5-a176-9a255506d0d6&wikiname=HelpRoot_Dev_Integration) |
+| [Create Employee](actions/create-employee.md) | `PUT /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Employee` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Employee/Create-an-Employee) |
 | [Create or Update Contact](actions/create-or-update-contact.md) | `PUT /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Contact` | [docs](https://help.acumatica.com/Wiki/ShowWiki.aspx?PageID=91dda8ed-5e92-48a5-a176-9a255506d0d6&wikiname=HelpRoot_Dev_Integration) |
 | [Create or Update Customer](actions/create-or-update-customer.md) | `PUT /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Customer` | [docs](https://help.acumatica.com/Wiki/ShowWiki.aspx?PageID=91dda8ed-5e92-48a5-a176-9a255506d0d6&wikiname=HelpRoot_Dev_Integration) |
 | [Create or Update Opportunity](actions/create-or-update-opportunity.md) | `PUT /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Opportunity` | [docs](https://help.acumatica.com/Wiki/ShowWiki.aspx?PageID=91dda8ed-5e92-48a5-a176-9a255506d0d6&wikiname=HelpRoot_Dev_Integration) |
 | [Create or Update Sales Order](actions/create-or-update-sales-order.md) | `PUT /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/SalesOrder` | [docs](https://help.acumatica.com/Wiki/ShowWiki.aspx?PageID=91dda8ed-5e92-48a5-a176-9a255506d0d6&wikiname=HelpRoot_Dev_Integration) |
 | [Create Payment](actions/create-payment.md) | `PUT /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Payment` | [docs](https://help.acumatica.com/Wiki/ShowWiki.aspx?PageID=91dda8ed-5e92-48a5-a176-9a255506d0d6&wikiname=HelpRoot_Dev_Integration) |
 | [Create Payment Link](actions/create-payment-link.md) | `POST /entity/:wse/:endpointVersion/SalesOrder/CreateLink` |  |
+| [Create Project](actions/create-project.md) | `PUT /entity/:webServiceEndpoint/:endpointVersion/Project` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Project/Create-a-Project-from-a-Project-Template?contentId=wJATI0KrOKqQ~ad2W48pHQ) |
 | [Create Project Task](actions/create-project-task.md) | `PUT /entity/:wse/:endpointVersion/ProjectTask` | [docs](https://github.com/Acumatica/AcumaticaRESTAPIClientForCSharp/blob/6.0/EndpointDefinitions/Default_24.200.001) |
 | [Create Revenue Budget](actions/create-revenue-budget.md) | `PUT /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/ProjectBudget` | [docs](https://github.com/Acumatica/AcumaticaRESTAPIClientForCSharp/blob/6.0/EndpointDefinitions/Default_24.200.001) |
 | [Create/Update Shipment](actions/create-update-shipment.md) | `PUT /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Shipment` | [docs](https://help.acumatica.com/(W(5))/Help?ScreenId=ShowWiki&pageid=56831ee7-14b0-45ef-8207-dace30beb2cb) |
@@ -65,7 +67,7 @@ Use `$top` in the query string to set the page size (default 25; accepted range 
 | [Get Project Task](actions/get-project-task.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/ProjectTask/:id` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-a-Record-by-ID) |
 | [Get Purchase Order](actions/get-purchase-order.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/PurchaseOrder/:id` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-a-Record-by-ID) |
 | [List Purchase Orders](actions/get-purchase-orders-list.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/PurchaseOrder` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-by-Conditions) |
-| [List Purchase Receipts](actions/get-purchase-receipt.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/PurchaseReceipt` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-by-Conditions) |
+| [Get Purchase Receipt](actions/get-purchase-receipt.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/PurchaseReceipt/:id` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-a-Record-by-ID) |
 | [Get Sales Order](actions/get-sales-order.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/SalesOrder/:orderType/:orderNbr` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-a-Record-by-Key-Fields) |
 | [Get Shipment](actions/get-shipment.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Shipment/:id` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-a-Record-by-ID) |
 | [Get Stock Item](actions/get-stock-item.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/StockItem/:id` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-a-Record-by-ID) |
@@ -81,10 +83,10 @@ Use `$top` in the query string to set the page size (default 25; accepted range 
 | [List Payments](actions/list-payments.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Payment` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-by-Conditions) |
 | [List Project Tasks](actions/list-project-tasks.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/ProjectTask` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-by-Conditions) |
 | [List Projects](actions/list-projects.md) | `GET /entity/:wse/:version/Project` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-with-Attributes) |
+| [List Purchase Receipts](actions/list-purchase-receipts.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/PurchaseReceipt` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-by-Conditions) |
 | [List Sales Orders](actions/list-sales-orders.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/SalesOrder` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-the-List-of-Records-in-Batches) |
 | [List Shipments](actions/list-shipments.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Shipment` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-by-Conditions) |
 | [List Vendors](actions/list-vendors.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Vendor` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-by-Conditions) |
-| [Create Project](actions/new-action1.md) | `PUT /entity/:webServiceEndpoint/:endpointVersion/Project` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Project/Create-a-Project-from-a-Project-Template?contentId=wJATI0KrOKqQ~ad2W48pHQ) |
 | [Prepare Invoice from Shipment](actions/prepare-invoice-from-shipment.md) | `POST /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Shipment/PrepareInvoice` | [docs](https://help.acumatica.com/Wiki/ShowWiki.aspx?PageID=91dda8ed-5e92-48a5-a176-9a255506d0d6&wikiname=HelpRoot_Dev_Integration) |
 | [Project Budget](actions/project-budget.md) | `PUT /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/ProjectBudget` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/ProjectBudget/Specify-the-Progress-of-a-Project-Task) |
 | [Purchase Receipt](actions/purchase-receipt.md) | `PUT /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/PurchaseReceipt` | [docs](https://help.acumatica.com/(W(5))/Help?ScreenId=ShowWiki&pageid=56831ee7-14b0-45ef-8207-dace30beb2cb) |

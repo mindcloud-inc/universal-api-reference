@@ -143,6 +143,7 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `shipment.customs_declaration.items[].value_amount` | number | no |  |
 | `shipment.extra.insurance` | object | no |  |
 | `shipment.parcels[].extra` | object | no |  |
+| `shipment.customs_declaration.items[].manufacturer_code` | string | no |  |
 | `shipment.customs_declaration.items[].value_currency` | string | no |  |
 | `shipment.customs_declaration.non_delivery_option` | string | no |  |
 | `shipment.extra.dangerous_goods_code` | string | no |  |

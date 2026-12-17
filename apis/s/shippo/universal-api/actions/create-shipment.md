@@ -142,6 +142,7 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `address_return.phone` | string | no |  |
 | `address_to.phone` | string | no |  |
 | `customs_declaration.aes_itn` | string | no |  |
+| `customs_declaration.items[].manufacturer_code` | string | no |  |
 | `address_from.email` | string | no |  |
 | `address_return.email` | string | no |  |
 | `address_to.email` | string | no |  |

@@ -116,6 +116,7 @@ Creates a new shipment in Shippo.
 | `address_return.phone` | body | `string` | no | — |
 | `address_to.phone` | body | `string` | no | — |
 | `customs_declaration.aes_itn` | body | `string` | no | — |
+| `customs_declaration.items[].manufacturer_code` | body | `string` | no | — |
 | `address_from.email` | body | `string` | no | — |
 | `address_return.email` | body | `string` | no | — |
 | `address_to.email` | body | `string` | no | — |

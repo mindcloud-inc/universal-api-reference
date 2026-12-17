@@ -3,7 +3,7 @@
 Web-based construction ERP solution with leading-edge tools
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/viewpointSpectrum/latest
-- **Actions:** 24
+- **Actions:** 25
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor website:** https://www.viewpoint.com/resource-library/spectrum
 - **Vendor API docs:** https://help.trimble.com/en/spectrum/spectrum/api-web-services/api-web-services
@@ -21,7 +21,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/viewpointSpectrum/latest/
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
-## Actions (24)
+## Actions (25)
 
 ### Customers
 
@@ -52,6 +52,12 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/viewpointSpectrum/latest/
 | Action | Method | Description |
 | --- | --- | --- |
 | [Add Cash Receipts](actions/add-cash-receipts.md) | POST |  |
+
+### Jobs
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [Create Job](actions/create-job.md) | POST |  |
 
 ### Journal Entries
 
