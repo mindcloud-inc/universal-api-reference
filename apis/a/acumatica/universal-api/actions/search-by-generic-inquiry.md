@@ -1,7 +1,6 @@
 # Acumatica: Search By Generic Inquiry
 
-Search the 'Default' Acumatica Endpoint for a Generic Inquiry.
-This need to be a PUT
+Retrieves results from an Acumatica Generic Inquiry exposed through OData.
 
 ```
 GET https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/search-by-generic-inquiry
@@ -14,7 +13,7 @@ This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/search-by-generic-inquiry?connectionId=$CONNECTION_ID&limit=25&offset=0&entity=Customer%20Contacts" \
+curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/search-by-generic-inquiry?connectionId=$CONNECTION_ID&limit=25&offset=0&entity=BI-Customer" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
@@ -23,7 +22,7 @@ const params = new URLSearchParams({
   connectionId,
   limit: '25',
   offset: '0',
-  "entity": "Customer Contacts"
+  "entity": "BI-Customer"
 });
 
 const response = await fetch(`https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/search-by-generic-inquiry?${params}`, {
@@ -41,12 +40,10 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
-| `Body` | object | no |  |
-| `entity` | string<string> | yes | The OData EntitySet name of a Generic Inquiry that has Expose via OData enabled. One of: `Contacts`, `Customer`, `ProFormaInvoice`, `Project`, `ProjectActivity`, `ProjectBudget`, `ProjectEmployee`, `ProjectEquipment`, `ProjectRetainage`, `ProjectTask`, `ProjectTransaction`, `SalesOrder`. Example: `Customer Contacts`. |
-| `expand` | string | no | Use the expand parameter to specify linked and detail entities that should be expanded. By default, no linked or detail entities are expanded; that is, only fields of the top-level entity are returned. You need to explicitly specify each linked or detail entity to be expanded. (Example: to expand the Project Attributes use $expand=Attributes). Accepts multiple values as an array. |
-| `filter` | string | no | Use the $filter parameter to specify conditions that determine which records should be returned from Acumatica ERP. |
-| `select` | string | no | When you retrieve records from Acumatica ERP you use the $select parameter to specify the fields of the entity to be returned. By default, ALL fields of the entity are returned. Accepts multiple values as an array. |
-| `custom` | string | no | Specify the fields that are not defined in the contract to be returned. For details, see $custom Parameter. |
+| `entity` | list<string> | yes | Choose an inquiry exposed via OData on this connection. Check List Generic Inquiry Schemas for its fields, keys and parameterized name. Example: `BI-Customer`. |
+| `select` | string | no | Comma-separated field names from List Generic Inquiry Schemas, using their exact OData spelling. Omit to return all columns. Accepts multiple values as an array. Example: `Account,CustomerName`. |
+| `filter` | string | no | OData filter expression using exact field names. Do not filter on fields calculated by a formula in the inquiry. Example: `Account eq 'ABC'`. |
+| `orderBy` | string | no | Order by OData field names with asc or desc. For paging, include every key from List Generic Inquiry Schemas as a tie-breaker. Avoid formula fields. Example: `Account asc,AddressID asc`. |
 
 ## Response
 

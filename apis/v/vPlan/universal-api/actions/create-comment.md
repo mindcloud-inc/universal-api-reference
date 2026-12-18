@@ -1,6 +1,6 @@
 # vPlan: Create Comment
 
-
+Creates a new comment in vPlan for a collection.
 
 ```
 POST https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/create-comment

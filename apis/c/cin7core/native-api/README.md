@@ -25,6 +25,8 @@ api-auth-accountid: <accountId>
 api-auth-applicationkey: <applicationKey>
 ```
 
+[Official authentication documentation](https://help.core.cin7.com/hc/en-us/articles/9982480315407-Connecting-to-the-Cin7-Core-API)
+
 ## API conventions
 
 Request bodies use JSON.

@@ -1,6 +1,6 @@
 # vPlan: List Attachments
 
-
+Retrieves attachments from vPlan for a collection.
 
 ```
 GET https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/list-attachments

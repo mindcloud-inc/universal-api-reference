@@ -39,7 +39,7 @@ Register an OAuth application with the provider to obtain client credentials and
 
 Requested scopes: `read_customers,write_customers,write_draft_orders,read_draft_orders,write_inventory,read_inventory,read_orders,write_orders,read_product_feeds,write_product_feeds,read_product_listings,write_product_listings,read_products,write_products,customer_read_companies,customer_write_companies,customer_write_customers,customer_read_customers,customer_read_orders,customer_write_orders,read_all_orders,read_returns`.
 
-Refresh expired access tokens with a POST request to https://{{credentials.storeName}}.myshopify.com/admin/oauth/access_token.
+The flow supports refresh tokens. Refresh expired access tokens with a POST request to https://{{credentials.storeName}}.myshopify.com/admin/oauth/access_token.
 
 [Official authentication documentation](https://shopify.dev/docs/api/usage/authentication)
 

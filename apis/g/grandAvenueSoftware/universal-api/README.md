@@ -6,8 +6,8 @@ Purpose-built eQMS for medical device and life science teams.
 - **Category:** IT Operations / Security & Compliance
 - **Actions:** 78
 - **OpenAPI specification:** [openapi.json](openapi.json)
-- **Vendor website:** https://grandavenue.com/
-- **Vendor API docs:** https://eval.grandavenue.com/MindCloud/Connector/ConfigureConnector.aspx?Params=ad3DaH4D696E64436C6F7564aHaLaH436F6E66696775726174696F6EaHaQ53797374656DaN
+- **Vendor website:** https://grandavenue.com/our-products/solution-suite/connector/
+- **Vendor API docs:** https://eval.grandavenue.com/Ann/Connector/Help/ConnectorHelp.htm
 
 ## Quickstart
 

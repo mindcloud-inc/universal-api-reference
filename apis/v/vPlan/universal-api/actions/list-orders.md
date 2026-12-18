@@ -1,6 +1,6 @@
 # vPlan: List Orders
 
-
+Retrieves orders from vPlan.
 
 ```
 GET https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/list-orders

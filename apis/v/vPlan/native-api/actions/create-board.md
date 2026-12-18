@@ -1,5 +1,7 @@
 # Create Board with vPlan
 
+Creates a new board in vPlan.
+
 ## Endpoint
 
 - **Method:** `POST`

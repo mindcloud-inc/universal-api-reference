@@ -21,5 +21,5 @@ Send these additional headers for this operation:
 
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `entity` | path | `list<string>` | yes | The top-level entity to retrieve. Example: "Project" or "User" Accepted values: `ProFormaInvoice`, `Project`, `ProjectBudget`, `ProjectTask`, `SalesOrder`. |
+| `entity` | path | `string<string>` | yes | Enter the exact top-level entity name in the selected version of the Default REST endpoint, such as Employee or Opportunity. |
 | `endpointVersion` | path | `list<string>` | yes | — |

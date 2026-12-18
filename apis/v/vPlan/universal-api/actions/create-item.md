@@ -1,6 +1,6 @@
 # vPlan: Create Item
 
-
+Creates a new item in vPlan.
 
 ```
 POST https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/create-item

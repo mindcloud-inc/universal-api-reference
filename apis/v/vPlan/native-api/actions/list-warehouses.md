@@ -1,5 +1,7 @@
 # List Warehouses with vPlan
 
+Retrieves warehouses from vPlan.
+
 ## Endpoint
 
 - **Method:** `GET`

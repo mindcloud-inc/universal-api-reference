@@ -1,5 +1,7 @@
 # Create Comment with vPlan
 
+Creates a new comment in vPlan for a collection.
+
 ## Endpoint
 
 - **Method:** `POST`

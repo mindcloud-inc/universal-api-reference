@@ -1,5 +1,7 @@
 # Get Board with vPlan
 
+Retrieves board details from vPlan.
+
 ## Endpoint
 
 - **Method:** `GET`

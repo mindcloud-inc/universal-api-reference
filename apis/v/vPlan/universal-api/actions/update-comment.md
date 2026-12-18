@@ -1,6 +1,6 @@
 # vPlan: Update Comment
 
-
+Updates an existing comment in vPlan for a collection.
 
 ```
 PUT https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/update-comment

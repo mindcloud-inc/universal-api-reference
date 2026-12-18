@@ -3,7 +3,7 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/delete-invoice-item
+DELETE https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/delete-invoice-item
 ```
 
 Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ServiceTitan `connectionId` ([setup](../authentication.md)).
@@ -11,24 +11,21 @@ Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ServiceT
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/delete-invoice-item" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-  "connectionId": "$CONNECTION_ID"
-}'
+curl -X DELETE "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/delete-invoice-item?connectionId=$CONNECTION_ID&invoiceId=1&itemId=1" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/delete-invoice-item', {
-  method: 'PUT',
+const params = new URLSearchParams({
+  connectionId,
+  "invoiceId": "1",
+  "itemId": "1"
+});
+
+const response = await fetch(`https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/delete-invoice-item?${params}`, {
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId
-  })
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
+  }
 });
 
 const { success, data } = await response.json();
@@ -36,12 +33,12 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
-| `itemId` | number | no |  |
-| `invoiceId` | number | no |  |
+| `invoiceId` | number | yes | ServiceTitan invoice ID. |
+| `itemId` | number | yes | ID of the item to remove from the invoice. ServiceTitan also returns success when the item no longer exists; re-read the invoice to confirm the removal. |
 
 ## Response
 

@@ -1,5 +1,7 @@
 # Update Board with vPlan
 
+Updates an existing board in vPlan.
+
 ## Endpoint
 
 - **Method:** `PUT`

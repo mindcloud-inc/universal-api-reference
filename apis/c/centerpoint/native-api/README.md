@@ -21,6 +21,8 @@ Send these headers with each API request:
 Authorization: Bearer <apiKey>
 ```
 
+[Official authentication documentation](https://api-portal.centerpointconnect.io/getting-started)
+
 ### OAuth 2.0
 
 Register an OAuth application with the provider to obtain client credentials and configure its redirect URI.

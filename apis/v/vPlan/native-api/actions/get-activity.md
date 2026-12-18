@@ -1,5 +1,7 @@
 # Get Activity with vPlan
 
+Retrieves activity details from vPlan.
+
 ## Endpoint
 
 - **Method:** `GET`

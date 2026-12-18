@@ -1,5 +1,7 @@
 # Get Time Tracking Entry with vPlan
 
+Retrieves time tracking entry details from vPlan.
+
 ## Endpoint
 
 - **Method:** `GET`

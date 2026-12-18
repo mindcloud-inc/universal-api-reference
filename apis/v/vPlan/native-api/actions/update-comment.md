@@ -1,5 +1,7 @@
 # Update Comment with vPlan
 
+Updates an existing comment in vPlan for a collection.
+
 ## Endpoint
 
 - **Method:** `PUT`

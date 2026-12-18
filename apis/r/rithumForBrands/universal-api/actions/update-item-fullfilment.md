@@ -45,6 +45,7 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `trackingNumber` | string | no |  |
 | `shippingCarrier` | string | no |  |
 | `shippingClass` | string | no |  |
+| `ShippedDateUtc` | date | no |  |
 
 ## Response
 

@@ -1,6 +1,6 @@
 # vPlan: List Users
 
-
+Retrieves users from vPlan.
 
 ```
 GET https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/list-users

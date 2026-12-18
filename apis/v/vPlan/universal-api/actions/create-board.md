@@ -1,6 +1,6 @@
 # vPlan: Create Board
 
-
+Creates a new board in vPlan.
 
 ```
 POST https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/create-board

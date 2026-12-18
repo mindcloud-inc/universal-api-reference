@@ -1,5 +1,7 @@
 # Create Attachment Link with vPlan
 
+Creates a new attachment link in vPlan for a collection.
+
 ## Endpoint
 
 - **Method:** `POST`

@@ -1,6 +1,6 @@
 # vPlan: Update Project
 
-
+Updates an existing project in vPlan.
 
 ```
 PUT https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/update-project

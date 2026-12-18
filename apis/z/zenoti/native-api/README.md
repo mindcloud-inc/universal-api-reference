@@ -13,6 +13,8 @@ A consolidated summary of Zenoti's API configuration and 18 documented operation
 
 - **API Key:** `apiKey` · optional
 
+[Official authentication documentation](https://docs.zenoti.com/docs/authentication)
+
 ## API conventions
 
 Request bodies use JSON.

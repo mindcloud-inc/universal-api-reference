@@ -16,6 +16,8 @@ A consolidated summary of Viewpoint Spectrum's API configuration and 25 document
 - **Company ID:** `companyID` · optional · Company name, as shown in the Viewpoint Spectrum interface dropdown menu.
 - **Authorization ID:** `authorizationID` · optional
 
+[Official authentication documentation](https://help.trimble.com/doc/spectrum/spectrum/tools/spectrum-data-exchange-sdx/data-exchange-installation)
+
 ## API conventions
 
 ### REST

@@ -19,6 +19,8 @@ Send these headers with each API request:
 Authorization: Bearer <apiKey>
 ```
 
+[Official authentication documentation](https://help.jetbuilt.com/en/articles/10514108-api-integrations)
+
 ## API conventions
 
 Request bodies use JSON.

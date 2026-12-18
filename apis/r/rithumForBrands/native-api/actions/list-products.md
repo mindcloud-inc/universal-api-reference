@@ -19,3 +19,4 @@ This operation supports [pagination](../README.md#pagination).
 | `dateModifiedAfter` | query | `date` | no |
 | `dateModifiedBefore` | query | `date` | no |
 | `$expand` | query | `string` | no |
+| `$filter` | query | `string` | no |

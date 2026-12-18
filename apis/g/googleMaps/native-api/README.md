@@ -17,6 +17,8 @@ Send these headers with each API request:
 X-Goog-Api-Key: <apiKey>
 ```
 
+[Official authentication documentation](https://developers.google.com/maps/get-started)
+
 ## API conventions
 
 Request bodies use JSON.

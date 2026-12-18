@@ -1,5 +1,7 @@
 # Create Relation with vPlan
 
+Creates a new relation in vPlan.
+
 ## Endpoint
 
 - **Method:** `POST`

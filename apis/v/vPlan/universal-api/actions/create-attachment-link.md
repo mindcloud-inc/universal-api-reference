@@ -1,6 +1,6 @@
 # vPlan: Create Attachment Link
 
-
+Creates a new attachment link in vPlan for a collection.
 
 ```
 POST https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/create-attachment-link

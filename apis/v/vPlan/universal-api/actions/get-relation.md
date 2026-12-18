@@ -1,6 +1,6 @@
 # vPlan: Get Relation
 
-
+Retrieves relation details from vPlan.
 
 ```
 GET https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/get-relation

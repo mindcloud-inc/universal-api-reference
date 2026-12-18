@@ -21,6 +21,8 @@ Send these headers with each API request:
 Authorization: Bearer <custom.accessToken>
 ```
 
+[Official authentication documentation](https://keysoftwaresystems.atlassian.net/wiki/spaces/XKB/pages/595689546/AXIS%2B-%2BConnecting%2Bwith%2Byour%2BPartner)
+
 ## API conventions
 
 Request bodies use JSON.

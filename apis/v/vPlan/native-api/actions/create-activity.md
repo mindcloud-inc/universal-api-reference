@@ -1,5 +1,7 @@
 # Create Activity with vPlan
 
+Creates a new activity in vPlan.
+
 ## Endpoint
 
 - **Method:** `POST`

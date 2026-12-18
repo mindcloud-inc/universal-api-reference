@@ -1,6 +1,6 @@
 # vPlan: Create Time Tracking Entry
 
-
+Creates a new time tracking entry in vPlan.
 
 ```
 POST https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/create-time-tracking-entry

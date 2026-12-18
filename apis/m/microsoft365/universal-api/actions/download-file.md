@@ -37,6 +37,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
 | `itemId` | string | yes | Drive item ID of the file to download. |
+| `driveId` | string | no | For shared files, use parentReference.driveId from Get Shared Drive Item together with the item ID returned by that action. Omit for the signed-in user's OneDrive. Default: `me`. |
 
 ## Response
 
@@ -44,5 +45,5 @@ The response envelope is `{ "success": true, "data": [...], "meta": {} }`. The `
 
 ## Native endpoint
 
-Through the native Microsoft 365 API, this operation is `GET /v1.0/me/drive/items/:itemId/content` (base URL `https://graph.microsoft.com`). The Universal API call above is translated to it by MindCloud, including authentication. See the [native action reference](../../native-api/actions/download-file.md) for the provider-specific parameters and requirements.
+Through the native Microsoft 365 API, this operation is `GET /v1.0/{{driveId.collection}}/{{driveId.resource}}/items/:itemId/content` (base URL `https://graph.microsoft.com`). The Universal API call above is translated to it by MindCloud, including authentication. See the [native action reference](../../native-api/actions/download-file.md) for the provider-specific parameters and requirements.
 

@@ -1,5 +1,7 @@
 # Update Stage with vPlan
 
+Updates an existing stage in vPlan.
+
 ## Endpoint
 
 - **Method:** `PUT`

@@ -1,5 +1,7 @@
 # Create Item with vPlan
 
+Creates a new item in vPlan.
+
 ## Endpoint
 
 - **Method:** `POST`

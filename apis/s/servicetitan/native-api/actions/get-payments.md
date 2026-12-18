@@ -22,6 +22,7 @@ This operation supports [pagination](../README.md#pagination).
 | `totalLess` | query | `number` | no | — |
 | `totalGreater` | query | `number` | no | — |
 | `ids` | query | `string` | no | — |
+| `modifiedBefore` | query | `string` | no | Return items created before certain date/time (in UTC) |
 | `createdBefore` | query | `string` | no | Return items created before certain date/time (in UTC) |
 | `createdOnOrAfter` | query | `string` | no | Return items created on or after certain date/time (in UTC) |
 | `sort` | query | `string` | no | Applies sorting by the specified field: "?sort=+FieldName" for ascending order, "?sort=-FieldName" for descending order. |

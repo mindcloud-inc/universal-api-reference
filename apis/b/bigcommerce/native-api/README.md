@@ -20,6 +20,8 @@ X-Auth-Token: <apiKey>
 X-Bc-Store-Hash: <storeHash>
 ```
 
+[Official authentication documentation](https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/api-accounts)
+
 ### OAuth 2.0
 
 ### Credentials
@@ -33,6 +35,8 @@ Register an OAuth application with the provider to obtain client credentials and
 3. Send the resulting access token as `Authorization: Bearer <accessToken>` on API requests.
 
 Requested scopes: `store_v2_orders store_v2_orders_read_only store_v2_transactions_read_only store_fulfillment_methods_read_only store_order_fulfillment_manage store_v2_products store_inventory_read_only store_locations store_v2_customers store_channel_settings store_channel_listings  store_b2b`.
+
+[Official authentication documentation](https://docs.bigcommerce.com/developer/learn/courses/b2b-graphql/overview/conventions)
 
 ## API conventions
 

@@ -1,5 +1,7 @@
 # List Resources with vPlan
 
+Retrieves resources from vPlan.
+
 ## Endpoint
 
 - **Method:** `GET`

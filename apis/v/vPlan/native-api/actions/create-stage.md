@@ -1,5 +1,7 @@
 # Create Stage with vPlan
 
+Creates a new stage in vPlan.
+
 ## Endpoint
 
 - **Method:** `POST`

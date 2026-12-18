@@ -1,6 +1,6 @@
 # Acumatica: Native API Reference
 
-A consolidated summary of Acumatica's API configuration and 65 documented operations, with links to official documentation.
+A consolidated summary of Acumatica's API configuration and 71 documented operations, with links to official documentation.
 
 - **Official docs:** https://help.acumatica.com/Help?ScreenId=ShowWiki&pageid=91dda8ed-5e92-48a5-a176-9a255506d0d6
 - **API base URL:** `{uRL}`
@@ -19,6 +19,8 @@ A consolidated summary of Acumatica's API configuration and 65 documented operat
 - **Endpoint Name:** `endpointName` · required
 - **Endpoint Version:** `endpointVersion` · required
 
+[Official authentication documentation](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Sign-In-to-the-Service)
+
 ## API conventions
 
 Request bodies use JSON.
@@ -33,7 +35,7 @@ Shared headers:
 
 Use `$top` in the query string to set the page size (default 25; accepted range 1–5000). Use `$skip` in the query string as the record offset.
 
-## Endpoints (65 documented)
+## Endpoints (71 documented)
 
 | Operation | Method & path | Vendor docs |
 | --- | --- | --- |
@@ -75,12 +77,18 @@ Use `$top` in the query string to set the page size (default 25; accepted range 
 | [Inventory Adjustment](actions/inventory-adjustment.md) | `PUT /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/InventoryAdjustment` | [docs](https://help.acumatica.com/(W(5))/Help?ScreenId=ShowWiki&pageid=56831ee7-14b0-45ef-8207-dace30beb2cb) |
 | [Invoke Opportunity Action](actions/invoke-opportunity-action.md) | `POST /entity/:webServiceEndpoint/:endpointVersion/Opportunity/:actionName` | [docs](https://help.acumatica.com/Wiki/ShowWiki.aspx?PageID=91dda8ed-5e92-48a5-a176-9a255506d0d6&wikiname=HelpRoot_Dev_Integration) |
 | [List Bills](actions/list-bills.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Bill` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-by-Conditions) |
+| [List Cases](actions/list-cases.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Case` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-by-Conditions) |
 | [List Contacts](actions/list-contacts.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Contact` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-by-Conditions) |
 | [List Customers](actions/list-customers.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Customer` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-by-Conditions) |
+| [List Employees](actions/list-employees.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Employee` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-by-Conditions) |
+| [List Generic Inquiries](actions/list-generic-inquiries.md) | `GET /t/{{credentials.tenant}}/api/odata/gi` | [docs](https://beacon.acumatica.com/r/Reporting-Tools-Guide/Managing-Generic-Inquiries/Accessing-the-Exposed-Inquiry-Results-Through-OData/Generic-Inquiry-Access-Through-OData-General-Information) |
+| [List Generic Inquiry Schemas](actions/list-generic-inquiry-schemas.md) | `GET /t/{{credentials.tenant}}/api/odata/gi/$metadata` | [docs](https://beacon.acumatica.com/r/Reporting-Tools-Guide/Managing-Generic-Inquiries/Accessing-the-Exposed-Inquiry-Results-Through-OData/Generic-Inquiry-Access-Through-OData-General-Information) |
 | [List Invoices](actions/list-invoices.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Invoice` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-by-Conditions) |
+| [List Leads](actions/list-leads.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Lead` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-by-Conditions) |
 | [List Opportunities](actions/list-opportunities.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Opportunity` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-by-Conditions) |
 | [Get Payment](actions/list-payment-by-id.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Payment/:id` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-a-Record-by-ID) |
 | [List Payments](actions/list-payments.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/Payment` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-by-Conditions) |
+| [List Project Budgets](actions/list-project-budgets.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/ProjectBudget` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-by-Conditions) |
 | [List Project Tasks](actions/list-project-tasks.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/ProjectTask` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-by-Conditions) |
 | [List Projects](actions/list-projects.md) | `GET /entity/:wse/:version/Project` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-with-Attributes) |
 | [List Purchase Receipts](actions/list-purchase-receipts.md) | `GET /entity/{{credentials.endpointName}}/{{credentials.endpointVersion}}/PurchaseReceipt` | [docs](https://beacon.acumatica.com/r/Integration-Development-Guide/REST-API-Examples/Basic-Requests/Retrieve-Records-by-Conditions) |

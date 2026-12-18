@@ -1,5 +1,7 @@
 # Create Collection with vPlan
 
+Creates a new collection in vPlan.
+
 ## Endpoint
 
 - **Method:** `POST`

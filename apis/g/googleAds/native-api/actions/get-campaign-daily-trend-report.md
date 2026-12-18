@@ -8,7 +8,7 @@ Retrieves a campaign daily trend report from Google Ads.
 - **Path:** `v23/customers/:customerId/googleAds:search`
 - **Base URL:** `https://googleads.googleapis.com/`
 - **API:** REST
-- **Official documentation:** [Get Campaign Daily Trend Report](https://developers.google.com/google-ads/api/reference/rpc/v22/GoogleAdsService/Search)
+- **Official documentation:** [Get Campaign Daily Trend Report](https://developers.google.com/google-ads/api/reference/rpc/v23/GoogleAdsService/Search)
 
 ## Parameters
 

@@ -1,5 +1,7 @@
 # Create Time Tracking Entry with vPlan
 
+Creates a new time tracking entry in vPlan.
+
 ## Endpoint
 
 - **Method:** `POST`

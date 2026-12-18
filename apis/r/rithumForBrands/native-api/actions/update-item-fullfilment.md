@@ -18,3 +18,4 @@ Update Item fullfilment
 | `TrackingNumber` | body | `string` | no |
 | `shippingCarrier` | body | `string` | no |
 | `shippingClass` | body | `string` | no |
+| `ShippedDateUtc` | body | `date` | no |

@@ -1172,7 +1172,7 @@ The official vendor API documentation for each of the 3245 apps in this repo. Ea
 - [GPT Maker](../apis/g/gPTMaker/native-api) - https://developer.gptmaker.ai/api-reference/introduction
 - [Grafana](../apis/g/grafana/native-api) - https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/
 - [Grain](../apis/g/grain/native-api) - https://developers.grain.com/
-- [Grand Avenue Software](../apis/g/grandAvenueSoftware/native-api) - https://eval.grandavenue.com/MindCloud/Connector/ConfigureConnector.aspx?Params=ad3DaH4D696E64436C6F7564aHaLaH436F6E66696775726174696F6EaHaQ53797374656DaN
+- [Grand Avenue Software](../apis/g/grandAvenueSoftware/native-api) - https://eval.grandavenue.com/Ann/Connector/Help/ConnectorHelp.htm
 - [Grants.gov](../apis/g/grantsgov/native-api) - https://grants.gov/api/api-guide
 - [GraphHopper](../apis/g/graphHopper/native-api) - https://docs.graphhopper.com/openapi/
 - [Graphor](../apis/g/graphor/native-api) - https://docs.graphorlm.com/

@@ -34,6 +34,8 @@ Send these headers with each API request:
 Authorization: Bearer <apiKey>
 ```
 
+[Official authentication documentation](https://developers.hubspot.com/blog/hubspot-service-keys-the-right-api-credential-for-data-integrations)
+
 ## API conventions
 
 ### REST - Query Pagination

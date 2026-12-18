@@ -1,5 +1,7 @@
 # List Relations with vPlan
 
+Retrieves relations from vPlan.
+
 ## Endpoint
 
 - **Method:** `GET`

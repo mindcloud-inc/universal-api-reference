@@ -1,6 +1,6 @@
 # vPlan: Update Card
 
-
+Updates an existing card in vPlan for a collection.
 
 ```
 PUT https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/update-card

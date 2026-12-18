@@ -1,5 +1,7 @@
 # List Attachments with vPlan
 
+Retrieves attachments from vPlan for a collection.
+
 ## Endpoint
 
 - **Method:** `GET`

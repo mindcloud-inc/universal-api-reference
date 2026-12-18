@@ -1,6 +1,6 @@
 # vPlan: Create Collection
 
-
+Creates a new collection in vPlan.
 
 ```
 POST https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/create-collection

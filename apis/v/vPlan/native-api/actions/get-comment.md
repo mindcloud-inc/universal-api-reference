@@ -1,5 +1,7 @@
 # Get Comment with vPlan
 
+Retrieves comment details from vPlan for a collection.
+
 ## Endpoint
 
 - **Method:** `GET`

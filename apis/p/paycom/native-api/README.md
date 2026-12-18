@@ -14,6 +14,8 @@ A consolidated summary of Paycom's API configuration and 16 documented operation
 - **SID:** `sid` · optional
 - **Token:** `token` · optional
 
+[Official authentication documentation](https://www.paycom.com/about/login-help/)
+
 ## API conventions
 
 Request bodies use JSON.

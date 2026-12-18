@@ -44,8 +44,8 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
-| `select` | string | no | Comma-separated entity fields to return. Example: `ProjectID,ProjectTaskID,Description,Status`. |
-| `expand` | string | no | Comma-separated detail or linked entities to expand. Example: `Attributes`. |
+| `select` | string | no | Comma-separated fields. For task dates, include Properties in select and set expand to Properties. Example: `ProjectID,ProjectTaskID,Properties`. |
+| `expand` | string | no | Comma-separated linked entities. Expand Properties for PlannedEndDate (scheduled due date) and EndDate (actual finish). A task may have no planned end date. Example: `Properties`. |
 | `filter` | string | no | Acumatica OData filter expression used to qualify returned records. Example: `Status eq 'Active'`. |
 | `custom` | string | no | Comma-separated custom fields to return. Example: `ProjectTaskID,Description`. |
 
@@ -79,6 +79,14 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
       "ProjectTaskID": {
         "value": "string"
       },
+      "properties": {
+        "endDate": {
+          "value": "string"
+        },
+        "plannedEndDate": {
+          "value": "string"
+        }
+      },
       "rowNumber": 1,
       "Status": {
         "value": "string"
@@ -102,6 +110,8 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | `note.value` | string |  |
 | `ProjectID.value` | string |  |
 | `ProjectTaskID.value` | string |  |
+| `properties.endDate.value` | string | Actual task finish, when set. Expand Properties. |
+| `properties.plannedEndDate.value` | string | Scheduled task finish (due date), when set. Expand Properties. |
 | `rowNumber` | number |  |
 | `Status.value` | string |  |
 

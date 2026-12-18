@@ -18,6 +18,8 @@ Send these headers with each API request:
 Authorization: Bearer <apiKey>
 ```
 
+[Official authentication documentation](https://portal.peplink.com/docs/guides/api-key)
+
 ## API conventions
 
 Request bodies use JSON.

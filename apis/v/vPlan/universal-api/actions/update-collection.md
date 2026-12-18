@@ -1,6 +1,6 @@
 # vPlan: Update Collection
 
-
+Updates an existing collection in vPlan.
 
 ```
 PUT https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/update-collection

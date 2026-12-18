@@ -25,6 +25,6 @@ Send these additional headers for this operation:
 | --- | --- | --- | --- | --- |
 | `wse` | path | `string` | yes | — |
 | `version` | path | `string` | yes | — |
-| `$expand` | query | `string` | no | Use the $expand parameter to specify the linked and detail entities that should be expanded. By default, no linked or detail entities are expanded; that is, only fields of the top-level entity are returned. You need to explicitly specify each linked or detail entity to be expanded. |
-| `$select` | query | `string` | no | When you retrieve records from Acumatica ERP by using the contract-based REST API, you use the $select parameter to specify the fields of the entity to be returned from Acumatica ERP. By default, all fields of the entity are returned. |
+| `$expand` | query | `string` | no | Comma-separated linked entities. Expand ProjectProperties for StartDate, EndDate and ProjectManager. Expand BillingAndAllocationSettings for BillingRule. Include both in select when restricting fields. |
+| `$select` | query | `string` | no | Comma-separated fields. For project dates, manager and billing rule, include ProjectID,ProjectProperties,BillingAndAllocationSettings and expand both linked entities. |
 | `$filter` | query | `string` | no | — |

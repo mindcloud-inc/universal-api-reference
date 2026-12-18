@@ -1,6 +1,6 @@
 # vPlan: Create Warehouse
 
-
+Creates a new warehouse in vPlan.
 
 ```
 POST https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/create-warehouse

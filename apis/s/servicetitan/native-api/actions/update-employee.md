@@ -11,20 +11,21 @@ Updates an existing employee in ServiceTitan.
 
 ## Parameters
 
-| Parameter | Location | Type | Required |
-| --- | --- | --- | --- |
-| `customFields[].typeId` | body | `number` | no |
-| `name` | body | `string` | yes |
-| `customFields[].name` | body | `string` | no |
-| `mobilePhoneNumber` | body | `string` | no |
-| `customFields[].value` | body | `string` | no |
-| `phoneNumber` | body | `string` | no |
-| `email` | body | `string` | no |
-| `login` | body | `string` | no |
-| `password` | body | `string` | no |
-| `businessUnitId` | body | `number` | no |
-| `roleId` | body | `number` | no |
-| `positions[]` | body | `array<string>` | no |
-| `aadUserId` | body | `string` | no |
-| `customFields[]` | body | `array` | no |
-| `id` | path | `string` | no |
+| Parameter | Location | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `customFields[].typeId` | body | `number` | no | — |
+| `name` | body | `string` | yes | — |
+| `customFields[].name` | body | `string` | no | — |
+| `mobilePhoneNumber` | body | `string` | no | — |
+| `customFields[].value` | body | `string` | no | — |
+| `phoneNumber` | body | `string` | no | — |
+| `email` | body | `string` | no | — |
+| `login` | body | `string` | no | — |
+| `password` | body | `string` | no | — |
+| `businessUnitId` | body | `number` | no | — |
+| `roleId` | body | `number` | no | — |
+| `positions[]` | body | `array<string>` | no | — |
+| `aadUserId` | body | `string` | no | — |
+| `customFields[]` | body | `array` | no | — |
+| `id` | path | `string` | no | — |
+| `accountLocked` | body | `boolean` | no | Whether the Employee  account is locked. |

@@ -1,5 +1,7 @@
 # Update Project with vPlan
 
+Updates an existing project in vPlan.
+
 ## Endpoint
 
 - **Method:** `PUT`

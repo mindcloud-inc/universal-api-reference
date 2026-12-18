@@ -1,5 +1,7 @@
 # List Orders with vPlan
 
+Retrieves orders from vPlan.
+
 ## Endpoint
 
 - **Method:** `GET`

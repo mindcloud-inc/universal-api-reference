@@ -1,6 +1,6 @@
 # vPlan: Create Relation
 
-
+Creates a new relation in vPlan.
 
 ```
 POST https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/create-relation

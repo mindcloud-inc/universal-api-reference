@@ -1,6 +1,6 @@
 # vPlan: Update Board
 
-
+Updates an existing board in vPlan.
 
 ```
 PUT https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/update-board

@@ -1,6 +1,6 @@
 # vPlan: List Time Tracking Entries
 
-
+Retrieves time tracking entries from vPlan.
 
 ```
 GET https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/list-time-tracking-entries

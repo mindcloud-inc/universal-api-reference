@@ -13,7 +13,7 @@ This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/search-by-entity?connectionId=$CONNECTION_ID&limit=25&offset=0&entity=Contacts" \
+curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/search-by-entity?connectionId=$CONNECTION_ID&limit=25&offset=0&entity=string" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
@@ -22,7 +22,7 @@ const params = new URLSearchParams({
   connectionId,
   limit: '25',
   offset: '0',
-  "entity": "Contacts"
+  "entity": "string"
 });
 
 const response = await fetch(`https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/search-by-entity?${params}`, {
@@ -40,7 +40,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
-| `entity` | list<string> | yes | The top-level entity to retrieve. Example: "Project" or "User" One of: `Contacts`, `Customer`, `ProFormaInvoice`, `Project`, `ProjectActivity`, `ProjectBudget`, `ProjectEmployee`, `ProjectEquipment`, `ProjectRetainage`, `ProjectTask`, `ProjectTransaction`, `SalesOrder`. |
+| `entity` | string<string> | yes | Enter the exact top-level entity name defined by the connected REST endpoint, such as Lead, Case or ProjectBudget. |
 | `expand` | string | no | Use the expand parameter to specify linked and detail entities that should be expanded. By default, no linked or detail entities are expanded; that is, only fields of the top-level entity are returned. You need to explicitly specify each linked or detail entity to be expanded. (Example: to expand the Project Attributes use $expand=Attributes). Accepts multiple values as an array. |
 | `select` | string | no | When you retrieve records from Acumatica ERP you use the $select parameter to specify the fields of the entity to be returned. By default, ALL fields of the entity are returned. Accepts multiple values as an array. |
 | `filter` | string | no | Use the $filter parameter to specify conditions that determine which records should be returned from Acumatica ERP. |

@@ -2,7 +2,7 @@
 
 A consolidated summary of Grand Avenue Software's API configuration and 78 documented operations, with links to official documentation.
 
-- **Official docs:** https://eval.grandavenue.com/MindCloud/Connector/ConfigureConnector.aspx?Params=ad3DaH4D696E64436C6F7564aHaLaH436F6E66696775726174696F6EaHaQ53797374656DaN
+- **Official docs:** https://eval.grandavenue.com/Ann/Connector/Help/ConnectorHelp.htm
 - **OpenAPI specification:** {{credentials.baseUrl}}/openapi.json
 - **REST base URL:** `{baseUrl}`
 - **XML base URL:** `{baseUrl}`

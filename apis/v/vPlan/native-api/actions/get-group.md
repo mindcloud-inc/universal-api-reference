@@ -1,5 +1,7 @@
 # Get Group with vPlan
 
+Retrieves group details from vPlan.
+
 ## Endpoint
 
 - **Method:** `GET`

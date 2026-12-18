@@ -21,6 +21,8 @@ Send these headers with each API request:
 X-Application-Key: <apiKey>
 ```
 
+[Official authentication documentation](https://direct-api.xchange.trimble.com/docs/getting-started-guide)
+
 ## API conventions
 
 ### REST

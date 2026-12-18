@@ -1,5 +1,7 @@
 # Create Project with vPlan
 
+Creates a new project in vPlan.
+
 ## Endpoint
 
 - **Method:** `POST`

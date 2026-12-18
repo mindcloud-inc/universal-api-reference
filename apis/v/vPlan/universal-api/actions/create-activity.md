@@ -1,6 +1,6 @@
 # vPlan: Create Activity
 
-
+Creates a new activity in vPlan.
 
 ```
 POST https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/create-activity

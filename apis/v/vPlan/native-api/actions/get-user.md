@@ -1,5 +1,7 @@
 # Get User with vPlan
 
+Retrieves user details from vPlan.
+
 ## Endpoint
 
 - **Method:** `GET`

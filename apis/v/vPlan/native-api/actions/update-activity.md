@@ -1,5 +1,7 @@
 # Update Activity with vPlan
 
+Updates an existing activity in vPlan.
+
 ## Endpoint
 
 - **Method:** `PUT`

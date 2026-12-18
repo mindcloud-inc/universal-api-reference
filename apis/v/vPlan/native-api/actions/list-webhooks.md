@@ -1,5 +1,7 @@
 # List Webhooks with vPlan
 
+Retrieves webhooks from vPlan.
+
 ## Endpoint
 
 - **Method:** `GET`

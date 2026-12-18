@@ -12,6 +12,6 @@
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `id` | path | `string` | yes | The Acumatica entity ID (GUID) returned in the record's id field. |
-| `$select` | query | `string` | no | Comma-separated entity fields to return. |
-| `$expand` | query | `string` | no | Comma-separated detail or linked entities to expand. |
+| `$select` | query | `string` | no | Comma-separated fields. For task dates, include Properties in select and set expand to Properties. |
+| `$expand` | query | `string` | no | Comma-separated linked entities. Expand Properties for PlannedEndDate (scheduled due date) and EndDate (actual finish). A task may have no planned end date. |
 | `$custom` | query | `string` | no | Comma-separated custom fields to return. |

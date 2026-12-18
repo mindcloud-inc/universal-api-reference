@@ -1,6 +1,6 @@
 # vPlan: List Groups
 
-
+Retrieves groups from vPlan.
 
 ```
 GET https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/list-groups

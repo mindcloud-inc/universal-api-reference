@@ -57,6 +57,7 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `aadUserId` | string | no |  |
 | `customFields[]` | array | no |  |
 | `id` | string | no |  |
+| `accountLocked` | boolean | no | Whether the Employee account is locked. |
 
 ## Response
 

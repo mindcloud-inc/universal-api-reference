@@ -3,7 +3,7 @@
   "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
   "info": {
     "title": "Microsoft 365 Universal API",
-    "version": "0.0.39",
+    "version": "0.0.40",
     "description": "Access Microsoft 365 and Microsoft Graph data, including the signed-in user's profile and other Microsoft 365 resources, through delegated OAuth 2.0 connections."
   },
   "servers": [
@@ -3394,6 +3394,17 @@
             }
           },
           {
+            "name": "driveId",
+            "in": "query",
+            "required": false,
+            "description": "For shared files, use parentReference.driveId from Get Shared Drive Item together with the item ID returned by that action. Omit for the signed-in user's OneDrive.",
+            "schema": {
+              "type": "string",
+              "description": "For shared files, use parentReference.driveId from Get Shared Drive Item together with the item ID returned by that action. Omit for the signed-in user's OneDrive.",
+              "default": "me"
+            }
+          },
+          {
             "name": "fields",
             "in": "query",
             "required": false,
@@ -5416,6 +5427,232 @@
         }
       }
     },
+    "/v1/universal/microsoft365/latest/actions/get-shared-drive-item": {
+      "get": {
+        "operationId": "microsoft365.get-shared-drive-item",
+        "summary": "Get Shared Drive Item",
+        "externalDocs": {
+          "url": "https://mindcloud.co/docs/universal/rest/microsoft365/latest/actions/get-shared-drive-item"
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "connectionId",
+            "in": "query",
+            "required": true,
+            "description": "The MindCloud connection ID for this app.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sharingUrl",
+            "in": "query",
+            "required": true,
+            "description": "Full OneDrive or SharePoint HTTPS sharing URL from Copy link. Pass the complete URL, including its query string, without encoding it.",
+            "schema": {
+              "type": "string",
+              "description": "Full OneDrive or SharePoint HTTPS sharing URL from Copy link. Pass the complete URL, including its query string, without encoding it."
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated response fields to include.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "parentReference": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "driveId": {
+                                "type": "string"
+                              },
+                              "driveType": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "path": {
+                                "type": "string"
+                              },
+                              "siteId": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "webUrl": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The MindCloud API key is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The API key or connection cannot access this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The action failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/universal/microsoft365/latest/actions/get-task": {
       "get": {
         "operationId": "microsoft365.get-task",
@@ -5718,6 +5955,17 @@
               "type": "string",
               "description": "Name of the worksheet to read.",
               "example": "Emails_Raw"
+            }
+          },
+          {
+            "name": "driveId",
+            "in": "query",
+            "required": false,
+            "description": "For shared files, use parentReference.driveId from Get Shared Drive Item together with the item ID returned by that action. Omit for the signed-in user's OneDrive.",
+            "schema": {
+              "type": "string",
+              "description": "For shared files, use parentReference.driveId from Get Shared Drive Item together with the item ID returned by that action. Omit for the signed-in user's OneDrive.",
+              "default": "me"
             }
           },
           {
@@ -10981,6 +11229,17 @@
             }
           },
           {
+            "name": "driveId",
+            "in": "query",
+            "required": false,
+            "description": "For shared files, use parentReference.driveId from Get Shared Drive Item together with the item ID returned by that action. Omit for the signed-in user's OneDrive.",
+            "schema": {
+              "type": "string",
+              "description": "For shared files, use parentReference.driveId from Get Shared Drive Item together with the item ID returned by that action. Omit for the signed-in user's OneDrive.",
+              "default": "me"
+            }
+          },
+          {
             "name": "fields",
             "in": "query",
             "required": false,
@@ -13029,6 +13288,11 @@
                     "type": "object",
                     "additionalProperties": true,
                     "description": "Two-dimensional JSON array of cell values to write into the target range."
+                  },
+                  "driveId": {
+                    "type": "string",
+                    "description": "For shared files, use parentReference.driveId from Get Shared Drive Item together with the item ID returned by that action. Omit for the signed-in user's OneDrive.",
+                    "default": "me"
                   }
                 },
                 "additionalProperties": false

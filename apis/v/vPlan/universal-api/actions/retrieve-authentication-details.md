@@ -1,6 +1,6 @@
 # vPlan: Retrieve Authentication Details
 
-
+Retrieves authentication details from vPlan.
 
 ```
 GET https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/retrieve-authentication-details

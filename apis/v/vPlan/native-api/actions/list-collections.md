@@ -1,5 +1,7 @@
 # List Collections with vPlan
 
+Retrieves collections from vPlan.
+
 ## Endpoint
 
 - **Method:** `GET`

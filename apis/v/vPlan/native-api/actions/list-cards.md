@@ -1,5 +1,7 @@
 # List Cards with vPlan
 
+Retrieves cards from vPlan for a collection.
+
 ## Endpoint
 
 - **Method:** `GET`

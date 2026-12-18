@@ -1,6 +1,6 @@
 # vPlan: List Projects
 
-
+Retrieves projects from vPlan.
 
 ```
 GET https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/list-projects

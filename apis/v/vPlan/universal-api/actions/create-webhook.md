@@ -1,6 +1,6 @@
 # vPlan: Create Webhook
 
-
+Creates a new webhook in vPlan.
 
 ```
 POST https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/create-webhook

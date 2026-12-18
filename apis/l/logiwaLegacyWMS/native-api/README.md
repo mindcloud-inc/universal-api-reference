@@ -21,6 +21,8 @@ Send these headers with each API request:
 Authorization: Bearer <custom.accessToken>
 ```
 
+[Official authentication documentation](https://www.logiwa.com/blog/logiwa-webhooks)
+
 ## API conventions
 
 Request bodies use JSON.

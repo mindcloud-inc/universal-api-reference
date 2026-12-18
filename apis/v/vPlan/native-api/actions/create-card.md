@@ -1,5 +1,7 @@
 # Create Card with vPlan
 
+Creates a new card in vPlan for a collection.
+
 ## Endpoint
 
 - **Method:** `POST`

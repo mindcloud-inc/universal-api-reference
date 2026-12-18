@@ -44,6 +44,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | `totalLess` | number | no |  |
 | `totalGreater` | number | no |  |
 | `ids` | string | no |  |
+| `modifiedBefore` | string | no | Return items created before certain date/time (in UTC) |
 | `createdBefore` | string | no | Return items created before certain date/time (in UTC) |
 | `createdOnOrAfter` | string | no | Return items created on or after certain date/time (in UTC) |
 | `sort` | string | no | Applies sorting by the specified field: "?sort=+FieldName" for ascending order, "?sort=-FieldName" for descending order. |

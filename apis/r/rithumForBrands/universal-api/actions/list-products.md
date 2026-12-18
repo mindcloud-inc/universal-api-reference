@@ -43,6 +43,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | `dateModifiedAfter` | date | no |  |
 | `dateModifiedBefore` | date | no |  |
 | `$expand` | string | no |  |
+| `$filter` | string | no |  |
 
 ## Response
 

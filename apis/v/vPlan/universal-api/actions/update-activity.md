@@ -1,6 +1,6 @@
 # vPlan: Update Activity
 
-
+Updates an existing activity in vPlan.
 
 ```
 PUT https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/update-activity

@@ -1,5 +1,7 @@
 # Create Order with vPlan
 
+Creates a new order in vPlan.
+
 ## Endpoint
 
 - **Method:** `POST`

@@ -22,6 +22,8 @@ devKey: <devKey>
 sessionId: <custom.sessionId>
 ```
 
+[Official authentication documentation](https://developer.bill.com/docs/legacy-authentications)
+
 ## API conventions
 
 Request bodies use URL-encoded form data.

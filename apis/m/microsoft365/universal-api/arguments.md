@@ -1,6 +1,6 @@
 # Microsoft 365 Universal API Arguments
 
-Arguments are the inputs a Microsoft 365 action needs. Each [action page](README.md#actions-57) lists its exact keys, types, and required fields. Keys are case-sensitive, and requests with missing or invalid required arguments fail instead of guessing.
+Arguments are the inputs a Microsoft 365 action needs. Each [action page](README.md#actions-58) lists its exact keys, types, and required fields. Keys are case-sensitive, and requests with missing or invalid required arguments fail instead of guessing.
 
 ## Request format
 

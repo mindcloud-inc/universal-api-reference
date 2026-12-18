@@ -4,7 +4,7 @@ These examples use the MindCloud API key and vPlan connection described in [auth
 
 ## Retrieve Authentication Details
 
-
+Retrieves authentication details from vPlan.
 
 ```bash
 curl -X GET "https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/retrieve-authentication-details?connectionId=$CONNECTION_ID" \
@@ -55,7 +55,7 @@ See the full [Retrieve Authentication Details action reference](actions/retrieve
 
 ## Create Activity
 
-
+Creates a new activity in vPlan.
 
 ```bash
 curl -X POST "https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/create-activity" \

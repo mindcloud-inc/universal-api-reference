@@ -11,14 +11,14 @@ Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Acumatic
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/entity-schema?connectionId=$CONNECTION_ID&entity=ProFormaInvoice&endpointVersion=string" \
+curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/entity-schema?connectionId=$CONNECTION_ID&entity=string&endpointVersion=string" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
 ```js
 const params = new URLSearchParams({
   connectionId,
-  "entity": "ProFormaInvoice",
+  "entity": "string",
   "endpointVersion": "string"
 });
 
@@ -37,114 +37,12 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
-| `entity` | list<string> | yes | The top-level entity to retrieve. Example: "Project" or "User" One of: `ProFormaInvoice`, `Project`, `ProjectBudget`, `ProjectTask`, `SalesOrder`. |
+| `entity` | string<string> | yes | Enter the exact top-level entity name in the selected version of the Default REST endpoint, such as Employee or Opportunity. |
 | `endpointVersion` | list<string> | yes |  |
 
 ## Response
 
-```json
-{
-  "success": true,
-  "data": [
-    {
-      "assets": {
-        "value": 1
-      },
-      "attributes": [
-        {
-          "attributeDescription": {
-            "value": "string"
-          },
-          "attributeID": {
-            "value": "string"
-          },
-          "id": "string",
-          "note": {},
-          "refNoteID": {
-            "value": "string"
-          },
-          "rowNumber": 1,
-          "value": {
-            "value": "string"
-          },
-          "valueDescription": {
-            "value": "string"
-          }
-        }
-      ],
-      "customer": {
-        "value": "string"
-      },
-      "description": {
-        "value": "string"
-      },
-      "expenses": {
-        "value": 1
-      },
-      "hold": {
-        "value": true
-      },
-      "id": "string",
-      "income": {
-        "value": 1
-      },
-      "lastModifiedDateTime": {
-        "value": "string"
-      },
-      "liabilities": {
-        "value": 1
-      },
-      "Links": {
-        "files:put": "https://example.com",
-        "self": "https://example.com"
-      },
-      "note": {
-        "value": "string"
-      },
-      "projectID": {
-        "value": "string"
-      },
-      "projectTemplateID": {
-        "value": "string"
-      },
-      "rowNumber": 1,
-      "status": {
-        "value": "string"
-      }
-    }
-  ],
-  "meta": {}
-}
-```
-
-### Response fields
-
-| Key | Type | Description |
-| --- | --- | --- |
-| `assets.value` | number |  |
-| `attributes[].attributeDescription.value` | string |  |
-| `attributes[].attributeID.value` | string |  |
-| `attributes[].id` | string |  |
-| `attributes[].note` | object |  |
-| `attributes[].refNoteID.value` | string |  |
-| `attributes[].rowNumber` | number |  |
-| `attributes[].value.value` | string |  |
-| `attributes[].valueDescription.value` | string |  |
-| `customer.value` | string |  |
-| `description.value` | string |  |
-| `expenses.value` | number |  |
-| `hold.value` | boolean |  |
-| `id` | string |  |
-| `income.value` | number |  |
-| `lastModifiedDateTime.value` | string |  |
-| `liabilities.value` | number |  |
-| `Links.files:put` | string |  |
-| `Links.self` | string |  |
-| `note.value` | string |  |
-| `projectID.value` | string |  |
-| `projectTemplateID.value` | string |  |
-| `rowNumber` | number |  |
-| `status.value` | string |  |
+The response envelope is `{ "success": true, "data": [...], "meta": {} }`. The `data` schema for this action is dynamic; it mirrors what the native Acumatica API returns.
 
 ## Native endpoint
 

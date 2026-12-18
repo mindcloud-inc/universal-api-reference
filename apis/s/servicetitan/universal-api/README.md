@@ -178,6 +178,12 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actio
 | --- | --- | --- |
 | [Get Transfers](actions/get-transfers.md) | GET | Get inventory transfers, including lookup by up to 50 IDs, with job links, item quantities and costs. |
 
+### Invoice Item
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [Delete Invoice Item](actions/delete-invoice-item.md) | DELETE |  |
+
 ### Invoices
 
 | Action | Method | Description |
@@ -252,7 +258,6 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actio
 | Action | Method | Description |
 | --- | --- | --- |
 | [Create Customer Membership](actions/create-customer-membership.md) | POST | Creates a customer membership sale in ServiceTitan. |
-| [Delete Invoice Item](actions/delete-invoice-item.md) | PUT |  |
 | [List Memberships](actions/list-memberships.md) | GET | Retrieves customer memberships from ServiceTitan. |
 | [Update Customer Membership](actions/update-customer-membership.md) | PUT | Updates an existing customer membership in ServiceTitan. |
 

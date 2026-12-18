@@ -1,5 +1,7 @@
 # Update Collection with vPlan
 
+Updates an existing collection in vPlan.
+
 ## Endpoint
 
 - **Method:** `PUT`

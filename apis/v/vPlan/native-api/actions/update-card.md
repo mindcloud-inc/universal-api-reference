@@ -1,5 +1,7 @@
 # Update Card with vPlan
 
+Updates an existing card in vPlan for a collection.
+
 ## Endpoint
 
 - **Method:** `PUT`

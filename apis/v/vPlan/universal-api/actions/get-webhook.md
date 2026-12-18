@@ -1,6 +1,6 @@
 # vPlan: Get Webhook
 
-
+Retrieves webhook details from vPlan.
 
 ```
 GET https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/get-webhook

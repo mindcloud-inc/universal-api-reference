@@ -21,6 +21,8 @@ A consolidated summary of NetSuite - Advanced's API configuration and 182 docume
 
 OAuth 1.0a signs every request with the consumer key and secret plus the access token and token secret. Use an OAuth 1.0a client library to construct the `Authorization` header; the signature depends on the HTTP method, URL, and request parameters and should not be assembled as a static token.
 
+[Official authentication documentation](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4636903496.html)
+
 ## API conventions
 
 ### REST

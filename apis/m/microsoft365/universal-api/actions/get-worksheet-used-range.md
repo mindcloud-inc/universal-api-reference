@@ -39,6 +39,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | --- | --- | --- | --- |
 | `driveItemId` | string | yes | Microsoft Graph drive item ID for the Excel workbook. Example: `01QQGNZQWRVBAJPBCNI5E2QBRQJ7UFXKNO`. |
 | `worksheetName` | string | yes | Name of the worksheet to read. Example: `Emails_Raw`. |
+| `driveId` | string | no | For shared files, use parentReference.driveId from Get Shared Drive Item together with the item ID returned by that action. Omit for the signed-in user's OneDrive. Default: `me`. |
 
 ## Response
 
@@ -90,5 +91,5 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 ## Native endpoint
 
-Through the native Microsoft 365 API, this operation is `GET /v1.0/me/drive/items/{{driveItemId}}/workbook/worksheets('{{worksheetName}}')/usedRange()` (base URL `https://graph.microsoft.com`). The Universal API call above is translated to it by MindCloud, including authentication. See the [native action reference](../../native-api/actions/get-worksheet-used-range.md) for the provider-specific parameters and requirements.
+Through the native Microsoft 365 API, this operation is `GET /v1.0/{{driveId.collection}}/{{driveId.resource}}/items/{{driveItemId}}/workbook/worksheets('{{worksheetName}}')/usedRange()` (base URL `https://graph.microsoft.com`). The Universal API call above is translated to it by MindCloud, including authentication. See the [native action reference](../../native-api/actions/get-worksheet-used-range.md) for the provider-specific parameters and requirements.
 

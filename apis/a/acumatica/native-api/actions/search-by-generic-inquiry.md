@@ -1,7 +1,6 @@
 # Search By Generic Inquiry with Acumatica
 
-Search the 'Default' Acumatica Endpoint for a Generic Inquiry.
-This need to be a PUT
+Retrieves results from an Acumatica Generic Inquiry exposed through OData.
 
 ## Endpoint
 
@@ -26,9 +25,7 @@ Send these additional headers for this operation:
 
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `Body` | body | `object` | no | — |
-| `$expand` | query | `string` | no | Use the expand parameter to specify linked and detail entities that should be expanded. By default, no linked or detail entities are expanded; that is, only fields of the top-level entity are returned. You need to explicitly specify each linked or detail entity to be expanded. (Example: to expand the Project Attributes use $expand=Attributes). Send multiple values as a array. |
-| `$filter` | query | `string` | no | Use the $filter parameter to specify conditions that determine which records should be returned from Acumatica ERP. |
-| `$select` | query | `string` | no | When you retrieve records from Acumatica ERP you use the $select parameter to specify the fields of the entity to be returned. By default, ALL fields of the entity are returned. Send multiple values as a array. |
-| `entity` | path | `string<string>` | yes | The OData EntitySet name of a Generic Inquiry that has Expose via OData enabled. Accepted values: `Contacts`, `Customer`, `ProFormaInvoice`, `Project`, `ProjectActivity`, `ProjectBudget`, `ProjectEmployee`, `ProjectEquipment`, `ProjectRetainage`, `ProjectTask`, `ProjectTransaction`, `SalesOrder`. |
-| `$custom` | query | `string` | no | Specify the fields that are not defined in the contract to be returned. For details, see $custom Parameter. |
+| `entity` | path | `list<string>` | yes | Choose an inquiry exposed via OData on this connection. Check List Generic Inquiry Schemas for its fields, keys and parameterized name. |
+| `$select` | query | `string` | no | Comma-separated field names from List Generic Inquiry Schemas, using their exact OData spelling. Omit to return all columns. Send multiple values as a array. |
+| `$filter` | query | `string` | no | OData filter expression using exact field names. Do not filter on fields calculated by a formula in the inquiry. |
+| `$orderby` | query | `string` | no | Order by OData field names with asc or desc. For paging, include every key from List Generic Inquiry Schemas as a tie-breaker. Avoid formula fields. |

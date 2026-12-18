@@ -1,5 +1,7 @@
 # Retrieve Authentication Details with vPlan
 
+Retrieves authentication details from vPlan.
+
 ## Endpoint
 
 - **Method:** `GET`

@@ -20,6 +20,8 @@ Send these headers with each API request:
 Authorization: Bearer <apiKey>
 ```
 
+[Official authentication documentation](https://help.companycam.com/en/articles/14724612-creating-access-tokens-and-application-keys)
+
 ### OAuth 2.0
 
 Register an OAuth application with the provider to obtain client credentials and configure its redirect URI.

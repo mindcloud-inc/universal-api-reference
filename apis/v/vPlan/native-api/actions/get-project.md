@@ -1,5 +1,7 @@
 # Get Project with vPlan
 
+Retrieves project details from vPlan.
+
 ## Endpoint
 
 - **Method:** `GET`

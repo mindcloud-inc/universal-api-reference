@@ -1,5 +1,7 @@
 # Create Warehouse with vPlan
 
+Creates a new warehouse in vPlan.
+
 ## Endpoint
 
 - **Method:** `POST`

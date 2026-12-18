@@ -1,6 +1,6 @@
 # vPlan: List Items
 
-
+Retrieves items from vPlan.
 
 ```
 GET https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/list-items

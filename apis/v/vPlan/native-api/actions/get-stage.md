@@ -1,5 +1,7 @@
 # Get Stage with vPlan
 
+Retrieves stage details from vPlan.
+
 ## Endpoint
 
 - **Method:** `GET`

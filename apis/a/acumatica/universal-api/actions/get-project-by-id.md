@@ -36,8 +36,8 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
-| `select` | string | no | Default: `Attributes `. |
-| `expand` | string | no |  |
+| `select` | string | no | Comma-separated fields. For project dates, manager and billing rule, include ProjectID,ProjectProperties,BillingAndAllocationSettings and expand both linked entities. Default: `Attributes `. Example: `ProjectID,ProjectProperties,BillingAndAllocationSettings`. |
+| `expand` | string | no | Comma-separated linked entities. Expand ProjectProperties for StartDate, EndDate and ProjectManager. Expand BillingAndAllocationSettings for BillingRule. Include both in select when restricting fields. Example: `ProjectProperties,BillingAndAllocationSettings`. |
 | `projectId` | string | yes | The ID of a project to retrieve. Provided when you list Projects. Use the links.self property. Example: /entity/Default/23.200.001/Project/e7d81cfc-f596-ef11-8361-0646c1159ab3 |
 
 ## Response
@@ -78,6 +78,11 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
           }
         }
       ],
+      "billingAndAllocationSettings": {
+        "billingRule": {
+          "value": "string"
+        }
+      },
       "customer": {
         "value": "string"
       },
@@ -110,6 +115,17 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
       "projectID": {
         "value": "string"
       },
+      "projectProperties": {
+        "endDate": {
+          "value": "string"
+        },
+        "projectManager": {
+          "value": "string"
+        },
+        "startDate": {
+          "value": "string"
+        }
+      },
       "projectTemplateID": {
         "value": "string"
       },
@@ -138,6 +154,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | `attributes[].rowNumber` | number |  |
 | `attributes[].value.value` | string |  |
 | `attributes[].valueDescription.value` | string |  |
+| `billingAndAllocationSettings.billingRule.value` | string |  |
 | `customer.value` | string |  |
 | `description.value` | string |  |
 | `expenses.value` | number |  |
@@ -150,6 +167,9 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | `Links.self` | string |  |
 | `note.value` | string |  |
 | `projectID.value` | string |  |
+| `projectProperties.endDate.value` | string | Project end date. Expand ProjectProperties. |
+| `projectProperties.projectManager.value` | string | Assigned project manager. Expand ProjectProperties. |
+| `projectProperties.startDate.value` | string | Project start date. Expand ProjectProperties. |
 | `projectTemplateID.value` | string |  |
 | `rowNumber` | number |  |
 | `status.value` | string |  |

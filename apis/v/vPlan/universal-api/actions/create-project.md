@@ -1,6 +1,6 @@
 # vPlan: Create Project
 
-
+Creates a new project in vPlan.
 
 ```
 POST https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/create-project

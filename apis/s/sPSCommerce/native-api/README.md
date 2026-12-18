@@ -19,6 +19,8 @@ Send these headers with each API request:
 Authorization: Bearer <custom.accessToken>
 ```
 
+[Official authentication documentation](https://developercenter.spscommerce.com/#/docs/new-authentication-docs/machine2machine-applications)
+
 ## API conventions
 
 Request bodies use JSON.

@@ -44,7 +44,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
-| `select` | string | no | Comma-separated entity fields to return. Example: `OpportunityID,Subject,Status,BusinessAccount`. |
+| `select` | string | no | Comma-separated fields. WeightTotal can be empty on a list even when the record has a weighted amount. If empty, use Get Opportunity with the row's id and select WeightTotal. Do not treat a blank value as zero. Example: `OpportunityID,Amount,Stage,WeightTotal`. |
 | `expand` | string | no | Comma-separated detail or linked entities to expand. Example: `Contact,Products`. |
 | `filter` | string | no | Acumatica OData filter expression used to qualify returned records. Example: `Status eq 'Open'`. |
 | `custom` | string | no | Comma-separated custom fields to return. Example: `OpportunityID,Subject`. |
@@ -137,6 +137,9 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
       "Total": {
         "value": 1
       },
+      "weightTotal": {
+        "value": 1
+      },
       "WorkgroupDescription": {
         "value": "string"
       },
@@ -182,6 +185,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | `Status.value` | string |  |
 | `Subject.value` | string |  |
 | `Total.value` | number |  |
+| `weightTotal.value` | number | Weighted amount, when returned. If empty, request WeightTotal with Get Opportunity using this record's id. |
 | `WorkgroupDescription.value` | string |  |
 | `WorkgroupID.value` | string |  |
 

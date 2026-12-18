@@ -1,5 +1,7 @@
 # Create Webhook with vPlan
 
+Creates a new webhook in vPlan.
+
 ## Endpoint
 
 - **Method:** `POST`

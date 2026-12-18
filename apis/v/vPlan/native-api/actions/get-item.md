@@ -1,5 +1,7 @@
 # Get Item with vPlan
 
+Retrieves item details from vPlan.
+
 ## Endpoint
 
 - **Method:** `GET`

@@ -1,6 +1,6 @@
 # vPlan: List Collections
 
-
+Retrieves collections from vPlan.
 
 ```
 GET https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/list-collections

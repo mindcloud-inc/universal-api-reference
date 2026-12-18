@@ -19,6 +19,8 @@ Send these headers with each API request:
 X-ApiKey: <apiKey>
 ```
 
+[Official authentication documentation](https://www.ehsinsight.com/hubfs/Legal/Security%20Overview.pdf)
+
 ## API conventions
 
 Request bodies use JSON.

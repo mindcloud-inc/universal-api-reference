@@ -4,7 +4,7 @@ An intuitive Cloud ERP system to power your whole business.
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/acumatica/latest
 - **Category:** Commerce / ERP
-- **Actions:** 65
+- **Actions:** 71
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor website:** https://www.acumatica.com/
 - **Vendor API docs:** https://help.acumatica.com/Help?ScreenId=ShowWiki&pageid=91dda8ed-5e92-48a5-a176-9a255506d0d6
@@ -22,7 +22,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
-## Actions (65)
+## Actions (71)
 
 ### Bill
 
@@ -31,6 +31,12 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/
 | [Get Bill](actions/get-bill.md) | GET |  |
 | [List Bills](actions/list-bills.md) | GET |  |
 | [Reverse Bill](actions/reverse-bill.md) | PUT |  |
+
+### Case
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [List Cases](actions/list-cases.md) | GET |  |
 
 ### Contact
 
@@ -47,6 +53,19 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/
 | [Create or Update Customer](actions/create-or-update-customer.md) | PUT |  |
 | [Get Customer](actions/get-customer.md) | GET |  |
 | [List Customers](actions/list-customers.md) | GET |  |
+
+### Datasets
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [List Generic Inquiries](actions/list-generic-inquiries.md) | GET | Lists Generic Inquiries exposed through OData in the connected Acumatica tenant. |
+| [List Generic Inquiry Schemas](actions/list-generic-inquiry-schemas.md) | GET | Lists fields, types, keys and parameters for exposed Acumatica Generic Inquiries. |
+
+### Employee
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [List Employees](actions/list-employees.md) | GET |  |
 
 ### Employees
 
@@ -73,6 +92,12 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/
 | --- | --- | --- |
 | [Get Invoice](actions/get-invoice.md) | GET |  |
 | [List Invoices](actions/list-invoices.md) | GET |  |
+
+### Lead
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [List Leads](actions/list-leads.md) | GET |  |
 
 ### Opportunity
 
@@ -103,6 +128,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/
 
 | Action | Method | Description |
 | --- | --- | --- |
+| [List Project Budgets](actions/list-project-budgets.md) | GET |  |
 | [Project Budget](actions/project-budget.md) | PUT | Create or update a project budget line, including account group, cost code, type, description, original budgeted quantity, UOM, original… |
 
 ### Project Task
@@ -124,7 +150,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/
 | [Get Project by ID](actions/get-project-by-id.md) | GET |  |
 | [List Projects](actions/list-projects.md) | GET |  |
 | [Search By Entity](actions/search-by-entity.md) | GET | Search the 'Default' Acumatica Endpoint for a Specific Entity |
-| [Search By Generic Inquiry](actions/search-by-generic-inquiry.md) | GET | Search the 'Default' Acumatica Endpoint for a Generic Inquiry. This need to be a PUT |
+| [Search By Generic Inquiry](actions/search-by-generic-inquiry.md) | GET | Retrieves results from an Acumatica Generic Inquiry exposed through OData. |
 
 ### Purchase Order
 

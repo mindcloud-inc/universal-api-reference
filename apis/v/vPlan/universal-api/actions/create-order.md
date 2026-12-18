@@ -1,6 +1,6 @@
 # vPlan: Create Order
 
-
+Creates a new order in vPlan.
 
 ```
 POST https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/create-order

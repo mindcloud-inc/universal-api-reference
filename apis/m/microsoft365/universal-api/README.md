@@ -3,7 +3,7 @@
 Access Microsoft 365 and Microsoft Graph data, including the signed-in user's profile and other Microsoft 365 resources, through delegated OAuth 2.0 connections.
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/microsoft365/latest
-- **Actions:** 57
+- **Actions:** 58
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor website:** https://www.microsoft.com/microsoft-365
 - **Vendor API docs:** https://learn.microsoft.com/en-us/graph/overview
@@ -21,7 +21,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/microsoft365/latest/actio
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
-## Actions (57)
+## Actions (58)
 
 ### Calendars
 
@@ -38,6 +38,12 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/microsoft365/latest/actio
 | [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from Microsoft 365. |
 | [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from Microsoft 365. |
 | [Update Contact](actions/update-contact.md) | PUT | Updates a contact in Microsoft 365. |
+
+### Drive Item
+
+| Action | Method | Description |
+| --- | --- | --- |
+| [Get Shared Drive Item](actions/get-shared-drive-item.md) | GET |  |
 
 ### Drive Items
 

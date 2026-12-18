@@ -1,6 +1,6 @@
 # vPlan: List Comments
 
-
+Retrieves comments from vPlan for a collection.
 
 ```
 GET https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/list-comments

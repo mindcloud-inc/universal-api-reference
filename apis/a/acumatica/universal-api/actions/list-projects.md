@@ -48,8 +48,8 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
-| `expand` | string | no | Use the $expand parameter to specify the linked and detail entities that should be expanded. By default, no linked or detail entities are expanded; that is, only fields of the top-level entity are returned. You need to explicitly specify each linked or detail entity to be expanded. |
-| `select` | string | no | When you retrieve records from Acumatica ERP by using the contract-based REST API, you use the $select parameter to specify the fields of the entity to be returned from Acumatica ERP. By default, all fields of the entity are returned. |
+| `expand` | string | no | Comma-separated linked entities. Expand ProjectProperties for StartDate, EndDate and ProjectManager. Expand BillingAndAllocationSettings for BillingRule. Include both in select when restricting fields. Example: `ProjectProperties,BillingAndAllocationSettings`. |
+| `select` | string | no | Comma-separated fields. For project dates, manager and billing rule, include ProjectID,ProjectProperties,BillingAndAllocationSettings and expand both linked entities. Example: `ProjectID,ProjectProperties,BillingAndAllocationSettings`. |
 | `filter` | string | no |  |
 
 ## Response
@@ -134,6 +134,17 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
       "projectID": {
         "value": "string"
       },
+      "projectProperties": {
+        "endDate": {
+          "value": "string"
+        },
+        "projectManager": {
+          "value": "string"
+        },
+        "startDate": {
+          "value": "string"
+        }
+      },
       "rowNumber": 1
     }
   ],
@@ -176,6 +187,9 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | `Links.self` | string |  |
 | `note.value` | string |  |
 | `projectID.value` | string |  |
+| `projectProperties.endDate.value` | string | Project end date. Expand ProjectProperties. |
+| `projectProperties.projectManager.value` | string | Assigned project manager. Expand ProjectProperties. |
+| `projectProperties.startDate.value` | string | Project start date. Expand ProjectProperties. |
 | `rowNumber` | number |  |
 
 ## Native endpoint

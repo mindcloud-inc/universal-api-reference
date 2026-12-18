@@ -1,6 +1,6 @@
 # Acumatica Universal API Arguments
 
-Arguments are the inputs a Acumatica action needs. Each [action page](README.md#actions-65) lists its exact keys, types, and required fields. Keys are case-sensitive, and requests with missing or invalid required arguments fail instead of guessing.
+Arguments are the inputs a Acumatica action needs. Each [action page](README.md#actions-71) lists its exact keys, types, and required fields. Keys are case-sensitive, and requests with missing or invalid required arguments fail instead of guessing.
 
 ## Request format
 

@@ -1,6 +1,6 @@
 # vPlan: Update Stage
 
-
+Updates an existing stage in vPlan.
 
 ```
 PUT https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/update-stage

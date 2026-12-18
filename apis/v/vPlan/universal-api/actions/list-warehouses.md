@@ -1,6 +1,6 @@
 # vPlan: List Warehouses
 
-
+Retrieves warehouses from vPlan.
 
 ```
 GET https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/list-warehouses
