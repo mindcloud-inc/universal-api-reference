@@ -4,7 +4,7 @@
 
 - **Method:** `POST`
 - **Path:** `webhooks/:webhookId/verify`
-- **Base URL:** `https://api.ramp.com/developer/v1/`
+- **Base URL:** `https://{environment}/developer/v1/`
 - **Official documentation:** [Verify Webhook Endpoint](https://docs.ramp.com/developer-api/v1/webhooks)
 
 ## Parameters

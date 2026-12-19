@@ -4,7 +4,7 @@
 
 - **Method:** `DELETE`
 - **Path:** `webhooks/:webhookId`
-- **Base URL:** `https://api.ramp.com/developer/v1/`
+- **Base URL:** `https://{environment}/developer/v1/`
 - **Official documentation:** [Delete Webhook Subscription](https://docs.ramp.com/developer-api/v1/webhooks)
 
 ## Parameters

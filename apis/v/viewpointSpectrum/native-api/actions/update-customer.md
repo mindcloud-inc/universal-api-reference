@@ -27,7 +27,7 @@
 | `Contact_2` | body | `string` | no | Maximum length: 20. |
 | `Contact_3` | body | `string` | no | Maximum length: 20. |
 | `Salesperson` | body | `string` | no | Maximum length: 3. |
-| `standardRetentionPercent` | body | `number` | no | — |
+| `Standard_Retention_Percent` | body | `number` | no | — |
 | `Taxable_Flag` | body | `list` | no | — |
 | `resaleNumber` | body | `string` | no | Maximum length: 15. |
 | `resaleExpDate` | body | `date` | no | — |

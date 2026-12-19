@@ -53,5 +53,5 @@ The response envelope is `{ "success": true, "data": [...], "meta": {} }`. The `
 
 ## Native endpoint
 
-Through the native Ramp API, this operation is `POST webhooks/:webhookId/verify` (base URL `https://api.ramp.com/developer/v1/`). The Universal API call above is translated to it by MindCloud, including authentication. See the [native action reference](../../native-api/actions/verify-webhook-endpoint.md) for the provider-specific parameters and requirements.
+Through the native Ramp API, this operation is `POST webhooks/:webhookId/verify` (base URL `https://{{credentials.environment}}/developer/v1/`). The Universal API call above is translated to it by MindCloud, including authentication. See the [native action reference](../../native-api/actions/verify-webhook-endpoint.md) for the provider-specific parameters and requirements.
 

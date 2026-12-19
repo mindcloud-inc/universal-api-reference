@@ -97,7 +97,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/pipedrive/latest/actions/
 | [Add Person](actions/add-person.md) | POST | Creates a new person in Pipedrive. |
 | [Find User](actions/find-user.md) | GET | Find Pipedrive users by their name or email address. |
 | [Get Person](actions/get-person.md) | GET | Retrieves a person from Pipedrive. |
-| [Get Persons](actions/get-persons.md) | GET | Retrieves person records from Pipedrive. |
+| [Get Persons](actions/get-persons.md) | GET | Retrieves person records from Pipedrive |
 | [Get User](actions/get-user.md) | GET | Retrieves a person from Pipedrive. |
 | [Search Persons](actions/search-persons.md) | GET | Finds people in Pipedrive by search term. |
 | [Update Person](actions/update-person.md) | PUT | Updates an existing person in Pipedrive. |

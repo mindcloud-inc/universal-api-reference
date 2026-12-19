@@ -4,7 +4,7 @@ Viewpoint Vista through the MindCloud Universal API.
 
 - **Interactive docs:** https://mindcloud.co/docs/universal/rest/viewpointVista/latest
 - **Category:** Commerce / ERP
-- **Actions:** 87
+- **Actions:** 90
 - **OpenAPI specification:** [openapi.json](openapi.json)
 - **Vendor API docs:** https://direct-api.xchange.trimble.com/reference/setup
 
@@ -21,7 +21,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/viewpointVista/latest/act
   -H "Authorization: Bearer $MINDCLOUD_API_KEY"
 ```
 
-## Actions (87)
+## Actions (90)
 
 ### Accounts Payable
 
@@ -127,6 +127,7 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/viewpointVista/latest/act
 | Action | Method | Description |
 | --- | --- | --- |
 | [Add AP Invoice Batch](actions/add-ap-invoice-batch.md) | POST |  |
+| [Cancel AP Invoice Batch](actions/cancel-ap-invoice-batch.md) | DELETE |  |
 | [Post AP Invoice Batch](actions/post-ap-invoice-batch.md) | POST |  |
 
 ### Invoice Batch Entry
@@ -134,6 +135,8 @@ curl -X GET "https://connect.mindcloud.co/v1/universal/viewpointVista/latest/act
 | Action | Method | Description |
 | --- | --- | --- |
 | [Add AP Invoice Batch Entry](actions/add-ap-invoice-batch-entry.md) | POST |  |
+| [Add Existing AP Invoice to Batch](actions/add-existing-ap-invoice-to-batch.md) | POST |  |
+| [List AP Invoice Batch Entries](actions/list-ap-invoice-batch-entries.md) | GET |  |
 
 ### Job Cost
 

@@ -69,5 +69,5 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 
 ## Native endpoint
 
-Through the native Ramp API, this operation is `POST memos/:transactionId` (base URL `https://api.ramp.com/developer/v1/`). The Universal API call above is translated to it by MindCloud, including authentication. See the [native action reference](../../native-api/actions/upload-transaction-memo.md) for the provider-specific parameters and requirements.
+Through the native Ramp API, this operation is `POST memos/:transactionId` (base URL `https://{{credentials.environment}}/developer/v1/`). The Universal API call above is translated to it by MindCloud, including authentication. See the [native action reference](../../native-api/actions/upload-transaction-memo.md) for the provider-specific parameters and requirements.
 

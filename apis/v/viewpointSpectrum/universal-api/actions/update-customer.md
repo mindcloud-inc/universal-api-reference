@@ -59,7 +59,7 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `contact2` | string | no |  |
 | `contact3` | string | no |  |
 | `salesperson` | string | no |  |
-| `standardRetentionPercent` | number | no |  |
+| `Standard_Retention_Percent` | number | no |  |
 | `Taxable_Flag` | list | no |  |
 | `resaleNumber` | string | no |  |
 | `resaleExpDate` | date | no |  |

@@ -1,6 +1,6 @@
 # Get Persons with Pipedrive
 
-Retrieves person records from Pipedrive.
+Retrieves person records from Pipedrive
 
 ## Endpoint
 
@@ -28,3 +28,4 @@ This operation supports [pagination](../README.md#pagination).
 | `include_fields` | query | `string` | no | Comma-separated additional fields to include. |
 | `custom_fields` | query | `string` | no | Comma-separated custom field keys to include. |
 | `updated_since` | query | `string` | no | Return persons updated after this timestamp. |
+| `org_id` | query | `number` | no | Return only persons linked to this organization ID. |

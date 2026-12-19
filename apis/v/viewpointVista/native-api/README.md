@@ -1,6 +1,6 @@
 # Viewpoint Vista: Native API Reference
 
-A consolidated summary of Viewpoint Vista's API configuration and 87 documented operations, with links to official documentation.
+A consolidated summary of Viewpoint Vista's API configuration and 90 documented operations, with links to official documentation.
 
 - **Official docs:** https://direct-api.xchange.trimble.com/reference/setup
 - **REST base URL:** `https://api.xchange.trimble.com/connect/`
@@ -55,7 +55,7 @@ Shared headers:
 
 - **REST:** Send filters in the request body.
 
-## Endpoints (87 documented)
+## Endpoints (90 documented)
 
 | Operation | API | Method & path | Vendor docs |
 | --- | --- | --- | --- |
@@ -65,6 +65,7 @@ Shared headers:
 | [Add Change Order Batch](actions/add-change-order-batch.md) | REST | `POST v1/direct/subscribers/{{credentials.subscriberCode}}/vista/po/2/data/co_batches/actions/add` | [docs](https://direct-api.xchange.trimble.com/reference/post-directsubscriberssubscriber_codevistapo2dataco_batchesactionsadd) |
 | [Add Change Order Batch Entry](actions/add-change-order-batch-entry.md) | REST | `POST v1/direct/subscribers/{{credentials.subscriberCode}}/vista/po/2/data/co_batch_entries/actions/add` | [docs](https://direct-api.xchange.trimble.com/reference/post-directsubscriberssubscriber_codevistapo2dataco_batch_entriesactionsadd) |
 | [Add Credit Memo](actions/add-credit-memo.md) | REST | `POST v1/direct/subscribers/{{credentials.subscriberCode}}/vista/ar/2/data/batch_entries/actions/add_credit_memo` | [docs](https://direct-api.xchange.trimble.com/reference/post-directsubscriberssubscriber_codevistaar2databatch_entriesactionsadd_non-contract_inv) |
+| [Add Existing AP Invoice to Batch](actions/add-existing-ap-invoice-to-batch.md) | REST | `POST v1/direct/subscribers/:subscriber_code/vista/ap/2/data/inv_batch_entries/actions/add_change` | [docs](https://direct-api.xchange.trimble.com/reference/post-directsubscriberssubscriber_codevistaap2datainv_batch_entriesactionsadd_change) |
 | [Add Many for the Cost Adjustment Batch Entries](actions/add-many-for-the-cost-adjustment-batch-entries.md) | REST | `POST v1/direct/subscribers/{{credentials.subscriberCode}}/vista/jc/2/data/cost_adj_bat_entries/actions/add_many` | [docs](https://direct-api.xchange.trimble.com/reference/post-directsubscriberssubscriber_codevistajc2datacost_adj_bat_entriesactionsadd_many) |
 | [Add Many Time Batch Entries](actions/add-many-payroll-timecard-entries.md) | REST | `POST v1/direct/subscribers/{{credentials.subscriberCode}}/vista/pr/2/data/time_batch_entries/actions/add_many` | [docs](https://direct-api.xchange.trimble.com/reference/post-directsubscriberssubscriber_codevistapr2datatime_batch_entriesactionsadd_many) |
 | [Add Non-Contract Invoice](actions/add-non-contract-invoice.md) | REST | `POST v1/direct/subscribers/{{credentials.subscriberCode}}/vista/ar/2/data/batch_entries/actions/add_non-contract_inv` | [docs](https://direct-api.xchange.trimble.com/reference/post-directsubscriberssubscriber_codevistaar2databatch_entriesactionsadd_non-contract_inv) |
@@ -73,6 +74,7 @@ Shared headers:
 | [Add Receipt Batch Entry](actions/add-receipt-batch-entry.md) | REST | `POST v1/direct/subscribers/{{credentials.subscriberCode}}/vista/ar/2/data/batch_entries/actions/add_receipt` | [docs](https://direct-api.xchange.trimble.com/reference/post-directsubscriberssubscriber_codevistaar2databatch_entriesactionsadd_receipt) |
 | [Add SM Customer](actions/add-sm-customer.md) | REST | `POST v1/direct/subscribers/:subscriber_code/vista/:api/2/data/customers/actions/add` | [docs](https://direct-api.xchange.trimble.com/reference/post-directsubscriberssubscriber_codevistaar2datacustomersactionsadd) |
 | [Add SM Work Order](actions/add-sm-work-order.md) | REST | `POST v1/direct/subscribers/:subscriber_code/vista/:api/2/data/:object/actions/add` | [docs](https://direct-api.xchange.trimble.com/reference/post-directsubscriberssubscriber_codevistasm2datawork_ordersactionsadd) |
+| [Cancel AP Invoice Batch](actions/cancel-ap-invoice-batch.md) | REST | `POST v1/direct/subscribers/:subscriber_code/vista/ap/2/data/inv_batches/actions/cancel` | [docs](https://direct-api.xchange.trimble.com/reference/post-directsubscriberssubscriber_codevistaap2datainv_batchesactionscancel) |
 | [Cancel Change Order Batch](actions/cancel-change-order-batch.md) | REST | `POST v1/direct/subscribers/{{credentials.subscriberCode}}/vista/po/2/data/co_batches/actions/cancel` | [docs](https://direct-api.xchange.trimble.com/reference/post-directsubscriberssubscriber_codevistapo2dataco_batchesactionscancel) |
 | [Change SM Customer](actions/change-sm-customer.md) | REST | `POST v1/direct/subscribers/:subscriber_code/vista/:api/2/data/customers/actions/change` | [docs](https://direct-api.xchange.trimble.com/reference/post-directsubscriberssubscriber_codevistasm2datacustomersactionschange) |
 | [Change SM Work Order](actions/change-sm-work-order.md) | REST | `POST v1/direct/subscribers/:subscriber_code/vista/:api/2/data/:object/actions/change` | [docs](https://direct-api.xchange.trimble.com/reference/post-directsubscriberssubscriber_codevistasm2datawork_ordersactionschange) |
@@ -88,6 +90,7 @@ Shared headers:
 | [Get Resource by HRCo and HRRef](actions/get-resource-by-hr-co-and-hr-ref.md) | REST | `GET v1/direct/subscribers/:subscriber_code/vista/hr/2/data/resources/cache/natural/:HRCo/:HRRef` | [docs](https://direct-api.xchange.trimble.com/reference/get-directsubscriberssubscriber_codevistahr2dataresourcescachenaturalhrcohrref) |
 | [Get Service Site by SMServiceSiteID](actions/get-service-site-by-sm-service-site-id.md) | REST | `GET v1/direct/subscribers/:subscriber_code/vista/sm/2/data/service_sites/cache/id/:SMServiceSiteID` | [docs](https://direct-api.xchange.trimble.com/reference/post-directsubscriberssubscriber_codevistasm2datacustomerscachesearchsearch) |
 | [Get Timecard Batch by Ryvit ID](actions/get-timecard-batch-by-ryvit-id.md) | REST | `GET v1/direct/subscribers/{{credentials.subscriberCode}}/vista/pr/2/data/time_batches/cache/:ryvitId_value` | [docs](https://direct-api.xchange.trimble.com/reference/get-directsubscriberssubscriber_codevistapr2datatime_batchescacheryvitid_value) |
+| [List AP Invoice Batch Entries](actions/list-ap-invoice-batch-entries.md) | REST | `GET v1/direct/subscribers/:subscriber_code/vista/ap/2/data/inv_batch_entries/cache` | [docs](https://direct-api.xchange.trimble.com/reference/get-directsubscriberssubscriber_codevistaap2datainv_batch_entriescache) |
 | [List AP Objects](actions/list-ap-objects.md) | REST | `GET v1/direct/subscribers/:subscriber_code/vista/:api/2/data/:object/cache` | [docs](https://direct-api.xchange.trimble.com/reference/get-directsubscriberssubscriber_codevistasm2datacustomerscache) |
 | [List AR Objects](actions/list-ar-objects.md) | REST | `GET v1/direct/subscribers/:subscriber_code/vista/:api/2/data/:object/cache` | [docs](https://direct-api.xchange.trimble.com/reference/get-directsubscriberssubscriber_codevistasm2datacustomerscache) |
 | [List DM Objects](actions/list-dm-objects.md) | REST | `GET v1/direct/subscribers/:subscriber_code/vista/:api/2/data/:object/cache` | [docs](https://direct-api.xchange.trimble.com/reference/get-directsubscriberssubscriber_codevistasm2datacustomerscache) |

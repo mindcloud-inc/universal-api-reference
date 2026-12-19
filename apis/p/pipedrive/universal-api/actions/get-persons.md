@@ -1,6 +1,6 @@
 # Pipedrive: Get Persons
 
-Retrieves person records from Pipedrive.
+Retrieves person records from Pipedrive
 
 ```
 GET https://connect.mindcloud.co/v1/universal/pipedrive/latest/actions/get-persons
@@ -50,6 +50,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | `includeFields` | string | no | Comma-separated additional fields to include. |
 | `customFields` | string | no | Comma-separated custom field keys to include. |
 | `updatedSince` | string | no | Return persons updated after this timestamp. |
+| `orgId` | number | no | Return only persons linked to this organization ID. |
 
 ## Response
 

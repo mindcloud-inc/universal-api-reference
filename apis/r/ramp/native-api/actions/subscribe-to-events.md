@@ -6,7 +6,7 @@ This actions is used in conjunction with the Verify Webhook Endpoint action to r
 
 - **Method:** `POST`
 - **Path:** `webhooks`
-- **Base URL:** `https://api.ramp.com/developer/v1/`
+- **Base URL:** `https://{environment}/developer/v1/`
 
 ## Parameters
 

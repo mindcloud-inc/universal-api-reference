@@ -3,7 +3,7 @@
 A consolidated summary of Ramp's API configuration and 9 documented operations, with links to official documentation.
 
 - **Official docs:** https://docs.ramp.com/developer-api/v1/overview/introduction
-- **API base URL:** `https://api.ramp.com/developer/v1/`
+- **API base URL:** `https://{environment}/developer/v1/`
 
 ## Authentication
 
@@ -15,6 +15,7 @@ Token Based
 
 - **Client ID:** `clientID` · required
 - **Client Secret:** `clientSecret` · required
+- **Environment:** `environment` · optional · Keep api.ramp.com for your live Ramp account. Enter demo-api.ramp.com only if your Client ID and Client Secret come from an app created in the Ramp sandbox (demo.ramp.com).
 
 Send these headers with each API request:
 

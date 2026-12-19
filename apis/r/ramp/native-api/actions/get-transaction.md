@@ -4,7 +4,7 @@
 
 - **Method:** `GET`
 - **Path:** `transactions/:transactionId`
-- **Base URL:** `https://api.ramp.com/developer/v1/`
+- **Base URL:** `https://{environment}/developer/v1/`
 - **Official documentation:** [Get Transaction](https://docs.ramp.com/developer-api/v1/api/transactions#get-developer-v1-transactions-transaction-id)
 
 ## Capabilities
